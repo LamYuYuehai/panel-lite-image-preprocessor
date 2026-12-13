@@ -1,0 +1,250 @@
+{
+  "format": "panel-lite-v22-public-model-bundle-v1",
+  "release": "v22-jd3-20261213-1",
+  "archive_bytes": 41574287,
+  "archive_sha256": "9d75002231a8d85d40f1f05681a029994136943dac8ac00bf23f232e444b132b",
+  "chunks": [
+    {
+      "name": "application.zip.001",
+      "bytes": 18874368,
+      "sha256": "b23610df023b281f85297c85ada55a711b523e0f48bc2f9a47d926c2f4d82717"
+    },
+    {
+      "name": "application.zip.002",
+      "bytes": 18874368,
+      "sha256": "4aff11745cc3ac39073694cac793edb002401393870d685d9a737fd67eca611a"
+    },
+    {
+      "name": "application.zip.003",
+      "bytes": 3825551,
+      "sha256": "b602393f99e9568dcfca159413889283923243bd89580df7981df9b5aa528b47"
+    }
+  ],
+  "entries": {
+    ".nojekyll": {
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    "app.js": {
+      "bytes": 11569,
+      "sha256": "d0fafc6b64378bbe695016fcc3dbe024422a5d42b14233d92723782b09a1222f"
+    },
+    "contour-worker.js": {
+      "bytes": 20082,
+      "sha256": "483fc3ace4fab3f09cc38d0525e375e9ca6491c04d317e8e851b5bb7cd359050"
+    },
+    "contours.css": {
+      "bytes": 3173,
+      "sha256": "0807fe937b8783f808f45443d96e6c6640c7628f10707bba1a6b763fcd5eb8e4"
+    },
+    "contours.js": {
+      "bytes": 50795,
+      "sha256": "096010f472b948a7fd18019fe20bca75c47a5015ca6b73c7bfc8dea8b6382dca"
+    },
+    "engine.js": {
+      "bytes": 21239,
+      "sha256": "1bbc9b59fa467724fd89eb4d30914d377af5b597c64c9161072661e5ddc12871"
+    },
+    "i18n.js": {
+      "bytes": 63179,
+      "sha256": "6e791ab1327ff9056c65d3eb3771c03188e9910f0ebeac71e22e14ebfc397a7e"
+    },
+    "index.html": {
+      "bytes": 12597,
+      "sha256": "c86384d0ff0179ae7414668f63b00a874d6e28be8619575bf9f9fedc4482b8e3"
+    },
+    "jpeg-source.js": {
+      "bytes": 763,
+      "sha256": "0f12dc664d770083ba92a1b80dfc814f31b0529f54dae942f676ffe6ab5551a7"
+    },
+    "models/jet-drain-v3/manifest.json": {
+      "bytes": 2711,
+      "sha256": "4b5dfa30c523c941a23f709915840eab81b996017a62730863d9d12cccff1862"
+    },
+    "models/jet-drain-v3/weights.onnx": {
+      "bytes": 101105,
+      "sha256": "08e9e1ac25db1ffea3c82f63fa00ef33a500a90f3999b5423726aa4e9e82c8a7"
+    },
+    "neural-class.js": {
+      "bytes": 4601,
+      "sha256": "6874ee461c74c111152e6c98ba2b01cc7cab97298f21fdf7ae6fe61a90eaaf04"
+    },
+    "png.js": {
+      "bytes": 2948,
+      "sha256": "1dd68784b4dde6c1d7fb4de85a5cff9cdd8aa2cbdb3d50f3e7b8beddf5a6e47d"
+    },
+    "python/adaptive_outer_trace.py": {
+      "bytes": 10471,
+      "sha256": "caf4934d6001579e6470462f18bc882be29f03a3465623e07e1f329a2a2a8ef1"
+    },
+    "python/boundary_evidence.py": {
+      "bytes": 47081,
+      "sha256": "8f5bedf201a9a36a508c0513b4976b9f8dcb90f12e000b7d0f24338a0087ada6"
+    },
+    "python/center_candidates.py": {
+      "bytes": 66639,
+      "sha256": "095a622973ea9741e52d56799c9e1cc0bc0aa3c2889fddfb9d1813045e071a11"
+    },
+    "python/classifier_preprocess.py": {
+      "bytes": 6276,
+      "sha256": "51ef9a4d99fb864401e0cef173f0966a68c30f58b582ae2062bf1a2273bc2428"
+    },
+    "python/dark_ring_trace.py": {
+      "bytes": 5867,
+      "sha256": "15b2f44ed2f5364b353e145d6116347d2ef28e385368921eb563b018b1604e7a"
+    },
+    "python/fitting_flow.py": {
+      "bytes": 103092,
+      "sha256": "760d1df6ea5ea90b8512d594e1710a5a6e497fc36482fb20cc183d3ddba2d15f"
+    },
+    "python/geometry_authority.py": {
+      "bytes": 21835,
+      "sha256": "129051e898f51d8e6f191ccc4c2f62d23cf1e2083a388d2b9e38cafacc826442"
+    },
+    "python/instance_identity.py": {
+      "bytes": 7801,
+      "sha256": "b03919a51c54bdd66ae81da63a1f26c6121d4725e61583ec6bc9b718662c39dd"
+    },
+    "python/joint_dark_ring.py": {
+      "bytes": 13303,
+      "sha256": "38026987d7a0527cfcd36b8ac22b77e9f6b07ea5a6a98190ff0a066ee1ff3dd3"
+    },
+    "python/ownership.py": {
+      "bytes": 2628,
+      "sha256": "277bbd14eed0c89f82e34629cc2c9e1b16afd7386769b68308816c199cab91f7"
+    },
+    "python/photo_body_candidates.py": {
+      "bytes": 96600,
+      "sha256": "9b10f16017cd6f64c1649aa5fc730f2a952b6b5a7d8512f9e266b504bc2f02f8"
+    },
+    "python/pipeline.py": {
+      "bytes": 43216,
+      "sha256": "cef90b65e7fddb0f81d3209bf154d4d7c7be44283e9985a59fb32e275e431666"
+    },
+    "python/quality_tools.py": {
+      "bytes": 20630,
+      "sha256": "e5c05673d1e73626939d126cc9c283884c292f232692ec426ea08f4d45fb9179"
+    },
+    "README.md": {
+      "bytes": 4514,
+      "sha256": "ebc7bc72b18df59260921477fde4cd82e2a2fcbce60c7541b1a0a319b30f5679"
+    },
+    "size-plan.js": {
+      "bytes": 2851,
+      "sha256": "7bbcbe4aa7dce4b7b62771f61b6c6f6a86462a6a72171b811d58bc266d3c0f0f"
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "bytes": 1960,
+      "sha256": "e104988fbe20646ba844530a264261e2e85a3e5c14232fc8c6d77621b5118461"
+    },
+    "vendor/jpeg/codec/dec/mozjpeg_dec.js": {
+      "bytes": 36057,
+      "sha256": "a6836b2d03d4fdda64b4aef380e6298d7421c070e7e1e4cf13ec129df7aa0b5e"
+    },
+    "vendor/jpeg/codec/dec/mozjpeg_dec.wasm": {
+      "bytes": 166470,
+      "sha256": "a7c4b12169817e779ff4af137981393ae924944e167ad1bd95747c9199162d3e"
+    },
+    "vendor/jpeg/decode.js": {
+      "bytes": 1597,
+      "sha256": "399ae5ee673223c43d68727192eac9545796a031710608c950381b33c1df6429"
+    },
+    "vendor/jpeg/LICENSE": {
+      "bytes": 11343,
+      "sha256": "8c3690b09c168f196446cf5904332023bbc15eb92b6a7cee470ac829e6a65d20"
+    },
+    "vendor/jpeg/MANIFEST.json": {
+      "bytes": 1556,
+      "sha256": "51afe517e02ece0063d3631a0b60bc767a4eb65ab3caf0f3d8b560cae9122c1a"
+    },
+    "vendor/jpeg/meta.js": {
+      "bytes": 683,
+      "sha256": "f1c1f3cd95d3a03de8e87b59e12aaf4f2d9a16a0b20531373d9164c26ca84fce"
+    },
+    "vendor/jpeg/package.json": {
+      "bytes": 916,
+      "sha256": "7b1e0578e6c3361393a8dc3873454e6b93fdc309911bad33bd911a70092ec783"
+    },
+    "vendor/jpeg/utils.js": {
+      "bytes": 1272,
+      "sha256": "e71535eeee820d68b68ece7c8af761c39f3ddec93d3d957d2f83b19191339e0d"
+    },
+    "vendor/onnxruntime/LICENSE": {
+      "bytes": 1094,
+      "sha256": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674"
+    },
+    "vendor/onnxruntime/license_source.json": {
+      "bytes": 482,
+      "sha256": "6e3c8802ece15e11296c18a272353945f9933edeafeb0b3c57f1b9db75437c34"
+    },
+    "vendor/onnxruntime/ort-wasm-simd-threaded.mjs": {
+      "bytes": 24738,
+      "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3"
+    },
+    "vendor/onnxruntime/ort-wasm-simd-threaded.wasm": {
+      "bytes": 14848852,
+      "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+    },
+    "vendor/onnxruntime/ort.wasm.min.js": {
+      "bytes": 53796,
+      "sha256": "b8a78c408c40da65fdc8ba0846f7b2948e92a4c6d6b23cc8e4165e428ad95443"
+    },
+    "vendor/onnxruntime/package_source.json": {
+      "bytes": 699,
+      "sha256": "1adbf3c1de2e922603d81b8da4d757593c51ae303b5802185ad6b84400fb3af6"
+    },
+    "vendor/pyodide/libopenblas-0.3.26.zip": {
+      "bytes": 1916561,
+      "sha256": "1e04c73e25eaccbab7450645a52bf2d6ca13ce48f2f15ccb2237e4b03794d55f"
+    },
+    "vendor/pyodide/numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl": {
+      "bytes": 3110297,
+      "sha256": "2ca46b70661caea8f9f8089d22495c7a24c120fc5881e68934ac3a04d3fc8a02"
+    },
+    "vendor/pyodide/opencv_python-4.11.0.86-cp313-cp313-pyodide_2025_0_wasm32.whl": {
+      "bytes": 11772878,
+      "sha256": "040130af91ffaf972cab43918e7c5770417ed6306a9de983d8026a5d132e3eeb"
+    },
+    "vendor/pyodide/pillow-11.3.0-cp313-cp313-pyodide_2025_0_wasm32.whl": {
+      "bytes": 1058422,
+      "sha256": "d23583dc6e2a526acdeb9c426e3c617e6eca11ad3897dd23375e2244520fd9cd"
+    },
+    "vendor/pyodide/pyodide-lock.json": {
+      "bytes": 114535,
+      "sha256": "701557726114e9a968d2088153414b2f126b8631aa734ed98eaf1797d4e4d087"
+    },
+    "vendor/pyodide/pyodide.asm.js": {
+      "bytes": 1074295,
+      "sha256": "3e0589486e2119ee0d1f9894151c91a5a7533141d1ed7e824506a2d829861ecd"
+    },
+    "vendor/pyodide/pyodide.asm.wasm": {
+      "bytes": 8647656,
+      "sha256": "38656f8d64b0d24fc24fdfb552ff91baf9b395d3706254eb39a6441bf19f819d"
+    },
+    "vendor/pyodide/pyodide.js": {
+      "bytes": 18597,
+      "sha256": "e0b517552e8ce3d809834164fd26461e55dff85b299a09b9efb15f726b7692ef"
+    },
+    "vendor/pyodide/python_stdlib.zip": {
+      "bytes": 2423414,
+      "sha256": "b458ddfebbc6298833dbf115d487d53cebe26befd48a042e2d4c0f5d461d6599"
+    },
+    "vendor/pyodide/RUNTIME-MANIFEST.json": {
+      "bytes": 3160,
+      "sha256": "a50bebe85432dae2f8c5297133d9ab3df9cce999cbd67d781ce8c11a33be9d4a"
+    },
+    "vendor/pyodide/scipy-1.14.1-cp313-cp313-pyodide_2025_0_wasm32.whl": {
+      "bytes": 13258838,
+      "sha256": "b84bc1502f2f52a39d9baeca4fa0633000f99f623e83a33e18ad098e7cd935e8"
+    },
+    "vendor/pyodide/shapely-2.0.7-cp313-cp313-pyodide_2025_0_wasm32.whl": {
+      "bytes": 836356,
+      "sha256": "8fc60a62e2ab02c4719a456d2a7ac06db2e9d1034438910cdc7a175817a9b458"
+    },
+    "worker.js": {
+      "bytes": 861,
+      "sha256": "5cf2175dd9c330c2f3a9132b9fe2b5afd482eba1d221bb429fbea0beb3487adb"
+    }
+  },
+  "private_photos_or_annotations": false
+}

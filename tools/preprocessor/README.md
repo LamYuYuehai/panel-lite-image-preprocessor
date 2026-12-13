@@ -1,61 +1,38 @@
----
-title: Panel Lite Image Preprocessor
-emoji: 🖼️
-colorFrom: green
-colorTo: gray
-sdk: static
-app_file: index.html
-pinned: false
----
+# Image Preprocessor V2.2 — Jet / Drain v3
 
-# Panel Lite Image Preprocessor — 静态网页版
+Image preprocessing and contour inspection run on your device in a Python/WebAssembly Worker. The optional **Jet / Drain v3** classifier also runs locally, using ONNX Runtime Web. Images and annotations are not uploaded for inference. This tool is independent of Studio.
 
-图片预处理工具。访问者无需安装Python、EXE或第三方包。
-原图解码、四角ROI、透视矫正、局部归一化、重叠融合和单通道8-bit PNG输出均在访问者浏览器内完成。
+English is the default interface language; Japanese and Simplified Chinese are available in the top-right selector. An explicit language preference is remembered.
 
-## 使用
+## English
 
-导入自己的PNG/JPEG/BMP/WebP，按左上、右上、右下、左下选择四角ROI。
-默认192px Tile、75%重叠。亮目标选Bright，白底深色目标选Dark。
-Process始终从最初导入图片重新开始。Processed为默认连续灰度图，Binary为最终全图阈值的可选视图。
-“输出当前图片”仅保存当前最终结果为`preprocessed_current.png`，保持完整矫正尺寸。
+1. Import the original photograph and adjust the four ROI corners.
+2. Click **Process**. Each run starts from the original import. Inspect the original, preprocessed, binary and contour views.
+3. Classification is **Off / Classic** by default. To try the new model, select **Jet / Drain v3 — diagnostic** and explicitly click **Classify** after processing.
+4. Jet is blue, Drain red and unknown gray. Text labels accompany the colors. Scores are uncalibrated model scores, not accuracy or proof that an object exists.
+5. Compare suggestions against the original. Turning classification off restores Classic coloring; any retained result is explicitly a last diagnostic suggestion. Changing the source, ROI or processing parameters invalidates old suggestions.
+6. Export the required current result or contour data. A class suggestion never changes a polygon, its area, the accepted mask, instance labels or a user-confirmed class.
 
-右上角语言列表可即时切换中文、日本語、English。按钮、参数、ROI角点、进度和错误提示同步切换。
-语言切换保留原图、ROI、参数和已处理结果，不触发重新处理；浏览器会记住语言选择。
-语言表包含在本地`i18n.js`中，不使用在线翻译服务。
+The model was trained on 127 explicitly class-labeled references: 63 Jet and 64 Drain. These references come from one source panel/photo and are development data. **Independent validation accuracy is not established.** Unknown is an abstention, not background. This release does not claim complete Drain detection, automatic boundary confirmation, or recovery of invisible reflection/occlusion detail.
 
-数值内核与标准库分享版相同。部署改动仅涉及相对路径和浏览器PNG编码。
-Phase模式使用多尺度DoG/LoG/梯度替代方案，不是完整Fourier相位一致性实现。
-无法恢复的过曝或反光保留灰色或低对比度，不生成虚假图案。
-不包含孔数、面积、Flow、Jet/Drain、连通域、热力图、CSV或JSON分析输出。
+## 日本語
 
-## 数据处理
+原画像を読み込み、四隅のROIを調整して処理を実行します。分類は初期状態では無効です。処理後に診断用のJet / Drain v3を選び、分類を明示的に実行してください。Jetは青、Drainは赤、未判定は灰色で、文字も併記します。スコアは正解率ではありません。分類候補は輪郭、面積、マスク、インスタンスラベルを変更しません。種類の確認と外縁の確認は別です。同一写真由来の127例で学習した診断候補であり、独立した正解率は未検証です。反射で見えない輪郭を補完しません。
 
-没有图片上传接口、后端处理服务、第三方脚本或遥测。
-原始图片和处理后的像素不会发送到托管平台；保存由浏览器本地下载完成。
-页面使用`connect-src 'none'`内容安全策略阻止应用发出网络连接请求。
-托管平台仍负责提供HTML/JavaScript文件，并按其政策处理正常网页访问记录。
-发布目录不包含用户样品照片、历史处理结果、测试资料或任何凭据。
+## 简体中文
 
-## GitHub Pages
+导入原图，调整四角ROI后点击Process。类别模型默认关闭；处理完成后选择Jet / Drain v3诊断候选，再明确点击分类按钮。Jet蓝色、Drain红色、未知灰色，并同时显示文字。得分不是准确率，也不能证明目标存在。分类建议不改变轮廓、面积、掩膜、实例标签或已确认类别。127个类别参考来自同一照片，尚无独立验证准确率；不承诺完整检出Drain，也不补画反光中不可见的边界。
 
-将本目录中的发布文件放在单独仓库的根目录，保留`.nojekyll`。
-仓库Settings → Pages → Deploy from a branch → main → / (root)。
-使用项目子路径也能工作，例如`https://OWNER.github.io/REPO/`。
-GitHub Free的Pages源仓库需要公开。源码公开范围及授权由仓库所有者决定。
+## Pinned browser assets
 
-## Hugging Face Static Space
+- Classic mathematical modules: core `1.4.5`, native photograph body `1.4.3`, Joint tracer `1.0.0`.
+- Model: `models/jet-drain-v3/manifest.json`; the model bytes are checked against its pinned SHA-256 before inference.
+- Classifier input: EXIF-upright original RGB, source-coordinate context crop, white boundary padding, Pillow bilinear resize to 96 × 96, float32 NCHW / 255.
+- Runtime: vendored Pyodide and ONNX Runtime Web `1.31.1`, single-threaded WASM. No CDN or remote model service is needed.
+- Runtime/crop parity tests establish numerical portability, not independent detection accuracy. The current browser integration classifies available photographed candidates; it does not turn a class score into existence or boundary supervision.
 
-创建Static类型Space，上传本目录发布文件，保留此README顶部的`sdk: static`。
-不需要Docker、Gradio、付费计算实例或构建步骤。
+## Deployment
 
-## 本地验证
+The GitHub Pages workflow first preserves the existing public Tool Center and other tools, then installs this application into **`_site/tools/preprocessor` only**. `deploy_v22.py` verifies the ordered archive parts, archive SHA, CRC, exact entry list and each file SHA before writing application files. The transport parts contain public code, pinned runtimes, licenses and the cleaned model only. Private photos, annotation libraries, training tensors, native checkpoints and validation screenshots are excluded.
 
-可使用任意静态HTTP服务预览，例如Python标准库的`python -m http.server 8000`。
-不要使用`file://`直接打开进行Worker测试。部署后访问HTTPS网址即可。
-
-## 官方说明
-
-- [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
-- [Hugging Face Static HTML Spaces](https://huggingface.co/docs/hub/main/en/spaces-sdks-static)
-- [浏览器CompressionStream](https://developer.mozilla.org/en-US/docs/Web/API/CompressionStream)
+The local learning workspace remains the place for annotation correction and model training. This static page provides inference and contour inspection; it does not run a remote Python training server.

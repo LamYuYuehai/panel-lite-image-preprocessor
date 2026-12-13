@@ -47,7 +47,7 @@ function workerCall(message,transfers=[]){
 }
 function newWorker(){
   if(activeWorker)activeWorker.terminate();
-  activeWorker=new Worker(new URL('worker.js',document.baseURI));
+  activeWorker=new Worker(new URL('worker.js?release=v22-jd3-20261213-1',document.baseURI));
   activeWorker.onmessage=({data})=>{
     const task=pending.get(data.id);if(!task)return;
     if(data.progress){status('progress',{stage:data.progress});return}
@@ -77,7 +77,7 @@ function position(event){const r=canvas.getBoundingClientRect();return [(event.c
 function clamped(point){return [Math.max(0,Math.min(original.width-1,point[0])),Math.max(0,Math.min(original.height-1,point[1]))]}
 function convex(points){if(points.length!==4)return true;const turns=points.map((a,i)=>{const b=points[(i+1)%4],c=points[(i+2)%4];return (b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])});return turns.every(v=>v>0)||turns.every(v=>v<0)}
 canvas.onpointerdown=event=>{
-  if(!shown||busy)return;canvas.setPointerCapture(event.pointerId);const point=position(event);
+  if(!shown||busy)return;try{canvas.setPointerCapture(event.pointerId)}catch(_){/* Pointer may already have been released. */}const point=position(event);
   if(activeView==='original'&&picking){const next=[...roi,clamped(point)];if(!convex(next)){status('invalidQuad');return}roi=next;if(roi.length===4)picking=false;markDirty();draw();return}
   const index=activeView==='original'?roi.findIndex(p=>Math.hypot(p[0]-point[0],p[1]-point[1])*zoom<16):-1;drag={index,x:event.clientX,y:event.clientY};
 };
