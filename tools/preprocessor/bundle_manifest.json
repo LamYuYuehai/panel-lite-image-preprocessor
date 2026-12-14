@@ -1,23 +1,23 @@
 {
   "format": "panel-lite-v22-public-model-bundle-v1",
-  "release": "v25-sync-20261214-1",
-  "archive_bytes": 42561184,
-  "archive_sha256": "d8038f19cca7b6663e07f496f97de9671c4eb57ef615812d88bcf0af683835f7",
+  "release": "v25-sync-20261215-2",
+  "archive_bytes": 42565708,
+  "archive_sha256": "6e62c8b0b3cf01d7f611d536337272e0a492d475d50d6a0f75cf7e5c9e453486",
   "chunks": [
     {
       "name": "application.zip.001",
       "bytes": 18874368,
-      "sha256": "a84969cc5f8de8f70cc49a37d3c3e11c5ab5f3c26ec26d1a40429c564783bda6"
+      "sha256": "a3b169e259b558ae279eeb83fc65abf609a01a002e11e7295845b4c6502e00e0"
     },
     {
       "name": "application.zip.002",
       "bytes": 18874368,
-      "sha256": "922f31d66103fb6c10f210338185c88c3833c20d1b631247b7e9b08657c5473e"
+      "sha256": "f88242c12060677b95c3c5441baf3d1e96382cc1d98ba72101b31a0c261c5038"
     },
     {
       "name": "application.zip.003",
-      "bytes": 4812448,
-      "sha256": "32df47de091543b78c495d376439d21d43f4eac528964c1cda6a16729041a3c8"
+      "bytes": 4816972,
+      "sha256": "402adf9469f50a32cb96d4356a2a9b9f17780c74ec11336a749f49c01d667b91"
     }
   ],
   "entries": {
@@ -95,7 +95,7 @@
     },
     "github-backup-view.js": {
       "bytes": 13832,
-      "sha256": "23aae4eb751a1d411a21f4b94a97350f09617a6da1e84dc839f39e12d3db112d"
+      "sha256": "29f1082bbe77a627d55ff4790d32268e0f8d674432559425f39489a2b8b4b630"
     },
     "i18n.js": {
       "bytes": 67599,
@@ -103,7 +103,7 @@
     },
     "index.html": {
       "bytes": 14321,
-      "sha256": "6ea8db76b82fac37e8faad240568cd5ee7706617a60c25fe2b97aaa5323f31f5"
+      "sha256": "e6318adc055f22077c6a569aae1493f59231387850ee3277b7c7b1910ad1bf57"
     },
     "jpeg-source.js": {
       "bytes": 763,
@@ -146,8 +146,8 @@
       "sha256": "bac9a6d95fe9c04a2e93862b3c9669aeca3522ac8aab7c0a879cf24c98641db3"
     },
     "Panel_Lite_Training_V25.zip": {
-      "bytes": 633042,
-      "sha256": "45bddfa8591d79c50c98e408df626d7342bf98e5021d9c7b206bb9e273729402"
+      "bytes": 637703,
+      "sha256": "ef4d1bcc29a0be156b87bebc188af8959671c5ac1db32d9a3947bd125c758f17"
     },
     "png.js": {
       "bytes": 2948,

@@ -17,7 +17,7 @@
  function snapshot(){const d=globalThis.ImprintReviewDrafts?.snapshot();if(!d||!A.state().valid)throw Error(t('needResult'));return {...A.backupSnapshot(Object.keys(d.edits)),draft:d}}
  async function run(type,extra={}){
   if(worker)return;busy(true);$('backupReceipt').hidden=true;
-  const turn=++sequence;worker=new Worker('./backup-worker.js?release=v25-sync-20261214-1');
+  const turn=++sequence;worker=new Worker('./backup-worker.js?release=v25-sync-20261215-2');
   try{
    const result=await new Promise((resolve,reject)=>{pending={resolve,reject};worker.onmessage=({data:r})=>{if(r.id!==turn)return;if(r.phase){show(r.phase);return}if(r.error)reject(Error(r.error));else resolve(r.result)};worker.onerror=()=>reject(Error('Backup worker could not start'));const request={id:turn,type,...extra};worker.postMessage(request,extra.snapshot?[extra.snapshot.original]:extra.bytes?[extra.bytes]:[])});
    if(type==='list'){
