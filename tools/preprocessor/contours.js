@@ -6,7 +6,7 @@ const CP=(()=>{
   let encodedOriginal=null,pyWorker=null,pySequence=0,epoch=0,model=null,sourcePoints=null,rectifiedPoints=null;
   let tasks=new Map(),selectedId=null,preferredInstanceId=null,page=0,lastProgress=null,progressTimer=null;
   let missingSelected=null,missingPage=0,missingKind='all',missingConfidence=0,showMissingMarkers=true;
-  let resultRevision=null,classificationJobId=null,classifying=false,classifierFailure=null;
+  let resultRevision=null,classificationJobId=null,classifying=false,classifierFailure=null,automaticRequest=false;
   const CLASSIFIER_SHA='08e9e1ac25db1ffea3c82f63fa00ef33a500a90f3999b5423726aa4e9e82c8a7';
   const PAGE_SIZE=100,paths=new Map();
   const instanceKey=c=>String(c.instanceId??c.stableInstanceId??c.id);
@@ -149,7 +149,7 @@ const CP=(()=>{
   }
   function makeWorker(){
     if(pyWorker)return;
-    pyWorker=new Worker(new URL('contour-worker.js?release=v23-learning-20261214-1',document.baseURI));
+    pyWorker=new Worker(new URL('contour-worker.js?release=v24-cnn-20261214-1',document.baseURI));
     pyWorker.onmessage=({data})=>{
       if(data.type==='progress'){lastProgress=data;renderProgress();return}
       if(data.type==='diagnostic'){console.debug(data.message);return}
@@ -181,12 +181,12 @@ const CP=(()=>{
     return work(async()=>{
       if(!original||!encodedOriginal)throw uiError('needOriginal');if(roi.length!==4)throw uiError('needCorners');
       const plan=sizePlan();if(plan.error){$('py_dimensionControls').open=true;throw uiError(plan.error,plan.errorParams||plan)}
-      const turn=++epoch;dirty=true;hasResult=false;cache={};reset();
+      const turn=++epoch,autoPreset=automaticRequest;automaticRequest=false;dirty=true;hasResult=false;cache={};reset();
       $('cancelProcess').hidden=false;$('computeProgress').hidden=false;$('computeProgress').value=0;
       status('runtime');
       try{
         const bytes=encodedOriginal.slice(0);
-        const response=await call({type:'process',bytes,roiCorners:roi.map(p=>p.slice()),params:params()},[bytes]);
+        const response=await call({type:'process',bytes,roiCorners:roi.map(p=>p.slice()),params:params(),autoPreset},[bytes]);
         if(turn!==epoch)throw uiError('cancelled');
         await commit(response,turn);
         status('pythonComplete');
@@ -514,11 +514,36 @@ const CP=(()=>{
   // local verification, without coupling this independent tool to Studio.
 
   const reviewAccess=Object.freeze({
-   state:()=>({model,valid:!!model&&!dirty&&isPython(),busy,epoch,resultRevision,active:['overlay','final'].includes(activeView),classificationActive:classificationActive()}),
+   state:()=>({model,hasOriginal:!!original&&!!encodedOriginal,selectedId,valid:!!model&&!dirty&&isPython(),busy,epoch,resultRevision,active:['overlay','final'].includes(activeView),classificationActive:classificationActive()}),
    binding:()=>model?{source_pixel_sha256:model.sourcePixelSHA256,source_file_sha256:model.sourceFileSHA256,rectified_pixel_sha256:model.rectifiedPixelSHA256,source_dimensions:[model.sourceWidth,model.sourceHeight],roi:model.roiCorners,parameters:model.parameters,module_hashes:model.moduleHashes}:null,
    rows:()=>{const rows=[...(model?.contours||[]),...(model?.outerBoundaryReviews||[]),...(model?.sourcePositionReviews||[])];return rows.map(c=>({id:instanceKey(c),bounds:[c.x,c.y,c.x+c.width,c.y+c.height],center:c.sourceReviewCenter||c.sourceFittedCenter||(c.kind==='source_position_review'?[c.x,c.y]:[c.centroidX,c.centroidY]),get role(){return displayRole(c)},polygon:()=>{if(!Number.isInteger(c.vertexOffset)||c.filledInstance===false)return null;const q=[];for(let i=c.vertexOffset*2;i<(c.vertexOffset+c.vertexCount)*2;i+=2)q.push([sourcePoints[i],sourcePoints[i+1]]);return q}})).filter(r=>r.center?.length===2&&r.center.every(Number.isFinite)&&r.center[0]>=0&&r.center[1]>=0&&r.center[0]<model.sourceWidth&&r.center[1]<model.sourceHeight)},
    request:async payload=>{const reference=model,turn=epoch,revision=resultRevision;if(!model||dirty||busy)throw Error('Process an original image first');const response=await call({...payload,resultRevision:revision});if(reference!==model||turn!==epoch||revision!==resultRevision||dirty||response.resultRevision!==revision)throw Error('Result changed during review');return response.spatial},
    focus:p=>{shown=original;setView('final');zoom=Math.max(zoom,Math.min(4,canvas.width/250,canvas.height/250));pan={x:canvas.width/2-p[0]*zoom,y:canvas.height/2-p[1]*zoom};draw()},
+   explainCrop:async(instanceId,modelId)=>{
+    const reference=model,turn=epoch,revision=resultRevision;
+    if(!model||dirty||busy||!CLASSIFIER_CATALOG[modelId])throw Error('Choose an original result and a J/D model first');
+    const response=await call({type:'explainCrop',instanceId,modelId,sourcePixelSHA256:model.sourcePixelSHA256,resultRevision:revision});
+    if(reference!==model||turn!==epoch||revision!==resultRevision||dirty||response.resultRevision!==revision||response.sourcePixelSHA256!==model.sourcePixelSHA256||response.instanceId!==instanceId||response.modelSHA256!==CLASSIFIER_CATALOG[modelId]||$('classModel').value!==modelId)throw Error('CNN crop source/model changed');
+    return response;
+   },
+   quickAnalyze:async defaults=>{
+    if(busy||!original||!encodedOriginal)throw Error('Import an original image first');
+    const source=encodedOriginal;
+    if(roi.length!==4){roi=[[0,0],[original.width-1,0],[original.width-1,original.height-1],[0,original.height-1]];picking=false}
+    const plan=ImprintQuickPlan.create({roi,sourceDimensions:[original.width,original.height],defaults});
+    $('processingMode').value='python_contours';
+    for(const e of settings.querySelectorAll('[data-py-param]')){
+     const key=e.id.slice(3),mapped=key==='binarization'?'thresholdMode':key==='finalThreshold'?'threshold':key;
+     if(e.type==='checkbox')e.checked=!!plan.parameters[mapped];else e.value=String(plan.parameters[mapped]);
+    }
+    $('classModel').value='jet-drain-trained64';markDirty();automaticRequest=true;
+    try{await $('process').onclick()}finally{automaticRequest=false}
+    if(source!==encodedOriginal||dirty||!model?.autoAnalysis)throw Error('Automatic processing did not finish');
+    $('py_polarity').value=model.parameters.polarity;
+    await $('classify').onclick();
+    if(source!==encodedOriginal||dirty||!classificationActive())throw Error('Automatic J/D classification did not finish');
+    modeUI();return {...plan,width:model.width,height:model.height,polarity:model.parameters.polarity};
+   },
    sourcePosition:position,select:id=>select(id,false),download
   });
   return Object.freeze({reviewAccess,getResult:()=>model?{...model,classification:exportClassification(),classificationView:classificationView(),contours:model.contours.map(contourJSON)}:null,

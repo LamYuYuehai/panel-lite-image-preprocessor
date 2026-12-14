@@ -130,6 +130,59 @@ packed
   self.postMessage({id,ok:true,result:model,resultRevision,sourcePoints:sourcePoints.buffer,rectifiedPoints:rectifiedPoints.buffer,grayscale:gray.buffer,binary:binary.buffer},[sourcePoints.buffer,rectifiedPoints.buffer,gray.buffer,binary.buffer]);
   await py.runPythonAsync('del packed,encoded_gray,encoded_binary');
 }
+const AUTO_ANALYSIS_SHA='9c10b49ec94593a44b74463b553414ee282b124019f3fa595face32919f7ffd8';
+let autoHelper=null,cropHelper=null;
+const explanationCrops=new Map();
+async function autoInitialize(){
+ if(!autoHelper)autoHelper=(async()=>{
+  const response=await fetch(new URL('./python/auto_analysis.py',self.location.href),{cache:'no-store'});
+  if(!response.ok)throw Error('Automatic preset module unavailable');
+  const bytes=new Uint8Array(await response.arrayBuffer());if(await sha256(bytes)!==AUTO_ANALYSIS_SHA)throw Error('Automatic preset module SHA mismatch');
+  py.FS.writeFile('/auto_analysis.py',bytes);await py.runPythonAsync('import auto_analysis as _automatic_analysis');
+ })().catch(e=>{autoHelper=null;throw e});await autoHelper;
+}
+async function cropInitialize(){
+ if(!cropHelper)cropHelper=(async()=>{
+  if(classifierReady){const c=await classifierReady;return c.helperSHA}
+  await py.loadPackage('pillow');
+  const response=await fetch(new URL('./python/classifier_preprocess.py?v='+CORE_VERSION,self.location.href),{cache:'no-store'});
+  if(!response.ok)throw Error('Original crop helper unavailable');
+  const bytes=new Uint8Array(await response.arrayBuffer());if(await sha256(bytes)!=='51ef9a4d99fb864401e0cef173f0966a68c30f58b582ae2062bf1a2273bc2428')throw Error('Original crop helper SHA mismatch');
+  py.FS.writeFile('/classifier_preprocess.py',bytes);await py.runPythonAsync('import classifier_preprocess as _class_crops');return await sha256(bytes);
+ })().catch(e=>{cropHelper=null;throw e});await cropHelper;
+}
+async function explainCrop(data){
+ if(!current||!originalEncoded||data.sourcePixelSHA256!==current.sourcePixelSHA256||data.resultRevision!==resultRevision||typeof data.instanceId!=='string')throw Error('CNN crop belongs to another source/result');
+ if(!self.ImprintRoleClassifier)importScripts('./neural-class.js?release=v24-cnn-20261214-1');
+ const modelPin=ImprintRoleClassifier.CATALOG[data.modelId];if(!modelPin)throw Error('Unknown CNN model');
+ const cropKey=resultRevision+':'+data.instanceId;let item=explanationCrops.get(cropKey),cacheHit=!!item;
+ if(!item){
+  await cropInitialize();if(await sha256(originalEncoded)!==current.sourceFileSHA256)throw Error('CNN encoded-source SHA mismatch');
+  const raw=originalEncoded,jpeg=raw[0]===255&&raw[1]===216;
+  if(jpeg){const {decodeJpeg}=await import('./jpeg-source.js?v='+CORE_VERSION);const q=await decodeJpeg(raw.buffer);py.globals.set('explain_rgb_bytes',q.rgb);py.globals.set('explain_w',q.width);py.globals.set('explain_h',q.height)}else py.globals.set('explain_encoded',raw);
+  py.globals.set('explain_jpeg',jpeg);py.globals.set('explain_id',data.instanceId);
+  try{
+   const crop=JSON.parse(await py.runPythonAsync(`
+if explain_jpeg:
+    _explain_rgb=np.frombuffer(bytes(explain_rgb_bytes),np.uint8).reshape((explain_h,explain_w,3))
+else:
+    _explain_decoded=cv2.imdecode(np.frombuffer(bytes(explain_encoded),np.uint8),cv2.IMREAD_COLOR)
+    if _explain_decoded is None:raise ValueError('Original RGB decoding failed')
+    _explain_rgb=cv2.cvtColor(_explain_decoded,cv2.COLOR_BGR2RGB)
+_class_crops.verify_source(_explain_rgb,result)
+_explain_job=_class_crops.classifier_jobs(result,[explain_id],2.5)[0]
+if not _explain_job['box']:raise ValueError('No valid original crop for this contour')
+_explain_input,_explain_meta=_class_crops.classifier_tensor(_explain_rgb,_explain_job['box'],96)
+_explain_preview=np.rint(_explain_input[0].transpose(1,2,0)*255).astype(np.uint8).tobytes()
+json_text(_explain_meta)
+`));
+   const proxy=py.globals.get('_explain_input');let input;try{const v=proxy.getBuffer('f32');try{input=v.data.slice()}finally{v.release()}}finally{proxy.destroy()}
+   item={input,rgb:copyPythonBytes('_explain_preview'),crop};explanationCrops.set(cropKey,item);while(explanationCrops.size>4)explanationCrops.delete(explanationCrops.keys().next().value);
+  }finally{await py.runPythonAsync("for _k in ('explain_rgb_bytes','explain_encoded','_explain_rgb','_explain_decoded','_explain_job','_explain_input','_explain_meta','_explain_preview'):globals().pop(_k,None)")}
+ }
+ const input=item.input.slice(),rgb=item.rgb.slice();
+ self.postMessage({id:data.id,ok:true,instanceId:data.instanceId,modelId:data.modelId,modelSHA256:modelPin.sha,resultRevision,sourcePixelSHA256:current.sourcePixelSHA256,crop:item.crop,cropCacheHit:cacheHit,input:input.buffer,rgb:rgb.buffer},[input.buffer,rgb.buffer]);
+}
 let classifierModelId=null;
 async function initializeClassifier(modelId='jet-drain-v3'){
   if(classifierReady&&classifierModelId===modelId)return classifierReady;
@@ -143,7 +196,7 @@ async function initializeClassifier(modelId='jet-drain-v3'){
     if(helperSHA!=='51ef9a4d99fb864401e0cef173f0966a68c30f58b582ae2062bf1a2273bc2428')throw Error('Classifier crop-helper SHA mismatch');
     py.FS.writeFile('/classifier_preprocess.py',bytes);
     await py.runPythonAsync('import classifier_preprocess as _class_crops');
-    importScripts(new URL('./neural-class.js?release=v23-learning-20261214-1',self.location.href).href);
+    importScripts(new URL('./neural-class.js?release=v24-cnn-20261214-1',self.location.href).href);
     const runtime=await ImprintRoleClassifier.create({modelId});runtime.helperSHA=helperSHA;return runtime;
   })().catch(error=>{classifierReady=null;throw error});return classifierReady;
 }
@@ -226,6 +279,7 @@ async function handleMessage(data){
     await initialize();
     if(data.type==='init'){self.postMessage({id,ok:true,moduleHashes,actualVersions});return}
     if(data.type==='classify'){await classify(data);return}
+    if(data.type==='explainCrop'){await explainCrop(data);return}
     if(data.type==='spatialReview'){await spatialReview(data);return}
     if(data.type==='missing'){
       if(!current)throw Error('No current result');
@@ -263,15 +317,29 @@ json_text({'dtype':array.dtype.str,'shape':list(array.shape)})
       const transfers=files.map(f=>f.data.buffer);self.postMessage({id,ok:true,files},transfers);return;
     }
     if(data.type!=='process')throw Error('Unsupported operation');
-    current=null;currentMissing=null;originalEncoded=null;const raw=new Uint8Array(data.bytes),jpeg=raw[0]===255&&raw[1]===216;
+    current=null;currentMissing=null;originalEncoded=null;explanationCrops.clear();const raw=new Uint8Array(data.bytes),jpeg=raw[0]===255&&raw[1]===216;
     const fileHash=await sha256(raw);
     py.globals.set('source_orientation_json',JSON.stringify({format:jpeg?'JPEG':'other',encodedExifOrientation:jpeg?jpegExifOrientation(raw):null,decoder:jpeg?'pinned MozJPEG WASM with preserveOrientation=true':'OpenCV image decoder',coordinateBasis:'decoded original-image pixel centers used by the ROI and homography'}));
     if(jpeg){const {decodeJpeg}=await import('./jpeg-source.js?v='+CORE_VERSION);const decoded=await decodeJpeg(data.bytes);py.globals.set('source_rgb',decoded.rgb);py.globals.set('source_width',decoded.width);py.globals.set('source_height',decoded.height)}
     else py.globals.set('input_bytes',raw);
     py.globals.set('is_jpeg',jpeg);py.globals.set('roi_json',JSON.stringify(data.roiCorners));py.globals.set('params_json',JSON.stringify(data.params));py.globals.set('source_file_hash',fileHash);
+    if(data.autoPreset===true)await autoInitialize();py.globals.set('automatic_requested',data.autoPreset===true);
     await py.runPythonAsync(`
 previous=copy.deepcopy(globals().get('result'))
-if is_jpeg:
+if automatic_requested:
+    if is_jpeg:
+        pixels=np.frombuffer(bytes(source_rgb),np.uint8).reshape((source_height,source_width,3))
+        del source_rgb
+    else:
+        _auto_decoded=cv2.imdecode(np.frombuffer(bytes(input_bytes),np.uint8),cv2.IMREAD_COLOR)
+        if _auto_decoded is None:raise ValueError('Original image decoding failed')
+        pixels=cv2.cvtColor(_auto_decoded,cv2.COLOR_BGR2RGB)
+        del _auto_decoded,input_bytes
+    _auto_parameters,_auto_report=_automatic_analysis.choose(pixels,json.loads(roi_json),json.loads(params_json))
+    result,stages=process_rgb(pixels,json.loads(roi_json),_auto_parameters,notify,previous_model=previous)
+    result['autoAnalysis']={**_auto_report,'source_pixel_sha256':result['sourcePixelSHA256'],'analysis_dimensions':[result['width'],result['height']]}
+    del pixels,_auto_parameters,_auto_report
+elif is_jpeg:
     pixels=np.frombuffer(bytes(source_rgb),np.uint8).reshape((source_height,source_width,3))
     result,stages=process_rgb(pixels,json.loads(roi_json),json.loads(params_json),notify,previous_model=previous)
     del source_rgb,pixels

@@ -47,7 +47,7 @@ function workerCall(message,transfers=[]){
 }
 function newWorker(){
   if(activeWorker)activeWorker.terminate();
-  activeWorker=new Worker(new URL('worker.js?release=v23-learning-20261214-1',document.baseURI));
+  activeWorker=new Worker(new URL('worker.js?release=v24-cnn-20261214-1',document.baseURI));
   activeWorker.onmessage=({data})=>{
     const task=pending.get(data.id);if(!task)return;
     if(data.progress){status('progress',{stage:data.progress});return}

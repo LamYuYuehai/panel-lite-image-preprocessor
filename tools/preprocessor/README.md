@@ -1,6 +1,28 @@
-# Image Preprocessor V2.3 — Learning and Review
+# Image Preprocessor V2.4 — CNN Visualization and One-click Analysis
 
-V2.3 keeps the V2.2 Classic image/contour workflow and adds browser draft annotation and source-coordinate spatial review. It runs on GitHub Pages without a remote image-processing service. English, Japanese and Chinese are available.
+V2.4 keeps the Classic workflow, the published J/D classifiers, V2.3 draft annotation and spatial review. It adds actual CNN intermediate feature maps and a one-click starting preset. English, Japanese and Chinese are available. Images stay on the device; no training or account synchronization service is added.
+
+## One-click analysis
+
+Click **One-click analysis** after importing an original photograph. Clicking it before import opens the image picker and starts analysis after the import. It preserves the existing four-corner ROI (full image by default), restores the established contour defaults, enables photographic auto scale, chooses bright/dark polarity from a bounded 256×256 original-ROI sample, and uses one refinement round. A dark preset requires strong discrete-object evidence; uncertain polarity retains the bright starting preset.
+
+Large-image analysis is limited to at most 2 million rectified pixels, with source aspect preserved. Small inputs retain the original analysis dimensions. The label raster uses 2× for at most 0.5 million analysis pixels, otherwise 1×. This lowers memory requirements, but reduced analysis can miss very small features. Exports still refer to original source coordinates. The unchanged Classic pipeline remains responsible for fitting, audits and uncertain boundaries.
+
+The button then explicitly runs the existing **trained64** J/D classifier. When complete, inspect the result and use the missing/anomaly review buttons as needed. These are automatic starting settings, not a guarantee of optimal parameters or scientifically confirmed defects. Manual controls remain available.
+
+## Actual CNN visualization
+
+1. Select a contour or a stable-ID table cell.
+2. Open **Show feature maps**. The dedicated explanation Worker loads only now.
+3. Inspect the original 96×96 RGB input, all three convolution outputs and their ReLU activations. Click a layer and page through its channels; only eight gallery maps are drawn at a time.
+4. Inspect whole-crop and center-region pooling contributions, bias, actual logits, softmax scores and the existing 0.80 score / 0.20 margin gates. Unknown remains abstention. Per-map min/max scaling is displayed; activation brightness is not a defect-location attribution.
+5. Export the source-bound CNN explanation JSON if needed.
+
+Explanation graphs expose intermediate tensors from the exact published models. Operators and initializers are unchanged, and the normal classification graphs remain byte-identical to V2.3. Original-RGB crop arithmetic and source verification are shared with normal classification. The viewer does not use canvas overlays, draft geometry or class labels as model input, and does not modify Classic results or saved classes.
+
+Selection is debounced; at most one crop/inference is active and later clicks are coalesced. Four source/model-bound explanation entries and four small crop tensors are cached. Panning and zooming do not trigger inference. Closing the panel terminates its dedicated Worker. Source/result/model changes reject stale responses. Heavy feature buffers and the ONNX runtime are never added to the pan/zoom drawing path.
+
+The visualization interaction is inspired by [CNN Explainer](https://poloclub.github.io/cnn-explainer/). This implementation uses our own source-bound J/D model and inference graphs; it does not substitute the reference site's model or training data.
 
 ## Process and classify
 
@@ -29,11 +51,11 @@ Local PyTorch training and the full local learning workspace continue to run on 
 
 ## 日本語
 
-Classicを残したV2.3です。診断用J/Dモデルを選択して明示的に分類できます。Shift＋クリック／範囲選択で複数輪郭を選び、J／Dで一括分類します。輪郭のドラッグ編集は独立した下書きで、元のClassic結果は保持されます。欠落・異常の計算候補は原画像で確認してください。下書きは端末に保存・JSONで書き出せます。学習はローカルPython環境で実行し、GitHub Pagesでは行いません。
+Classicを残したV2.4です。診断用J/Dモデルを選択して明示的に分類できます。Shift＋クリック／範囲選択で複数輪郭を選び、J／Dで一括分類します。輪郭のドラッグ編集は独立した下書きで、元のClassic結果は保持されます。欠落・異常の計算候補は原画像で確認してください。下書きは端末に保存・JSONで書き出せます。学習はローカルPython環境で実行し、GitHub Pagesでは行いません。
 
 ## 简体中文
 
-V2.3在Classic基础上增加学习分类和复核。选择诊断模型后明确点击分类；Shift多选后按J／D批量标注。轮廓拖动修改单独存为草稿，原Classic结果保持可用。预测缺失／异常使用同类点阵和几何偏离计算，只生成待复核位置，不自动确认真实缺失。草稿保存在当前浏览器，并可导出JSON备份。完整训练继续在本地Python环境运行；浏览器草稿需要本地导入适配和明确审核后才能用于监督训练。
+V2.4在Classic基础上增加学习分类和复核。选择诊断模型后明确点击分类；Shift多选后按J／D批量标注。轮廓拖动修改单独存为草稿，原Classic结果保持可用。预测缺失／异常使用同类点阵和几何偏离计算，只生成待复核位置，不自动确认真实缺失。草稿保存在当前浏览器，并可导出JSON备份。完整训练继续在本地Python环境运行；浏览器草稿需要本地导入适配和明确审核后才能用于监督训练。
 
 ## Publication and verification
 
@@ -41,4 +63,4 @@ Only public program files, pinned runtimes, licenses and cleaned ONNX inference 
 
 Actual ONNX Runtime Web 1.31.1 CPU WASM parity covers both published classifiers on 220 prepared development inputs each. Numerical parity is not independent accuracy. The twelve Classic modules are unchanged; the spatial module is SHA-pinned separately. The Pages workflow verifies archive parts, CRC, entry names, byte counts and asset SHAs before installation. The other tools retain their sources.
 
-Release: `v23-learning-20261214-1`.
+Release: `v24-cnn-20261214-1`.
