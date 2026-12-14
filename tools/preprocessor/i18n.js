@@ -180,6 +180,12 @@ const PanelI18n=(()=>{
   Object.assign(catalog,{classificationRunning:['正在从原图 RGB 运行诊断模型，Classic 几何不变。','原画像RGBから診断モデルを実行中。Classic形状は変更しません。','Running the diagnostic model on original RGB; Classic geometry is unchanged…']});
   Object.assign(catalog,{classificationWaiting:['已选择诊断模型，请点击分类；未自动推理。','診断モデルを選択しました。分類を実行してください。','Diagnostic model selected. Click Classify; inference is not automatic.']});
   Object.assign(catalog,{pageTitle:['Panel Lite 图像预处理 V2.4 · CNN与一键分析','Panel Lite 画像前処理 V2.4 · CNN・ワンクリック解析','Panel Lite Image Preprocessor V2.4 · CNN and One-click Analysis'],subtitle:['图像预处理 V2.4 · CNN与一键分析','画像前処理 V2.4 · CNN・ワンクリック解析','Image Preprocessor V2.4 · CNN and One-click Analysis']});
+  Object.assign(catalog,{
+    reviewSidebar:['复核与选择','確認と選択','Review and selection'],
+    reviewPrompt:['点击一键分析后，可在这里选择轮廓并标注。按住 Ctrl 拖动图片。','ワンクリック解析後、ここで輪郭を選択して分類できます。Ctrl＋ドラッグで画像を移動。','Run One-click analysis to select and label contours here. Ctrl + drag moves the image.'],
+    imageGestureHint:['Ctrl＋拖动：任意模式下平移图片 · 滚轮：缩放','Ctrl＋ドラッグ：どのモードでも画像を移動 · ホイール：拡大縮小','Ctrl + drag: move the image in any mode · Wheel: zoom'],
+    roiHint:['在原图视图拖动四角。顺序为左上、右上、右下、左下。按住 Ctrl 拖动可平移图片，不修改四角；滚轮缩放。','原画像の四隅を左上、右上、右下、左下の順にドラッグ。Ctrl＋ドラッグは四隅を変更せず画像を移動。ホイールで拡大縮小。','Drag the four corners in Original view: top left, top right, bottom right, bottom left. Ctrl + drag pans without changing corners; wheel to zoom.']
+  });
   for(const entry of Object.values(catalog))Object.freeze(entry);
   Object.freeze(catalog);
   const legacy={

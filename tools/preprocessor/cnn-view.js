@@ -8,7 +8,7 @@
  };
  const t=(k,p={})=>words[I.getLanguage().startsWith('zh')?'zh':I.getLanguage()==='ja'?'ja':'en'][k].replace(/\{(\w+)\}/g,(_,k)=>p[k]??'');
  const el=(tag,text,className)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(className)e.className=className;return e};
- const panel=el('section',null,'cnn-panel');panel.id='cnnPanel';panel.innerHTML='<div class="cnn-bar"><h2 id="cnnTitle"></h2><button id="cnnToggle" aria-expanded="false" aria-controls="cnnBody"></button></div><p id="cnnIntro" class="cnn-note"></p><div id="cnnBody" hidden><p id="cnnStatus" class="assist-status cnn-loading" role="status"></p><div id="cnnContent"></div></div>';$('canvasWrap').after(panel);
+ const panel=el('section',null,'cnn-panel');panel.id='cnnPanel';panel.innerHTML='<div class="cnn-bar"><h2 id="cnnTitle"></h2><button id="cnnToggle" aria-expanded="false" aria-controls="cnnBody"></button></div><p id="cnnIntro" class="cnn-note"></p><div id="cnnBody" hidden><p id="cnnStatus" class="assist-status cnn-loading" role="status"></p><div id="cnnContent"></div></div>';$('reviewWorkspace').after(panel);
  let open=false,picked=null,hasSelection=false,timer=null,worker=null,workerTask=null,serial=0,inflight=false,inflightKey=null,retryAfterFlight=false,sourcePin=null,shownKey=null,current=null,channelPage=0,layerIndex=0,kind='activation',notice='pick';
  const cache=new Map();
  const selected=()=>hasSelection?picked:A.state().selectedId;

@@ -1,23 +1,23 @@
 {
   "format": "panel-lite-v22-public-model-bundle-v1",
-  "release": "v24-cnn-20261214-1",
-  "archive_bytes": 41904737,
-  "archive_sha256": "cffce2f6312f3c8d6ebea337f8886a2f474a6f78d32c55f5d17e40701faa56bd",
+  "release": "v24-layout-20261214-1",
+  "archive_bytes": 41907180,
+  "archive_sha256": "048c7babea8ee7c057d7c6439c9b8602d8fb497a6b7ce541d8d072064f3e0747",
   "chunks": [
     {
       "name": "application.zip.001",
       "bytes": 18874368,
-      "sha256": "f34b418659875243e87765b65ce13353fd97682d445489c43c333abcc46a1c6b"
+      "sha256": "c00c7f168b297769c25d9187394f5c57803b3d698c7b7090a70d3c89e7dfddbe"
     },
     {
       "name": "application.zip.002",
       "bytes": 18874368,
-      "sha256": "536dd3e0a45838d63606e66f4cacb80880e574c696e6a147fde606f5f92e5219"
+      "sha256": "91ce21c658fb425bb085221b4a588aef2a7a7da72898067d549a6afdde039edf"
     },
     {
       "name": "application.zip.003",
-      "bytes": 4156001,
-      "sha256": "07e971ed28516d7ba8449e9d73b23561df8d58b241f9b1006d907c9803ba5475"
+      "bytes": 4158444,
+      "sha256": "804109d0b17e5b3adf6c3db30ed8a4a3ebfe44f2aee3d1e4ee36ddac5b1b2613"
     }
   ],
   "entries": {
@@ -38,8 +38,8 @@
       "sha256": "78967a9212115d0e7356034786056987c43c68433e852d0b9dcd99ff69e443af"
     },
     "cnn-view.js": {
-      "bytes": 15878,
-      "sha256": "33a6ee2ac8a6839d250139b57a36e8317b88cde5210694010b04add50d4477e8"
+      "bytes": 15883,
+      "sha256": "c6dee84a7536887c1da2a1ebb66187fde534c84be3389e87831e2b7789fd280e"
     },
     "cnn-worker.js": {
       "bytes": 1156,
@@ -66,12 +66,12 @@
       "sha256": "3af4c89993b7c3edb9e16a4ebd9a61effc8a27cb58f28fdbf2fbd7100f1faaa5"
     },
     "i18n.js": {
-      "bytes": 65789,
-      "sha256": "3fd4df50b4d68ffdcde7a45264761df38a18249bf1d4f9eaf3ed89f44085dafb"
+      "bytes": 66949,
+      "sha256": "077f87e41b4943e0ebbd35b0802e5195d0195487b65df1fedd68cb5548e9d9f5"
     },
     "index.html": {
-      "bytes": 13200,
-      "sha256": "0d6c24fdd14f12a616884007cd81d5dbdd09b3fec33ededf1bbab4e062c81f6e"
+      "bytes": 14033,
+      "sha256": "c5f03f2a328a311a1cfc5f264e96417f0bd371e5ff3a99f37be2345e6d1b8a13"
     },
     "jpeg-source.js": {
       "bytes": 763,
@@ -202,8 +202,8 @@
       "sha256": "45db9926c3b97d577edd6a11d2b5d51ca87369a8bdc75205ba9efab1c4b37913"
     },
     "review-tools.js": {
-      "bytes": 24091,
-      "sha256": "18dcf50cdcaadcb6198470a1b065fe60acf6300f4ec8ca816d1e9a811d1a050b"
+      "bytes": 25364,
+      "sha256": "48516907d5fc9f594b6caa1211aac82cb7d27a385d55bd2fa3bbfe82857e31cf"
     },
     "size-plan.js": {
       "bytes": 2851,
@@ -320,6 +320,10 @@
     "worker.js": {
       "bytes": 861,
       "sha256": "5cf2175dd9c330c2f3a9132b9fe2b5afd482eba1d221bb429fbea0beb3487adb"
+    },
+    "workspace-layout.css": {
+      "bytes": 4282,
+      "sha256": "795237afc776b28ea23f0ffdbd292c1e885d8fc93776e63dae3b86044997ce21"
     }
   },
   "private_photos_or_annotations": false
