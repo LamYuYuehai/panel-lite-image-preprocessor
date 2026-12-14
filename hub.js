@@ -23,8 +23,8 @@ const hubMessages={
   online:['在线使用 ↗','ブラウザーで開く ↗','Open Online ↗'],
   instructions:['运行说明','利用手順','Instructions'],
   download:['下载到本地 ↓','端末に保存 ↓','Download Locally ↓'],
-  'version-preprocessor':['V2.2 · 中日英网页版','V2.2 · 中国語・日本語・英語','V2.2 · English / Japanese / Chinese'],
-  'description-preprocessor':['导入图片，设置四角ROI，进行透视矫正与图像预处理。切换灰度／二值结果并导出完整尺寸PNG。','画像を読み込み、四隅ROIを指定して透視補正と前処理を行います。階調・二値画像を切り替え、原寸のPNGを保存できます。','Import an image, select its four-corner ROI, and apply perspective correction and preprocessing. Switch grayscale or binary results and export a full-size PNG.'],
+  'version-preprocessor':['V2.3 · 学习与复核','V2.3 · 学習と確認','V2.3 · Learning and Review'],
+  'description-preprocessor':['保留Classic处理，加入学习J/D分类、Shift批量标注、草稿轮廓编辑和缺失／异常位置计算。图片在本机处理。','Classic処理、学習J/D分類、Shift一括注釈、輪郭下書き編集、欠落・異常の計算候補を端末内で利用できます。','Classic processing, optional learned J/D classification, Shift batch annotation, draft outline editing, and computational missing/anomaly review. Images stay on your device.'],
   'version-studio-v5':['V5 · 交互修正版','V5 · 操作改善版','V5 · InteractionFixed'],
   'description-studio-v5':['面板数据与图像分析工作区，提供画布交互、项目导入导出，以及现有Flow Analysis／ImageJ相关功能。','パネルデータと画像の解析用ワークスペースです。キャンバス操作、プロジェクトの入出力、既存のFlow Analysis／ImageJ関連機能を利用できます。','A workspace for panel data and image analysis, with canvas interaction, project import/export, and the existing Flow Analysis / ImageJ features.'],
   'version-gds-viewer':['浏览器版 · 中日英界面','ブラウザー版 · 中国語・日本語・英語','Browser edition · English / Japanese / Chinese'],
@@ -66,3 +66,4 @@ document.getElementById('hub-language').onchange=event=>{
   try{localStorage.setItem('lam-panel-language',hubLocale);localStorage.setItem(hubDefaultKey,hubDefaultVersion);localStorage.setItem('panelLite.interfaceLanguage',{zh:'zh-CN',ja:'ja',en:'en'}[hubLocale]);localStorage.setItem('panelLite.interfaceLanguage.defaultVersion','english-primary-v1');localStorage.setItem('panel-studio-language',hubLocale);localStorage.setItem('panel-studio-language.defaultVersion','english-primary-v2')}catch(_){}
   renderHub();
 };
+

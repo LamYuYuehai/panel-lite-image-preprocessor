@@ -2,8 +2,8 @@ window.PANEL_TOOLS=[
   {
     "id": "preprocessor",
     "name": "Image Preprocessor",
-    "version": "V2.2 · English / Japanese / Chinese",
-    "description": "Import an image, select its four-corner ROI, and apply perspective correction and preprocessing. Switch grayscale or binary results and export a full-size PNG.",
+    "version": "V2.3 · Learning and Review",
+    "description": "Classic processing, optional learned J/D classification, Shift batch annotation, draft outline editing, and computational missing/anomaly review. Images stay on this device.",
     "url": "tools/preprocessor/",
     "download": "https://github.com/yuyuehai/panel-lite-image-preprocessor/releases/download/v2026.12.08-rc2/Panel_Lite_Image_Preprocessor.zip",
     "available": true,
@@ -30,3 +30,4 @@ window.PANEL_TOOLS=[
     "icon": "⌘"
   }
 ];
+
