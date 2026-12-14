@@ -3,7 +3,7 @@
  const BRANCH='codex/imprint-data',FOLDER='review-backups',DEFAULT_REPO='LamYuYuehai/panel-lite-image-preprocessor',API='https://api.github.com';
  class GitHubError extends Error{constructor(status){super(status===401?'GitHub token is invalid or expired':status===403?'GitHub refused access; check Contents permission and rate limits':status===404?'Repository or backup branch was not found':status===409||status===422?'GitHub changed during upload; retry safely':'GitHub request failed ('+status+')');this.status=status}}
  class Client{
-  constructor({repository=DEFAULT_REPO,token='',fetchImpl=fetch}){if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository))throw Error('Invalid GitHub repository');this.repo=repository;this.token=token.trim();this.fetch=fetchImpl;this.root='/repos/'+repository;}
+  constructor({repository=DEFAULT_REPO,token='',fetchImpl=fetch}){if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository))throw Error('Invalid GitHub repository');this.repo=repository;this.token=token.trim();this.fetch=(...args)=>fetchImpl(...args);this.root='/repos/'+repository;}
   async request(path,{method='GET',body,raw=false,missing=false}={}){
    if(!path.startsWith(this.root+'/')&&path!==this.root)throw Error('GitHub URL escaped the selected repository');
    const headers={Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2026-03-10'};

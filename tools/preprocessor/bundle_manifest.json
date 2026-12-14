@@ -1,23 +1,23 @@
 {
   "format": "panel-lite-v22-public-model-bundle-v1",
-  "release": "v25-sync-20261215-2",
-  "archive_bytes": 42565708,
-  "archive_sha256": "6e62c8b0b3cf01d7f611d536337272e0a492d475d50d6a0f75cf7e5c9e453486",
+  "release": "v25-sync-20261215-3",
+  "archive_bytes": 42565723,
+  "archive_sha256": "bbca21e43b11dd44ce695e06c2a5f4a83251203c6578206a915180c775f90542",
   "chunks": [
     {
       "name": "application.zip.001",
       "bytes": 18874368,
-      "sha256": "a3b169e259b558ae279eeb83fc65abf609a01a002e11e7295845b4c6502e00e0"
+      "sha256": "c89602390b8d9cede1a4aea6ed514fd9dbbd89b6e3e1d060ad80a2b0f482e6c7"
     },
     {
       "name": "application.zip.002",
       "bytes": 18874368,
-      "sha256": "f88242c12060677b95c3c5441baf3d1e96382cc1d98ba72101b31a0c261c5038"
+      "sha256": "27a96b6f8610cf3e2bf21bce7f489aef09142a69a9b234753897dc074f8dd49b"
     },
     {
       "name": "application.zip.003",
-      "bytes": 4816972,
-      "sha256": "402adf9469f50a32cb96d4356a2a9b9f17780c74ec11336a749f49c01d667b91"
+      "bytes": 4816987,
+      "sha256": "ada574318b27a80145960676a92dc35f0a857c92f6005e9fdb3e37c026a32adb"
     }
   ],
   "entries": {
@@ -90,8 +90,8 @@
       "sha256": "3af4c89993b7c3edb9e16a4ebd9a61effc8a27cb58f28fdbf2fbd7100f1faaa5"
     },
     "github-backup-client.js": {
-      "bytes": 5122,
-      "sha256": "9aed44277628fd82beaab263813c23486bd1169ab39a3482fca4ca6441d6f4af"
+      "bytes": 5189,
+      "sha256": "3e019b86df448441219626dd64553e1edbd193f2c5c2512340aa31ea69a39771"
     },
     "github-backup-view.js": {
       "bytes": 13832,
