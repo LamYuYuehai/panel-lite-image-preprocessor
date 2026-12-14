@@ -544,6 +544,14 @@ const CP=(()=>{
     if(source!==encodedOriginal||dirty||!classificationActive())throw Error('Automatic J/D classification did not finish');
     modeUI();return {...plan,width:model.width,height:model.height,polarity:model.parameters.polarity};
    },
+   backupSnapshot:ids=>{
+    if(!model||dirty||busy||!encodedOriginal||!Array.isArray(ids))throw Error('Process the original before creating a backup');
+    const keep=new Set(ids),result={};
+    for(const key of ['version','sourceWidth','sourceHeight','sourceOrientation','sourceFileSHA256','sourcePixelSHA256','rectifiedPixelSHA256','roiCorners','parameters','requestedParameters','moduleHashes','coordinateSystem','homography','inverseHomography','runtime'])result[key]=model[key];
+    for(const key of ['contours','outerBoundaryReviews','sourcePositionReviews'])result[key]=(model[key]||[]).filter(c=>keep.has(instanceKey(c))).map(contourJSON);
+    const classification=exportClassification();result.classification=classification?{...classification,predictions:(classification.predictions||[]).filter(p=>keep.has(p.instance_id))}:null;
+    return {original:encodedOriginal.slice(0),filename:sourceName,result};
+   },
    sourcePosition:position,select:id=>select(id,false),download
   });
   return Object.freeze({reviewAccess,getResult:()=>model?{...model,classification:exportClassification(),classificationView:classificationView(),contours:model.contours.map(contourJSON)}:null,

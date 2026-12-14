@@ -186,6 +186,12 @@ const PanelI18n=(()=>{
     imageGestureHint:['Ctrl＋拖动：任意模式下平移图片 · 滚轮：缩放','Ctrl＋ドラッグ：どのモードでも画像を移動 · ホイール：拡大縮小','Ctrl + drag: move the image in any mode · Wheel: zoom'],
     roiHint:['在原图视图拖动四角。顺序为左上、右上、右下、左下。按住 Ctrl 拖动可平移图片，不修改四角；滚轮缩放。','原画像の四隅を左上、右上、右下、左下の順にドラッグ。Ctrl＋ドラッグは四隅を変更せず画像を移動。ホイールで拡大縮小。','Drag the four corners in Original view: top left, top right, bottom right, bottom left. Ctrl + drag pans without changing corners; wheel to zoom.']
   });
+  Object.assign(catalog,{
+   pageTitle:['Panel Lite 图像预处理 V2.5 · 加密备份与学习','Panel Lite 画像前処理 V2.5 · 暗号化保存と学習','Panel Lite Image Preprocessor V2.5 · Encrypted Backup and Learning'],
+   subtitle:['图像预处理 V2.5 · CNN与加密备份','画像前処理 V2.5 · CNN・暗号化保存','Image Preprocessor V2.5 · CNN and Encrypted Backup'],
+   health:['V2.5 · 本机处理 · 可选加密备份','V2.5 · 端末内処理 · 任意の暗号化保存','V2.5 · Local processing · Optional encrypted backup'],
+   calculationGuide:['计算说明','計算ガイド','Calculation guide']
+  });
   for(const entry of Object.values(catalog))Object.freeze(entry);
   Object.freeze(catalog);
   const legacy={
