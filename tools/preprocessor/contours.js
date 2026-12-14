@@ -110,7 +110,7 @@ const CP=(()=>{
     rasterHint.textContent=t(scale*gap>=Math.SQRT2?'rasterGridHint':'rasterGapWarning',{scale,gap,minimum:safe});rasterHint.classList.toggle('input-warning',scale*gap<Math.SQRT2);
     const marked=/overlay|contour|binary|preprocessed|mask|轮廓|叠加|二值/i.test(sourceName)||model?.warnings?.includes('annotated_source_warning');
     inputWarning.hidden=!marked;inputWarning.textContent=t('annotated_source_warning');
-    sizeUI();classifierUI();
+    sizeUI();classifierUI();document.dispatchEvent(new CustomEvent('imprint-review-state'));
     updateExport();
   }
   function terminate(reason='cancelled'){
@@ -119,6 +119,7 @@ const CP=(()=>{
     $('cancelProcess').hidden=true;$('computeProgress').hidden=true;
   }
   function reset(){
+    document.dispatchEvent(new CustomEvent('imprint-review-reset'));
     resultRevision=null;classificationJobId=null;classifierFailure=null;classifying=false;model=null;sourcePoints=null;rectifiedPoints=null;selectedId=null;missingSelected=null;missingPage=0;page=0;paths.clear();
     missingButton.disabled=true;$('recoverSelected').disabled=true;$('recoverAllVisible').disabled=true;$('computeProgress').hidden=true;lastProgress=null;renderTable();renderMissing();
   }
@@ -148,7 +149,7 @@ const CP=(()=>{
   }
   function makeWorker(){
     if(pyWorker)return;
-    pyWorker=new Worker(new URL('contour-worker.js?release=v22-jd3-20261213-1',document.baseURI));
+    pyWorker=new Worker(new URL('contour-worker.js?release=v23-learning-20261214-1',document.baseURI));
     pyWorker.onmessage=({data})=>{
       if(data.type==='progress'){lastProgress=data;renderProgress();return}
       if(data.type==='diagnostic'){console.debug(data.message);return}
@@ -172,7 +173,7 @@ const CP=(()=>{
     resultRevision=response.resultRevision??null;classificationJobId=null;classifierFailure=null;model=response.result;cache=nextCache;dirty=false;hasResult=true;paths.clear();missingSelected=null;missingPage=0;
     selectedId=model.contours.some(c=>instanceKey(c)===preferredInstanceId)?preferredInstanceId:null;
     page=selectedId?Math.floor(model.contours.findIndex(c=>instanceKey(c)===selectedId)/PAGE_SIZE):0;
-    shown=original;setView('final');fit();renderTable();renderMissing();modeUI();
+    shown=original;setView('final');fit();renderTable();renderMissing();modeUI();document.dispatchEvent(new CustomEvent('imprint-review-frame'));
   }
   const oldProcess=$('process').onclick;
   $('process').onclick=()=>{
@@ -220,8 +221,9 @@ const CP=(()=>{
     }
     finally{$('cancelProcess').hidden=true;$('computeProgress').hidden=true;modeUI()}
   })}
-  function classifierEnabled(){return $('classModel').value==='jet-drain-v3'}
-  function classificationActive(){return classifierEnabled()&&!dirty&&!classifierFailure&&!!model?.classification}
+  const CLASSIFIER_CATALOG=Object.freeze({'jet-drain-v3':CLASSIFIER_SHA,'jet-drain-trained64':'ddcc82407813ed8816857088bc19948fa3d00162ffce403119afed0475a6fcb6'});
+  function classifierEnabled(){return !!CLASSIFIER_CATALOG[$('classModel').value]}
+  function classificationActive(){return classifierEnabled()&&!dirty&&!classifierFailure&&model?.classification?.model_id===$('classModel').value}
   function prediction(c){return c?.physical_role_prediction||null}
   function storedRole(c){const role=c.physicalRole??c.physical_role;return ['Jet','Drain'].includes(role)?role:'unknown'}
   function displayRole(c){return storedRole(c)!=='unknown'?storedRole(c):classificationActive()?prediction(c)?.physical_role||'unknown':'unknown'}
@@ -235,12 +237,12 @@ const CP=(()=>{
     const report=model?.classification,counts={Jet:0,Drain:0,unknown:0};for(const p of report?.predictions||[])counts[p.physical_role]++;
     const state=classifying?'classificationRunning':classifierFailure?'classificationFailed':report?classificationActive()?'classificationReady':'classificationOffRetained':classifierEnabled()?'classificationWaiting':'classificationOff';
     $('classificationStatus').textContent=t(state,classifierFailure?{message:classifierFailure}:counts);$('classificationStatus').classList.toggle('input-warning',!!classifierFailure);
-    $('classificationMeta').textContent=report?t('classificationProvenance',{model:report.model_id,request:classificationJobId,revision:resultRevision,modelSHA:report.onnx_sha256,sourceSHA:report.source_pixel_sha256}):t('classifierExpectedModel',{modelSHA:CLASSIFIER_SHA});
+    $('classificationMeta').textContent=report?t('classificationProvenance',{model:report.model_id,request:classificationJobId,revision:resultRevision,modelSHA:report.onnx_sha256,sourceSHA:report.source_pixel_sha256}):t('classifierExpectedModel',{modelSHA:CLASSIFIER_CATALOG[$('classModel').value]||CLASSIFIER_SHA});
   }
   function acceptClassification(response,turn,reference,revision){
     const report=response.classification;
     if(turn!==epoch||reference!==model||revision!==resultRevision||response.resultRevision!==revision||!classifierEnabled())throw uiError('classificationStale');
-    if(!report||report.schema_version!=='imprint-physical-role-predictions-v1'||report.model_id!=='jet-drain-v3'||report.onnx_sha256!==CLASSIFIER_SHA||report.source_pixel_sha256!==model.sourcePixelSHA256||report.source_encoded_sha256!==model.sourceFileSHA256||report.result_revision!==revision||report.independent_metrics!==null||report.classification_never_confirms_presence_or_outer!==true||report.probabilities_calibrated!==false||!Array.isArray(report.predictions))throw uiError('classificationMismatch');
+    if(!report||report.schema_version!=='imprint-physical-role-predictions-v1'||report.model_id!==$('classModel').value||report.onnx_sha256!==CLASSIFIER_CATALOG[$('classModel').value]||report.source_pixel_sha256!==model.sourcePixelSHA256||report.source_encoded_sha256!==model.sourceFileSHA256||report.result_revision!==revision||report.independent_metrics!==null||report.classification_never_confirms_presence_or_outer!==true||report.probabilities_calibrated!==false||!Array.isArray(report.predictions))throw uiError('classificationMismatch');
     const rows=[...model.contours,...(model.outerBoundaryReviews||[]),...(model.sourcePositionReviews||[])],known=new Set(rows.map(instanceKey)),map=new Map();
     for(const p of report.predictions){if(!known.has(p.instance_id)||map.has(p.instance_id)||!['Jet','Drain','unknown'].includes(p.physical_role)||p.changes_geometry!==false||p.confidence!=null&&(!Number.isFinite(p.confidence)||p.confidence<0||p.confidence>1))throw uiError('classificationMismatch');map.set(p.instance_id,p)}
     // One atomic UI commit after every frame/model/ID check. Authoritative role,
@@ -252,7 +254,7 @@ const CP=(()=>{
   $('classify').onclick=()=>work(async()=>{
     if(!model||dirty||resultRevision==null)throw uiError('needProcess');if(!classifierEnabled())throw uiError('classificationSelectModel');
     const turn=epoch,reference=model,revision=resultRevision;classifying=true;classifierFailure=null;lastProgress=null;$('computeProgress').hidden=false;$('computeProgress').value=0;classifierUI();status('classificationRunning');
-    try{const response=await call({type:'classify',sourcePixelSHA256:model.sourcePixelSHA256,resultRevision:revision});acceptClassification(response,turn,reference,revision);renderTable();draw();status('classificationComplete')}
+    try{const response=await call({type:'classify',modelId:$('classModel').value,sourcePixelSHA256:model.sourcePixelSHA256,resultRevision:revision});acceptClassification(response,turn,reference,revision);renderTable();draw();status('classificationComplete')}
     catch(error){if(turn!==epoch)throw uiError('cancelled');classifierFailure=error.uiKey?t(error.uiKey,error.uiParams):String(error.message||error);throw uiError('classificationFailed',{message:classifierFailure})}
     finally{classifying=false;$('computeProgress').hidden=true;lastProgress=null;classifierUI()}
   });
@@ -410,6 +412,7 @@ const CP=(()=>{
     if(c){const detail=document.createElement('p');detail.className='selection-note';detail.textContent=t('missingSelected',{id:c.id,kind:t(c.kind),x:c.x.toFixed(2),y:c.y.toFixed(2),confidence:Math.round(c.confidence*100)})+'\n'+t(c.reason);missingBox.append(detail)}
   }
   function renderTable(){
+    document.dispatchEvent(new CustomEvent('imprint-review-state'));
     const box=$('contourResults');box.replaceChildren();
     const heading=document.createElement('h2');heading.textContent=t('results');box.append(heading);
     if(!model){const p=document.createElement('p');p.className='subtle';p.textContent=t('emptyResults');box.append(p);return}
@@ -509,7 +512,16 @@ const CP=(()=>{
   renderTable();applyLanguage();
   // A documented read-only public result accessor is useful for reproducible
   // local verification, without coupling this independent tool to Studio.
-  return Object.freeze({getResult:()=>model?{...model,classification:exportClassification(),classificationView:classificationView(),contours:model.contours.map(contourJSON)}:null,
+
+  const reviewAccess=Object.freeze({
+   state:()=>({model,valid:!!model&&!dirty&&isPython(),busy,epoch,resultRevision,active:['overlay','final'].includes(activeView),classificationActive:classificationActive()}),
+   binding:()=>model?{source_pixel_sha256:model.sourcePixelSHA256,source_file_sha256:model.sourceFileSHA256,rectified_pixel_sha256:model.rectifiedPixelSHA256,source_dimensions:[model.sourceWidth,model.sourceHeight],roi:model.roiCorners,parameters:model.parameters,module_hashes:model.moduleHashes}:null,
+   rows:()=>{const rows=[...(model?.contours||[]),...(model?.outerBoundaryReviews||[]),...(model?.sourcePositionReviews||[])];return rows.map(c=>({id:instanceKey(c),bounds:[c.x,c.y,c.x+c.width,c.y+c.height],center:c.sourceReviewCenter||c.sourceFittedCenter||(c.kind==='source_position_review'?[c.x,c.y]:[c.centroidX,c.centroidY]),get role(){return displayRole(c)},polygon:()=>{if(!Number.isInteger(c.vertexOffset)||c.filledInstance===false)return null;const q=[];for(let i=c.vertexOffset*2;i<(c.vertexOffset+c.vertexCount)*2;i+=2)q.push([sourcePoints[i],sourcePoints[i+1]]);return q}})).filter(r=>r.center?.length===2&&r.center.every(Number.isFinite)&&r.center[0]>=0&&r.center[1]>=0&&r.center[0]<model.sourceWidth&&r.center[1]<model.sourceHeight)},
+   request:async payload=>{const reference=model,turn=epoch,revision=resultRevision;if(!model||dirty||busy)throw Error('Process an original image first');const response=await call({...payload,resultRevision:revision});if(reference!==model||turn!==epoch||revision!==resultRevision||dirty||response.resultRevision!==revision)throw Error('Result changed during review');return response.spatial},
+   focus:p=>{shown=original;setView('final');zoom=Math.max(zoom,Math.min(4,canvas.width/250,canvas.height/250));pan={x:canvas.width/2-p[0]*zoom,y:canvas.height/2-p[1]*zoom};draw()},
+   sourcePosition:position,select:id=>select(id,false),download
+  });
+  return Object.freeze({reviewAccess,getResult:()=>model?{...model,classification:exportClassification(),classificationView:classificationView(),contours:model.contours.map(contourJSON)}:null,
     getParameters:params,zipStored});
 })();
 globalThis.ImagePreprocessorContours=CP;

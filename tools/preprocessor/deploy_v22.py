@@ -1,4 +1,4 @@
-"""Verify and install only the Image Preprocessor V2.2 public web bundle."""
+"""Verify and install only the Image Preprocessor V2.3 public web bundle."""
 from pathlib import Path, PurePosixPath
 import argparse, hashlib, json, re, tempfile, zipfile
 

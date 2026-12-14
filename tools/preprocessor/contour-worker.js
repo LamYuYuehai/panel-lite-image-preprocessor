@@ -2,6 +2,7 @@
 // Scientific computation and authoritative geometry remain in Python/WASM.
 let py,ready,current,currentMissing,actualVersions,originalEncoded,classifierReady;
 let resultRevision=0;
+const SPATIAL_PINS={"spatial_review.py": "4c4474692d629adbd2f4e851819fb01ad5afe105b4f684e316d425ca6584b9ff", "browser_review_bridge.py": "477a4de917e0608c437d047a411f703871f7d12b7b7e978cb2b0cca5d56afa88"};
 const CORE_VERSION='v2-python-1.4.5',moduleHashes={};
 const EXPECTED_MODULE_VERSIONS=Object.freeze({pipeline:'image-preprocessor-v2-python-1.4.5',joint_dark_ring:'joint-dark-ring-production-1.0.0',photo_body_candidates:'native-photo-bodies-1.4.3'});
 function progress(stage,percent,current=0,total=0){self.postMessage({type:'progress',stage,percent,current,total})}
@@ -129,8 +130,11 @@ packed
   self.postMessage({id,ok:true,result:model,resultRevision,sourcePoints:sourcePoints.buffer,rectifiedPoints:rectifiedPoints.buffer,grayscale:gray.buffer,binary:binary.buffer},[sourcePoints.buffer,rectifiedPoints.buffer,gray.buffer,binary.buffer]);
   await py.runPythonAsync('del packed,encoded_gray,encoded_binary');
 }
-async function initializeClassifier(){
-  if(classifierReady)return classifierReady;
+let classifierModelId=null;
+async function initializeClassifier(modelId='jet-drain-v3'){
+  if(classifierReady&&classifierModelId===modelId)return classifierReady;
+  if(classifierReady){const previous=await classifierReady;await previous.release();classifierReady=null;}
+  classifierModelId=modelId;
   classifierReady=(async()=>{
     progress('classifier_runtime',0);await py.loadPackage('pillow');
     const response=await fetch(new URL('./python/classifier_preprocess.py?v='+CORE_VERSION,self.location.href),{cache:'no-store'});
@@ -139,8 +143,8 @@ async function initializeClassifier(){
     if(helperSHA!=='51ef9a4d99fb864401e0cef173f0966a68c30f58b582ae2062bf1a2273bc2428')throw Error('Classifier crop-helper SHA mismatch');
     py.FS.writeFile('/classifier_preprocess.py',bytes);
     await py.runPythonAsync('import classifier_preprocess as _class_crops');
-    importScripts(new URL('./neural-class.js?v='+CORE_VERSION,self.location.href).href);
-    const runtime=await ImprintRoleClassifier.create();runtime.helperSHA=helperSHA;return runtime;
+    importScripts(new URL('./neural-class.js?release=v23-learning-20261214-1',self.location.href).href);
+    const runtime=await ImprintRoleClassifier.create({modelId});runtime.helperSHA=helperSHA;return runtime;
   })().catch(error=>{classifierReady=null;throw error});return classifierReady;
 }
 async function classify(data){
@@ -148,7 +152,7 @@ async function classify(data){
   if(data.sourcePixelSHA256!==current.sourcePixelSHA256)throw Error('Classifier request source RGB SHA mismatch');
   if(data.resultRevision!=null&&data.resultRevision!==resultRevision)throw Error('Classifier request belongs to an older geometry result');
   if(data.instanceIds!=null&&(!Array.isArray(data.instanceIds)||!data.instanceIds.every(x=>typeof x==='string')))throw Error('Classifier instanceIds must be stable ID strings');
-  const runtime=await initializeClassifier(),manifest=runtime.manifest,raw=originalEncoded;
+  const runtime=await initializeClassifier(data.modelId||'jet-drain-v3'),manifest=runtime.manifest,raw=originalEncoded;
   if(await sha256(raw)!==current.sourceFileSHA256)throw Error('Classifier original encoded-source SHA mismatch');
   const jpeg=raw[0]===255&&raw[1]===216;
   if(jpeg){const {decodeJpeg}=await import('./jpeg-source.js?v='+CORE_VERSION);const decoded=await decodeJpeg(raw.buffer);py.globals.set('class_source_bytes',decoded.rgb);py.globals.set('class_source_width',decoded.width);py.globals.set('class_source_height',decoded.height)}
@@ -193,6 +197,26 @@ json_text(_class_crops.classifier_jobs(result,json.loads(class_ids_json),2.5))
     await py.runPythonAsync("for _class_key in ('_class_rgb','_class_input','_class_crop','class_source_bytes','class_encoded_bytes','classification_json'):\n    globals().pop(_class_key,None)");
   }
 }
+let spatialReady=null;
+async function spatialReview(data){
+ if(!current||!originalEncoded||data.resultRevision!==resultRevision||data.binding?.source_pixel_sha256!==current.sourcePixelSHA256)throw Error('Spatial review belongs to another result');
+ if(!spatialReady)spatialReady=(async()=>{for(const [name,pin] of Object.entries(SPATIAL_PINS)){const r=await fetch(new URL('./python/'+name,self.location.href),{cache:'no-store'});if(!r.ok)throw Error('Spatial module not found');const b=new Uint8Array(await r.arrayBuffer());if(await sha256(b)!==pin)throw Error('Spatial module SHA mismatch');py.FS.writeFile('/'+name,b)}await py.runPythonAsync('import browser_review_bridge as _browser_review')})().catch(e=>{spatialReady=null;throw e});
+ await spatialReady;
+ if(await sha256(originalEncoded)!==current.sourceFileSHA256)throw Error('Original encoded SHA changed');
+ const raw=originalEncoded,jpeg=raw[0]===255&&raw[1]===216;
+ if(jpeg){const {decodeJpeg}=await import('./jpeg-source.js?v='+CORE_VERSION);const q=await decodeJpeg(raw.buffer);py.globals.set('review_source_bytes',q.rgb);py.globals.set('review_source_w',q.width);py.globals.set('review_source_h',q.height)}else py.globals.set('review_encoded',raw);
+ py.globals.set('review_jpeg',jpeg);py.globals.set('review_request',JSON.stringify(data));
+ try{const text=await py.runPythonAsync(`
+if review_jpeg:
+    _review_rgb=np.frombuffer(bytes(review_source_bytes),np.uint8).reshape((review_source_h,review_source_w,3))
+else:
+    _review_decoded=cv2.imdecode(np.frombuffer(bytes(review_encoded),np.uint8),cv2.IMREAD_COLOR)
+    if _review_decoded is None:raise ValueError('Original decoding failed')
+    _review_rgb=cv2.cvtColor(_review_decoded,cv2.COLOR_BGR2RGB)
+json_text(_browser_review.calculate(result,json.loads(review_request),_review_rgb))
+`);self.postMessage({id:data.id,ok:true,resultRevision,spatial:JSON.parse(text)})}
+ finally{await py.runPythonAsync("for _k in ('review_source_bytes','review_encoded','review_request','_review_rgb','_review_decoded'):globals().pop(_k,None)")}
+}
 async function clearClassification(){
   await py.runPythonAsync("result.pop('classification',None)\nfor _bucket in ('contours','outerBoundaryReviews','sourcePositionReviews'):\n    for _row in result.get(_bucket,[]):_row.pop('physical_role_prediction',None)");
 }
@@ -202,6 +226,7 @@ async function handleMessage(data){
     await initialize();
     if(data.type==='init'){self.postMessage({id,ok:true,moduleHashes,actualVersions});return}
     if(data.type==='classify'){await classify(data);return}
+    if(data.type==='spatialReview'){await spatialReview(data);return}
     if(data.type==='missing'){
       if(!current)throw Error('No current result');
       currentMissing=JSON.parse(await py.runPythonAsync('json_text(find_missing(result,stages,progress=notify))'));
