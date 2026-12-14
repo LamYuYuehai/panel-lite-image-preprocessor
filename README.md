@@ -10,7 +10,7 @@ The downloadable offline release is **2026.12.08-rc2**. Online interface updates
 
 | Tool | Open online | Features |
 |---|---|---|
-| Image Preprocessor V2.3 | [Launch](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/) | Classic processing, opt-in learned J/D inference, Shift batch annotation, draft outline editing, local draft backup, and computational missing/anomaly review. |
+| Image Preprocessor V2.4 | [Launch](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/) | One-click Classic analysis, learned J/D inference, real CNN feature maps and decision explanation, draft annotation, and computational missing/anomaly review. |
 | Panel Lite Studio V5 InteractionFixed | [Launch](https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/studio-v5/) | The existing analysis workspace, canvas interaction, and project import/export. Its original application HTML is preserved inside a separate navigation shell. |
 | Lam Panel GDS Viewer | [Launch](https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/) | GDSII parsing with upstream gdstk in a browser worker, cell hierarchies, layers, 2D layouts and measurements, 3D layer stacks, and stack-configuration import/export. |
 
@@ -26,11 +26,13 @@ Use the top-right selector to choose Chinese, Japanese, or English. The browser 
 
 File names, cell names, and GDS label text retain their original content.
 
-## V2.3 learning and review
+## V2.4 CNN visualization and one-click analysis
 
-The online upgrade keeps Classic as the default and adds an opt-in classifier from the completed 64-update local training run, along with the earlier J/D v3 model. Both are diagnostic candidates with no independent accuracy claim. Shift+click or Shift+drag selects up to100 contours for J/D draft labels; Undo reverses the whole batch. Source-coordinate draft geometry and local IndexedDB/JSON backups remain separate from the Classic result. Missing/anomaly calculations propose review locations, never physical confirmations. Full model training remains in the local Python learning workspace. See [V2.3 instructions](tools/preprocessor/README.md).
+V2.4 adds one-click automatic starting settings and source-bound CNN feature maps for the selected contour. The one-click button preserves the ROI, chooses polarity/photographic scale, bounds large-image analysis size and explicitly runs the published J/D model. CNN maps show actual convolution/ReLU outputs, pooling contributions, logits and threshold decisions, with no pan/zoom inference. Training and automatic record synchronization remain local-only or unimplemented.
 
-The historical offline downloads below remain rc2; they are not the V2.3 browser upgrade.
+The online upgrade keeps Classic as the default and adds an opt-in classifier from the completed 64-update local training run, along with the earlier J/D v3 model. Both are diagnostic candidates with no independent accuracy claim. Shift+click or Shift+drag selects up to100 contours for J/D draft labels; Undo reverses the whole batch. Source-coordinate draft geometry and local IndexedDB/JSON backups remain separate from the Classic result. Missing/anomaly calculations propose review locations, never physical confirmations. Full model training remains in the local Python learning workspace. See [V2.4 instructions](tools/preprocessor/README.md).
+
+The historical offline downloads below remain rc2; they are not the V2.4 browser upgrade.
 
 ## Downloads and local startup
 
