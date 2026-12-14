@@ -1,6 +1,6 @@
 # Panel Lite Tools · Lam Panel
 
-[Open the Tool Center](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/)
+[Open the Tool Center](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/) · [CNN 计算说明与跨电脑学习](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/calculation.html)
 
 Browser-based tools for image preprocessing, panel analysis, and GDSII layout viewing. The online Image Preprocessor, GDS Viewer, and Tool Center support Chinese, Japanese, and English.
 
@@ -10,11 +10,11 @@ The downloadable offline release is **2026.12.08-rc2**. Online interface updates
 
 | Tool | Open online | Features |
 |---|---|---|
-| Image Preprocessor V2.4 | [Launch](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/) | One-click Classic analysis, learned J/D inference, real CNN feature maps and decision explanation, draft annotation, and computational missing/anomaly review. |
+| Image Preprocessor V2.5 | [Launch](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/) | One-click Classic analysis, learned J/D inference, real CNN feature maps and decision explanation, draft annotation, and computational missing/anomaly review. |
 | Panel Lite Studio V5 InteractionFixed | [Launch](https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/studio-v5/) | The existing analysis workspace, canvas interaction, and project import/export. Its original application HTML is preserved inside a separate navigation shell. |
 | Lam Panel GDS Viewer | [Launch](https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/) | GDSII parsing with upstream gdstk in a browser worker, cell hierarchies, layers, 2D layouts and measurements, 3D layer stacks, and stack-configuration import/export. |
 
-The online tools require no Python installation, GitHub sign-in, or local computation server. Application resources are hosted on the same site, without an external CDN, application telemetry, or a remote file-upload service. The GDS Viewer downloads its WebAssembly runtime on first use; layout bytes are processed in the browser worker.
+The online tools require no Python installation, GitHub sign-in, or local computation server. Application resources are hosted on the same site, without an external CDN, application telemetry, or a remote parsing service. V2.5 optionally uploads user-requested encrypted backups to the GitHub REST API. The GDS Viewer downloads its WebAssembly runtime on first use; layout bytes are processed in the browser worker.
 
 ### Language selection
 
@@ -25,6 +25,16 @@ Use the top-right selector to choose Chinese, Japanese, or English. The browser 
 - **Tool Center:** tool descriptions, navigation, and online/offline instructions change with the selected language.
 
 File names, cell names, and GDS label text retain their original content.
+
+## V2.5 · CNN 计算说明与 GitHub 加密备份
+
+[计算说明 / CNN Guide](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/calculation.html) · [本机训练工具 V2.5 ZIP](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/Panel_Lite_Training_V25.zip)
+
+网页选中轮廓标 J / D → 右侧“GitHub 加密备份 / 取回” → 设置至少 12 位的备份密码 → 粘贴仅此仓库、Contents 读写的 fine-grained token → 加密并回传。原图、稳定编号、人工标注在 Worker 内压缩并 AES-256-GCM 加密，写入 `codex/imprint-data/review-backups`，每次新建备份；密码和 token 不持久保存。
+
+在家打开同一网页 → 查看备份列表 → 输入备份密码并取回，或下载加密包 → 本机训练工具的图像页“导入网页 / GitHub 备份” → 人工核对并“仅确认类型” → 模型训练。取回公开仓库通常无需 token，但必须有解密密码。密码丢失无法恢复。导入不会自动确认、训练或发布模型。新机器训练 ZIP 需 Python 3.14 x64，先运行 setup_training.bat，再运行 run_imprint_learning.bat。
+
+J/D 网络为 96×96 RGB → 16/32/64 通道的 3 层卷积和 ReLU → 全图与中心平均池化 → 128→2 全连接与 Softmax，共 24,610 参数。Classic 继续负责轮廓；本机 U-Net 边界学习为独立模型。详情、交互卷积演示、授权码步骤和验证方法见计算说明。
 
 ## V2.4 CNN visualization and one-click analysis
 

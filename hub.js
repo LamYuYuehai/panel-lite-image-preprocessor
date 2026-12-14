@@ -16,15 +16,16 @@ const hubMessages={
   onlineLabel:['在线使用：','オンライン利用：','Online use: '],
   onlineNotice:['工具默认使用英语，可在语言列表选择日语或中文。GDS首次使用需加载浏览器运行时，然后在本机解析版图。','ツールの既定言語は英語です。言語メニューから日本語・中国語を選択できます。GDSの初回利用時にブラウザー実行環境を読み込み、その後は端末内でレイアウトを解析します。','All tools default to English, with Japanese and Chinese available in the language selector. GDS loads its browser runtime on first use, then parses layouts on your device.'],
   privacyLabel:['数据处理：','データの処理：','Data handling: '],
-  privacyNotice:['图片和GDS版图在本机浏览器处理，不上传到远程解析服务。托管平台仅提供程序文件。','画像とGDSレイアウトは端末のブラウザー内で処理し、外部の解析サービスには送信しません。ホスティングサービスはプログラムファイルを配信します。','Images and GDS layouts are processed in your browser, without uploading them to a remote parsing service. The hosting platform serves the application files.'],
+  privacyNotice:['图片和GDS版图在本机浏览器处理，不上传到远程解析服务。可选回传仅发送加密后的备份；密码与授权码不保存。','画像とGDSレイアウトは端末のブラウザー内で処理し、外部の解析サービスには送信しません。任意の保存操作では暗号化データのみGitHubへ送信。パスワードやトークンは保存しません。','Images and GDS layouts are processed in your browser, without uploading them to a remote parsing service. Optional backup sends encrypted data to GitHub; passwords and tokens are not stored.'],
   localLabel:['离线使用：','オフライン利用：','Offline use: '],
   localNotice:['离线包版本为2026.12.08-rc2。解压后运行START.bat；GDS本地服务需要Python及相关依赖。在线界面更新独立发布。','オフライン版は2026.12.08-rc2です。展開後にSTART.batを実行してください。GDSのローカルサービスにはPythonと依存パッケージが必要です。オンライン画面の更新は別途公開されます。','The offline package is version 2026.12.08-rc2. Extract it and run START.bat; the local GDS service requires Python and its dependencies. Online interface updates are published separately.'],
   footer:['Lam Panel · 工具中心 · 离线包 2026.12.08-rc2','Lam Panel · ツール一覧 · オフライン版 2026.12.08-rc2','Lam Panel · Tool collection · Offline package 2026.12.08-rc2'],
   online:['在线使用 ↗','ブラウザーで開く ↗','Open Online ↗'],
+  calculationGuide:['CNN 计算说明 · 跨电脑学习','CNN計算・別PCで学習','CNN Guide · Train on Another PC'],
   instructions:['运行说明','利用手順','Instructions'],
   download:['下载到本地 ↓','端末に保存 ↓','Download Locally ↓'],
-  'version-preprocessor':["V2.4 · CNN与一键分析", "V2.4 · CNN・ワンクリック解析", "V2.4 · CNN and One-click Analysis"],
-  'description-preprocessor':["一键自动设置并进行Classic分析和J/D识别，查看真实CNN特征图与判断过程，保留批量标注、轮廓草稿及缺失／异常复核。图片在本机处理。", "ワンクリックでClassic解析とJ/D分類を実行。実際のCNN特徴と判定過程、一括注釈、輪郭下書き、欠落・異常の確認を端末内で利用できます。", "One-click Classic analysis, learned J/D classification, actual CNN feature maps and decision scores, batch annotation and spatial review. Images stay on your device."],
+  'version-preprocessor':["V2.5 · CNN与一键分析", "V2.5 · CNN・ワンクリック解析", "V2.5 · CNN and One-click Analysis"],
+  'description-preprocessor':["一键自动设置并进行Classic分析和J/D识别，查看真实CNN特征图与判断过程，保留批量标注、轮廓草稿及缺失／异常复核。图片在本机处理，可选加密备份到 GitHub、跨电脑取回训练。", "ワンクリックでClassic解析とJ/D分類を実行。実際のCNN特徴と判定過程、一括注釈、輪郭下書き、欠落・異常の確認を端末内で利用でき、GitHub暗号化保存で別PCへ引き継げます。", "One-click Classic analysis, learned J/D classification, actual CNN feature maps and decision scores, batch annotation and spatial review. Optional encrypted GitHub backup lets you continue training on another PC."],
   'version-studio-v5':['V5 · 交互修正版','V5 · 操作改善版','V5 · InteractionFixed'],
   'description-studio-v5':['面板数据与图像分析工作区，提供画布交互、项目导入导出，以及现有Flow Analysis／ImageJ相关功能。','パネルデータと画像の解析用ワークスペースです。キャンバス操作、プロジェクトの入出力、既存のFlow Analysis／ImageJ関連機能を利用できます。','A workspace for panel data and image analysis, with canvas interaction, project import/export, and the existing Flow Analysis / ImageJ features.'],
   'version-gds-viewer':['浏览器版 · 中日英界面','ブラウザー版 · 中国語・日本語・英語','Browser edition · English / Japanese / Chinese'],
@@ -49,6 +50,7 @@ function createCards(){
     const actions=document.createElement('div');actions.className='actions';
     const online=document.createElement('a');online.className='button primary';online.dataset.i18n=tool.available?'online':'instructions';online.href=tool.url;actions.append(online);
     if(tool.download){const download=document.createElement('a');download.className='button';download.dataset.i18n='download';download.href=tool.download.startsWith('https://')?tool.download:'downloads/'+tool.download;download.download=tool.download;actions.append(download)}
+    if(tool.id==='preprocessor'){const guide=document.createElement('a');guide.className='button';guide.dataset.i18n='calculationGuide';guide.href='tools/preprocessor/calculation.html';actions.append(guide)}
     card.append(actions);document.getElementById('tools').append(card);
   }
 }
