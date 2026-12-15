@@ -30,7 +30,7 @@
   clearTimeout(timer);timer=setTimeout(load,220);
  }
  function runWorker(input,modelId,requestKey){
-  if(!worker){worker=new Worker(new URL('cnn-worker.js?release=v24-cnn-20261214-1',document.baseURI));worker.onmessage=({data})=>{const p=workerTask;if(!p||p.id!==data.id)return;workerTask=null;data.ok?p.resolve(data):p.reject(Error(data.error))};worker.onerror=e=>{const p=workerTask;workerTask=null;p?.reject(Error(e.message||'CNN worker failed'));worker?.terminate();worker=null}}
+  if(!worker){worker=new Worker(new URL('cnn-worker.js?release=v25-manual-model-20261216-1',document.baseURI));worker.onmessage=({data})=>{const p=workerTask;if(!p||p.id!==data.id)return;workerTask=null;data.ok?p.resolve(data):p.reject(Error(data.error))};worker.onerror=e=>{const p=workerTask;workerTask=null;p?.reject(Error(e.message||'CNN worker failed'));worker?.terminate();worker=null}}
   return new Promise((resolve,reject)=>{const id=++serial;workerTask={id,resolve,reject};worker.postMessage({id,key:requestKey,modelId,input:input.buffer},[input.buffer])});
  }
  async function load(){

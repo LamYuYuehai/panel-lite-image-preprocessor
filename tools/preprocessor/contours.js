@@ -149,7 +149,7 @@ const CP=(()=>{
   }
   function makeWorker(){
     if(pyWorker)return;
-    pyWorker=new Worker(new URL('contour-worker.js?release=v24-cnn-20261214-1',document.baseURI));
+    pyWorker=new Worker(new URL('contour-worker.js?release=v25-manual-model-20261216-1',document.baseURI));
     pyWorker.onmessage=({data})=>{
       if(data.type==='progress'){lastProgress=data;renderProgress();return}
       if(data.type==='diagnostic'){console.debug(data.message);return}
@@ -221,7 +221,7 @@ const CP=(()=>{
     }
     finally{$('cancelProcess').hidden=true;$('computeProgress').hidden=true;modeUI()}
   })}
-  const CLASSIFIER_CATALOG=Object.freeze({'jet-drain-v3':CLASSIFIER_SHA,'jet-drain-trained64':'ddcc82407813ed8816857088bc19948fa3d00162ffce403119afed0475a6fcb6'});
+  const CLASSIFIER_CATALOG=Object.freeze({'jet-drain-manual2000':'50922774c0e862f58a95e73099cfb7cceb81b4df65755bdf1a6502fa0f48975e','jet-drain-v3':CLASSIFIER_SHA,'jet-drain-trained64':'ddcc82407813ed8816857088bc19948fa3d00162ffce403119afed0475a6fcb6'});
   function classifierEnabled(){return !!CLASSIFIER_CATALOG[$('classModel').value]}
   function classificationActive(){return classifierEnabled()&&!dirty&&!classifierFailure&&model?.classification?.model_id===$('classModel').value}
   function prediction(c){return c?.physical_role_prediction||null}
@@ -536,7 +536,7 @@ const CP=(()=>{
      const key=e.id.slice(3),mapped=key==='binarization'?'thresholdMode':key==='finalThreshold'?'threshold':key;
      if(e.type==='checkbox')e.checked=!!plan.parameters[mapped];else e.value=String(plan.parameters[mapped]);
     }
-    $('classModel').value='jet-drain-trained64';markDirty();automaticRequest=true;
+    $('classModel').value='jet-drain-manual2000';markDirty();automaticRequest=true;
     try{await $('process').onclick()}finally{automaticRequest=false}
     if(source!==encodedOriginal||dirty||!model?.autoAnalysis)throw Error('Automatic processing did not finish');
     $('py_polarity').value=model.parameters.polarity;

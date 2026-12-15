@@ -40,7 +40,7 @@ J/D 网络为 96×96 RGB → 16/32/64 通道的 3 层卷积和 ReLU → 全图�
 
 V2.4 adds one-click automatic starting settings and source-bound CNN feature maps for the selected contour. The one-click button preserves the ROI, chooses polarity/photographic scale, bounds large-image analysis size and explicitly runs the published J/D model. CNN maps show actual convolution/ReLU outputs, pooling contributions, logits and threshold decisions, with no pan/zoom inference. Training and automatic record synchronization remain local-only or unimplemented.
 
-The online upgrade keeps Classic as the default and adds an opt-in classifier from the completed 64-update local training run, along with the earlier J/D v3 model. Both are diagnostic candidates with no independent accuracy claim. Shift+click or Shift+drag selects up to100 contours for J/D draft labels; Undo reverses the whole batch. Source-coordinate draft geometry and local IndexedDB/JSON backups remain separate from the Classic result. Missing/anomaly calculations propose review locations, never physical confirmations. Full model training remains in the local Python learning workspace. See [V2.4 instructions](tools/preprocessor/README.md).
+The online upgrade keeps Classic as the default and adds the latest manual2000 J/D classifier, the 64-update comparison model and the earlier J/D v3 model. They are diagnostic candidates with no independent accuracy claim. Shift+click or Shift+drag selects up to100 contours for J/D draft labels; Undo reverses the whole batch. Source-coordinate draft geometry and local IndexedDB/JSON backups remain separate from the Classic result. Missing/anomaly calculations propose review locations, never physical confirmations. Full model training remains in the local Python learning workspace. See [V2.4 instructions](tools/preprocessor/README.md).
 
 The historical offline downloads below remain rc2; they are not the V2.4 browser upgrade.
 
@@ -109,3 +109,9 @@ Third-party licenses remain with the vendored files and runtime archives.
 
 Documentation-only changes to this README appear on the repository page immediately after commit and do not require redeploying the application website.
 
+
+## 2026-12-16 · New manually corrected J/D model
+
+One-click analysis now uses the **2,000-update manual model**, trained from scratch on the latest **three source photos**: **4,985 Jet + 641 Drain labels**. One unknown label and the earliest encrypted backup were excluded. Class-balanced batches use 16 Jet and 16 Drain examples. The original photos and annotations remain private. Previous models remain selectable. Independent-photo accuracy has not been measured.
+
+[Model card](tools/preprocessor/models/jet-drain-manual2000/model-card.json) · [Download PyTorch checkpoint](tools/preprocessor/models/jet-drain-manual2000/inference.pt) · [CNN calculation guide](tools/preprocessor/calculation.html)

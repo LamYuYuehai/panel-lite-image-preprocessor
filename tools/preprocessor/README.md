@@ -22,7 +22,7 @@ Click **One-click analysis** after importing an original photograph. Clicking it
 
 Large-image analysis is limited to at most 2 million rectified pixels, with source aspect preserved. Small inputs retain the original analysis dimensions. The label raster uses 2× for at most 0.5 million analysis pixels, otherwise 1×. This lowers memory requirements, but reduced analysis can miss very small features. Exports still refer to original source coordinates. The unchanged Classic pipeline remains responsible for fitting, audits and uncertain boundaries.
 
-The button then explicitly runs the existing **trained64** J/D classifier. When complete, inspect the result and use the missing/anomaly review buttons as needed. These are automatic starting settings, not a guarantee of optimal parameters or scientifically confirmed defects. Manual controls remain available.
+The button then explicitly runs the new **manual2000** J/D classifier. When complete, inspect the result and use the missing/anomaly review buttons as needed. These are automatic starting settings, not a guarantee of optimal parameters or scientifically confirmed defects. Manual controls remain available.
 
 ## Actual CNN visualization
 
@@ -42,10 +42,10 @@ The visualization interaction is inspired by [CNN Explainer](https://poloclub.gi
 
 1. Import an original photograph, set its four ROI corners and click **Process**. Every processing run starts from the original pixels.
 2. Classic remains the default. Optional J/D models load only after you select one and explicitly click **Classify**.
-3. **J/D learned candidate · 64 updates** uses the actual completed local training run. The previous **Jet / Drain v3** model remains selectable for comparison. Turning classification Off stops its use for coloring and spatial prediction; previous suggestions remain visibly inactive.
+3. **J/D manual corrections · 2,000 updates** uses the latest three manually corrected source photos. The 64-update comparison model remains available. The previous **Jet / Drain v3** model remains selectable for comparison. Turning classification Off stops its use for coloring and spatial prediction; previous suggestions remain visibly inactive.
 4. Model suggestions never overwrite a draft class or modify Classic polygons, areas, accepted masks, instance labels or confirmed roles.
 
-The latest model was initialized from the earlier 800-update classifier and trained for 64 further updates on 220 development crops, including retained explicit user class references and unconfirmed agent-reviewed candidates. It remains a **diagnostic candidate**: there is no independent classification-accuracy or cross-panel improvement claim. The new classifier is separate from the local segmentation/Hybrid fitting model.
+The older 64-update comparison model was initialized from the earlier 800-update classifier and trained for 64 further updates on 220 development crops, including retained explicit user class references and unconfirmed agent-reviewed candidates. It remains a **diagnostic candidate**: there is no independent classification-accuracy or cross-panel improvement claim. The new classifier is separate from the local segmentation/Hybrid fitting model.
 
 ## Review drafts
 
@@ -77,4 +77,10 @@ Only public program files, pinned runtimes, licenses and cleaned ONNX inference 
 
 Actual ONNX Runtime Web 1.31.1 CPU WASM parity covers both published classifiers on 220 prepared development inputs each. Numerical parity is not independent accuracy. The twelve Classic modules are unchanged; the spatial module is SHA-pinned separately. The Pages workflow verifies archive parts, CRC, entry names, byte counts and asset SHAs before installation. The other tools retain their sources.
 
-Release: `v24-cnn-20261214-1`.
+Release: `v25-manual-model-20261216-1`.
+
+## 2026-12-16 · New manually corrected J/D model
+
+One-click analysis now uses the **2,000-update manual model**, trained from scratch on the latest **three source photos**: **4,985 Jet + 641 Drain labels**. One unknown label and the earliest encrypted backup were excluded. Class-balanced batches use 16 Jet and 16 Drain examples. The original photos and annotations remain private. Previous models remain selectable. Independent-photo accuracy has not been measured.
+
+[Model card](./models/jet-drain-manual2000/model-card.json) · [Download PyTorch checkpoint](./models/jet-drain-manual2000/inference.pt) · [CNN calculation guide](./calculation.html)

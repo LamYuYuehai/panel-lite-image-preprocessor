@@ -5,6 +5,11 @@ import argparse, hashlib, json, re, tempfile, zipfile
 FORMAT = 'panel-lite-v22-public-model-bundle-v1'
 FORBIDDEN = {'.git', '__pycache__', '.venv', 'local_data', 'sample_images', 'validation', 'fixtures', 'model_assets'}
 PRIVATE_SUFFIXES = {'.jpg', '.jpeg', '.png', '.npz', '.npy', '.f32', '.pt', '.csv', '.pyc'}
+# Exactly one audited, explicitly published inference checkpoint. Training data,
+# optimizer snapshots and every other .pt path remain outside the public bundle.
+PUBLIC_CHECKPOINTS = {
+    'models/jet-drain-manual2000/inference.pt': '02b0fc5d880bf9b8d3d564bb408df9c73077181cfad837ae29aac16309dbe5f4',
+}
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -13,7 +18,7 @@ def safe_name(name):
     p = PurePosixPath(name)
     if not name or '\\' in name or p.is_absolute() or '..' in p.parts or ':' in name:
         raise ValueError('Invalid public bundle path')
-    if any(part in FORBIDDEN for part in p.parts) or p.suffix.lower() in PRIVATE_SUFFIXES:
+    if any(part in FORBIDDEN for part in p.parts) or (p.suffix.lower() in PRIVATE_SUFFIXES and name not in PUBLIC_CHECKPOINTS):
         raise ValueError('Non-public asset is not permitted: ' + name)
     return p
 
@@ -64,6 +69,8 @@ def install(manifest_path, destination):
                 expected = entries[name]
                 if len(data) != expected['bytes'] or digest(data) != expected['sha256']:
                     raise ValueError('Public file failed SHA verification: ' + name)
+                if name in PUBLIC_CHECKPOINTS and digest(data) != PUBLIC_CHECKPOINTS[name]:
+                    raise ValueError('Published checkpoint differs from the audited model: ' + name)
                 info = z.getinfo(name)
                 if (info.external_attr >> 16) & 0o170000 == 0o120000:
                     raise ValueError('Symlink entries are not permitted')

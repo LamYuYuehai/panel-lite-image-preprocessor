@@ -1,6 +1,6 @@
 'use strict';
 // Dedicated, disposable Worker. Never runs on pan/zoom and never edits Classic.
-importScripts('./neural-class.js?release=v24-cnn-20261214-1','./explain-model-pins.js?release=v24-cnn-20261214-1','./cnn-kernel.js?release=v24-cnn-20261214-1');
+importScripts('./neural-class.js?release=v25-manual-model-20261216-1','./explain-model-pins.js?release=v25-manual-model-20261216-1','./cnn-kernel.js?release=v25-manual-model-20261216-1');
 let loaded=null,modelId=null,queue=Promise.resolve();
 async function handle(data){
  try{

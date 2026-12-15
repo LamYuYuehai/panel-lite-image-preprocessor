@@ -12,11 +12,11 @@
 <style>
 header h1{min-width:0}.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:18px;margin-left:auto}.language-control{margin:0;flex:none}#language{min-width:116px;max-width:150px;margin:0}#coords{white-space:pre-line;font-variant-numeric:tabular-nums}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:1100px){header small{display:none}}@media(max-width:850px){header{align-items:flex-start;gap:12px}.subtitle{display:block}header h1{font-size:17px}.header-actions{padding-top:2px}}
 </style>
-<link rel="stylesheet" href="./contours.css?release=v25-sync-20261215-2">
-<link rel="stylesheet" href="./review-tools.css?release=v25-sync-20261215-2">
-<link rel="stylesheet" href="./assist-tools.css?release=v25-sync-20261215-2">
-<link rel="stylesheet" href="./workspace-layout.css?release=v25-sync-20261215-2">
-<link rel="stylesheet" href="./backup.css?release=v25-sync-20261215-2">
+<link rel="stylesheet" href="./contours.css?release=v25-manual-model-20261216-1">
+<link rel="stylesheet" href="./review-tools.css?release=v25-manual-model-20261216-1">
+<link rel="stylesheet" href="./assist-tools.css?release=v25-manual-model-20261216-1">
+<link rel="stylesheet" href="./workspace-layout.css?release=v25-manual-model-20261216-1">
+<link rel="stylesheet" href="./backup.css?release=v25-manual-model-20261216-1">
 </head>
 <body>
 <header><a href="../../" data-i18n="toolCenter" style="color:#8fe4cb;white-space:nowrap">← Tool Center</a><h1>Panel Lite <span class="subtle subtitle" data-i18n="subtitle">Image Preprocessor V2.5 · Web Edition</span></h1><div class="header-actions"><a class="header-help" href="./calculation.html" target="_blank" rel="noopener noreferrer" data-i18n="calculationGuide">Calculation guide</a><small id="health" data-i18n="health">V2.5 · Processed on your device · No image uploads</small><label class="language-control"><span class="sr-only" data-i18n="language">Interface language</span><select id="language" aria-label="Interface language" data-i18n-aria="language"><option value="en" lang="en" selected>English</option><option value="ja" lang="ja">日本語</option><option value="zh-CN" lang="zh-CN">中文</option></select></label></div></header>
@@ -32,7 +32,7 @@ header h1{min-width:0}.header-actions{display:flex;align-items:center;justify-co
   <label><span data-i18n="processingMode">Preprocessing Mode</span><select id="processingMode" data-param><option value="python_contours" selected data-i18n="pythonContours">Python / OpenCV Contour Pipeline</option><option value="geometry_phase" data-i18n="geometryMode">Geometry-Preserving / Phase Normalization</option></select></label>
   <p id="pythonHint" class="hint" data-i18n="pythonHint">Runs Python, NumPy, SciPy and OpenCV in a background Worker. The first load may take a moment. Images stay on this device.</p>
   <div id="classifierPanel" class="classifier-panel contour-only">
-    <label><span data-i18n="classifierModel">Class model</span><select id="classModel"><option value="off" selected data-i18n="classifierOff">Off · Classic</option><option value="jet-drain-trained64" data-i18n="trained64">J/D learned candidate · 64 updates</option><option value="jet-drain-v3" data-i18n="classifierV3">Jet / Drain v3 · Diagnostic</option></select></label>
+    <label><span data-i18n="classifierModel">Class model</span><select id="classModel"><option value="off" selected data-i18n="classifierOff">Off · Classic</option><option value="jet-drain-manual2000" data-i18n="manual2000">J/D manual corrections · 2,000 updates</option><option value="jet-drain-trained64" data-i18n="trained64">J/D learned candidate · 64 updates</option><option value="jet-drain-v3" data-i18n="classifierV3">Jet / Drain v3 · Diagnostic</option></select></label>
     <button id="classify" class="full" disabled data-i18n="classify">Classify · Explicit Diagnostic Run</button>
     <p class="hint" data-i18n="classifierHint">Process the original first. Classification suggests a role only; it cannot confirm existence, an outer boundary or area.</p>
     <p id="classificationStatus" role="status" class="hint"></p><p id="classificationMeta" class="classifier-meta"></p>
@@ -77,15 +77,15 @@ header h1{min-width:0}.header-actions{display:flex;align-items:center;justify-co
 </aside>
 </main>
 <script src="./png.js"></script>
-<script src="./i18n.js?release=v25-sync-20261215-2"></script>
-<script src="./app.js?release=v25-sync-20261215-2"></script>
-<script src="./size-plan.js?release=v25-sync-20261215-2"></script>
-<script src="./contours.js?release=v25-sync-20261215-2"></script>
-<script src="./review-core.js?release=v25-sync-20261215-2"></script>
-<script src="./review-tools.js?release=v25-sync-20261215-2"></script>
-<script src="./quick-plan.js?release=v25-sync-20261215-2"></script>
-<script src="./quick-analysis.js?release=v25-sync-20261215-2"></script>
-<script src="./cnn-view.js?release=v25-sync-20261215-2"></script>
-<script src="./github-backup-view.js?release=v25-sync-20261215-2"></script>
+<script src="./i18n.js?release=v25-manual-model-20261216-1"></script>
+<script src="./app.js?release=v25-manual-model-20261216-1"></script>
+<script src="./size-plan.js?release=v25-manual-model-20261216-1"></script>
+<script src="./contours.js?release=v25-manual-model-20261216-1"></script>
+<script src="./review-core.js?release=v25-manual-model-20261216-1"></script>
+<script src="./review-tools.js?release=v25-manual-model-20261216-1"></script>
+<script src="./quick-plan.js?release=v25-manual-model-20261216-1"></script>
+<script src="./quick-analysis.js?release=v25-manual-model-20261216-1"></script>
+<script src="./cnn-view.js?release=v25-manual-model-20261216-1"></script>
+<script src="./github-backup-view.js?release=v25-manual-model-20261216-1"></script>
 </body>
 </html>

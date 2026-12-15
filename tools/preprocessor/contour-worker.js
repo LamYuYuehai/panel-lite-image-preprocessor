@@ -153,7 +153,7 @@ async function cropInitialize(){
 }
 async function explainCrop(data){
  if(!current||!originalEncoded||data.sourcePixelSHA256!==current.sourcePixelSHA256||data.resultRevision!==resultRevision||typeof data.instanceId!=='string')throw Error('CNN crop belongs to another source/result');
- if(!self.ImprintRoleClassifier)importScripts('./neural-class.js?release=v24-cnn-20261214-1');
+ if(!self.ImprintRoleClassifier)importScripts('./neural-class.js?release=v25-manual-model-20261216-1');
  const modelPin=ImprintRoleClassifier.CATALOG[data.modelId];if(!modelPin)throw Error('Unknown CNN model');
  const cropKey=resultRevision+':'+data.instanceId;let item=explanationCrops.get(cropKey),cacheHit=!!item;
  if(!item){
@@ -196,7 +196,7 @@ async function initializeClassifier(modelId='jet-drain-v3'){
     if(helperSHA!=='51ef9a4d99fb864401e0cef173f0966a68c30f58b582ae2062bf1a2273bc2428')throw Error('Classifier crop-helper SHA mismatch');
     py.FS.writeFile('/classifier_preprocess.py',bytes);
     await py.runPythonAsync('import classifier_preprocess as _class_crops');
-    importScripts(new URL('./neural-class.js?release=v24-cnn-20261214-1',self.location.href).href);
+    importScripts(new URL('./neural-class.js?release=v25-manual-model-20261216-1',self.location.href).href);
     const runtime=await ImprintRoleClassifier.create({modelId});runtime.helperSHA=helperSHA;return runtime;
   })().catch(error=>{classifierReady=null;throw error});return classifierReady;
 }
