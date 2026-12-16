@@ -2,14 +2,15 @@
 
 [Open the Tool Center](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/) · [CNN 计算说明与跨电脑学习](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/calculation.html)
 
-Browser-based tools for image preprocessing, panel analysis, and GDSII layout viewing. The online Image Preprocessor, GDS Viewer, and Tool Center support Chinese, Japanese, and English.
+Browser-based tools for image preprocessing, panel analysis, and GDSII layout viewing. The online Image Preprocessor, GDS Viewer, Panel Plug Layout Optimizer, and Tool Center support Chinese, Japanese, and English.
 
-The downloadable offline release is **2026.12.08-rc2**. Online interface updates are published separately from the offline packages.
+The legacy three-tool offline release is **2026.12.08-rc2**. It does not include the new optimizer; download its [standalone V1.1.0 ZIP](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/plug-optimizer/PanelPlugLayoutOptimizer-v1.1.0.zip). Online interface updates are published separately from the offline packages.
 
 ## Online tools
 
 | Tool | Open online | Features |
 |---|---|---|
+| Panel Plug Layout Optimizer V1.1.0 | [Launch](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/plug-optimizer/) | Stock-limited minimum-cutting / minimum-material comparison, 2D/3D placement, source-strip reuse, installation steps and local PDF/SVG/PNG/CSV/JSON export. [Three-language guide](tools/plug-optimizer/guide.html). |
 | Image Preprocessor V2.5 | [Launch](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/) | One-click Classic analysis, learned J/D inference, real CNN feature maps and decision explanation, draft annotation, and computational missing/anomaly review. |
 | Panel Lite Studio V5 InteractionFixed | [Launch](https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/studio-v5/) | The existing analysis workspace, canvas interaction, and project import/export. Its original application HTML is preserved inside a separate navigation shell. |
 | Lam Panel GDS Viewer | [Launch](https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/) | GDSII parsing with upstream gdstk in a browser worker, cell hierarchies, layers, 2D layouts and measurements, 3D layer stacks, and stack-configuration import/export. |
@@ -22,9 +23,16 @@ Use the top-right selector to choose Chinese, Japanese, or English. The browser 
 
 - **Image Preprocessor:** switching language preserves the imported image, ROI, parameters, active view, and processed results. Each processing run starts from the original imported image.
 - **GDS Viewer:** switching language preserves the loaded layout, selected cell, layer visibility/colors/opacity, measurement points, 2D view, 3D camera, and layer-stack settings.
+- **Panel Plug Layout Optimizer:** switching language preserves all geometry, inventory, templates, solutions, selected installation step, 2D zoom and 3D camera. Project names and IDs retain their original text. The actual templates and target manufacturing dimensions must be verified before field use; default results remain PROVISIONAL.
 - **Tool Center:** tool descriptions, navigation, and online/offline instructions change with the selected language.
 
 File names, cell names, and GDS label text retain their original content.
+
+## Panel Plug Layout Optimizer · v1.1.0
+
+[English guide](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/plug-optimizer/guide.html?lang=en) · [日本語ガイド](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/plug-optimizer/guide.html?lang=ja) · [中文说明](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/plug-optimizer/guide.html?lang=zh) · [Source / validation](tools/plug-optimizer/README.md)
+
+The new tool is independent of the image analysis tools. Calculation and export stay in the browser, without uploading project data. Its standalone offline ZIP opens directly in Edge, without Python. Default material geometry is provisional, 62 mm conflicts with the supplied margin/gap chain, and large-panel FEASIBLE solutions do not prove global optimality. Multilingual PDF pages embed images; use SVG/CSV/JSON for vector and machine-readable data.
 
 ## V2.5 · CNN 计算说明与 GitHub 加密备份
 
@@ -102,7 +110,7 @@ Third-party licenses remain with the vendored files and runtime archives.
 
 1. Add tools under `tools/<id>/`, register their entries in `tools-config.js`, and provide navigation back to `../../`.
 2. The offline-release workspace uses `scripts/package.py` to create the four ZIP packages and SHA-256 checksums. Packaging excludes stored user files, caches, credentials, validation data, and nested downloads.
-3. Its `scripts/site.py` stages public application files under `dist/site`. ZIPs and Windows dependency wheels are distributed through GitHub Releases rather than the Pages file tree.
+3. Its `scripts/site.py` stages public application files under `dist/site`. Legacy large ZIPs and Windows dependency wheels are distributed through GitHub Releases; the small standalone Plug Optimizer ZIP is hosted with its static tool.
 4. Upload release assets and commit the intended public application files. Keep older releases available for rollback.
 5. Publish through **Actions → Deploy Panel Lite Tools → Run workflow → main**. GitHub Pages uses the existing GitHub Actions workflow and a public-file whitelist.
 6. Verify the deployment result, live files, tool workflows, and release downloads after publishing.

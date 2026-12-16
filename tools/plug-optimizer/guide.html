@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'"
+    />
+    <title>Panel Plug Layout Optimizer · Guide</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css?v=1.1.0" />
+  </head>
+  <body>
+    <header>
+      <a class="back-hub" href="../../" data-ui="toolCenter">← Tool Center</a>
+      <div class="brand">PANEL PLUG <small data-ui="guide">Guide</small></div>
+      <a
+        class="header-guide"
+        href="index.html"
+        data-tool-link
+        data-ui="openTool"
+        >Open optimizer</a
+      ><label class="language-control"
+        ><span data-ui="language">Language</span
+        ><select id="language" aria-label="Language">
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="zh">中文</option>
+        </select></label
+      >
+    </header>
+    <main class="guide-page">
+      <section data-guide-locale="en">
+        <h1>Panel Plug Layout Optimizer</h1>
+        <p>
+          Plan stock-limited panel plugging, compare two objectives, inspect the
+          2D engineering drawing and 3D through-hole model, and export a
+          traceable installation ledger. Version 1.1.0 supports English,
+          Japanese and Chinese.
+        </p>
+        <div class="actions">
+          <a href="index.html" data-tool-link>Open optimizer</a
+          ><a href="example-project.json" download>Download sample project</a
+          ><a href="PanelPlugLayoutOptimizer-v1.1.0.zip" download
+            >Download standalone offline version</a
+          >
+        </div>
+        <p class="callout">
+          <strong>PROVISIONAL MODEL — NOT INSTALLATION READY.</strong> Actual
+          material templates, the hole origin and target manufacturing
+          dimensions have not been supplied or verified. The defaults are
+          explicitly assumed. Do not use the sample as a field-approved
+          installation plan.
+        </p>
+        <h2>1. Start a project</h2>
+        <ol>
+          <li>
+            Set panel width, height, hole diameter, pitches, stagger and origin.
+            Coordinates use real millimeters, with (0,0) at the top left and Y
+            down.
+          </li>
+          <li>
+            Set rectangle width/height, every horizontal/vertical gap and all
+            margins. Generate the array and inspect dimension-chain errors.
+            Dragging or editing rectangles switches to a custom pattern; array
+            parameters then serve as reference.
+          </li>
+          <li>
+            Open each material template. Supply actual plug coordinates in
+            physical cutting order, stock, minimum usable fragment, loss and
+            substrate envelope. Verify the geometry and contour separately.
+          </li>
+          <li>
+            Choose Minimum Cutting or Minimum Material; use Compare Both Modes
+            to run both. Inspect solver status, coverage and independent
+            validation before selecting a solution.
+          </li>
+          <li>
+            Click holes, strips or installation steps for coordinates, source
+            IDs, kept plug indices and cuts. Save project JSON to resume later.
+          </li>
+        </ol>
+        <h2>2. Defaults and the 62 mm conflict</h2>
+        <table>
+          <tr>
+            <th>Parameter</th>
+            <th>Default</th>
+          </tr>
+          <tr>
+            <td>Panel / hole diameter</td>
+            <td>590 × 595 mm / Ø2.5 mm</td>
+          </tr>
+          <tr>
+            <td>Horizontal / vertical pitch / stagger</td>
+            <td>7 / 12.12 / 6.06 mm</td>
+          </tr>
+          <tr>
+            <td>Assumed hole origin / illustrative thickness</td>
+            <td>(3.5, 3.5) mm / 1 mm</td>
+          </tr>
+          <tr>
+            <td>Stock: 2H / 1H / 2V / 1V</td>
+            <td>44 / 27 / 54 / 51 strips</td>
+          </tr>
+          <tr>
+            <td>Open areas / margins L,R,T,B</td>
+            <td>6 × 6 rectangles / 72,72,74,74 mm</td>
+          </tr>
+          <tr>
+            <td>Horizontal gaps</td>
+            <td>13,23,13,23,13 mm</td>
+          </tr>
+          <tr>
+            <td>Vertical gaps</td>
+            <td>23,13,23,13,23 mm</td>
+          </tr>
+          <tr>
+            <td>Closed-chain rectangle size</td>
+            <td>60.1666667 × 58.6666667 mm (provisional)</td>
+          </tr>
+        </table>
+        <p>
+          Fixing rectangle width at 62 mm adds <strong>11 mm</strong> to the
+          horizontal chain; fixing height at 62 mm adds
+          <strong>20 mm</strong> vertically. The application reports GEOMETRY
+          CONFLICT and never stretches the pattern to hide it. Exact hole count
+          is generated from coordinates, not fixed at 4116. The default case has
+          4116 holes: 1619 open and 2497 to block.
+        </p>
+        <h2>3. Material model and cuts</h2>
+        <p>
+          Each template contains explicit <code>points: [{x,y}, ...]</code> in
+          mm. Editing count alone does not create a shape. Installation allows
+          translation only, with no automatic rotation or flipping. Each piece
+          is a contiguous interval of the point sequence. The substrate is the
+          union of capsule envelopes between consecutive points, including round
+          ends; collisions, panel bounds and open-area bridging are checked.
+        </p>
+        <p>
+          Complex outlines, branching carriers, arbitrary cut masks and a
+          physical millimeter kerf are not modeled. Confirm only materials
+          safely represented by the capsule model. Loss and minimum fragment
+          size are in <strong>plug slots</strong>, not millimeters. Source
+          strips have unique IDs; all fragments and reusable intervals share
+          that source without consuming stock twice.
+        </p>
+        <h2>4. Objectives and solver status</h2>
+        <p>
+          Open holes cannot be blocked; target holes must be covered exactly
+          once; stock and geometry remain hard constraints. Minimum Cutting
+          compares cuts, cut strips, irrecoverable waste, original strips and
+          steps lexicographically. Minimum Material compares irrecoverable
+          waste, original strips, cuts and steps; installed plugs are fixed by
+          exact coverage.
+        </p>
+        <ul>
+          <li>
+            <strong>OPTIMAL:</strong> exhaustive branch-and-bound completed for
+            a small case (≤18 target holes), within the stated model.
+          </li>
+          <li>
+            <strong>FEASIBLE:</strong> complete coverage passes independent
+            validation; global optimality is not proven for a large panel.
+          </li>
+          <li>
+            <strong>APPROXIMATE:</strong> the current search is partial and has
+            not proven infeasibility.
+          </li>
+          <li>
+            <strong>INFEASIBLE:</strong> proven capacity shortage, a hole with
+            no legal candidate after complete scanning, or exhausted exact
+            search.
+          </li>
+          <li>
+            <strong>TIME LIMIT:</strong> the time budget ended; inspect whether
+            the best returned solution is fully feasible.
+          </li>
+        </ul>
+        <p>
+          Large cases use periodic-phase candidate reduction and repeated
+          heuristic scans, with leftover reuse and single-hole repair. Candidate
+          counts refer to maximal contiguous runs; this is not a claim to have
+          built a full MILP. Cancel terminates the active worker and retains
+          previously completed solutions. INSTALLATION READY requires
+          independent validation and confirmation of the pattern, all four
+          actual templates and their substrate envelopes.
+        </p>
+        <h2>5. Views and language</h2>
+        <p>
+          2D: wheel to zoom, drag to pan, click to inspect. Comparison views
+          synchronize 2D zoom and pan. 3D: drag to rotate, Shift-drag to pan;
+          use top, side or isometric view, opacity, Y section and 12/24-sided
+          through-hole meshes. Thickness is illustrative, and open rectangles
+          are pattern boundaries, not rectangular cutouts. Language switching
+          preserves the project, solver results, selection, 2D zoom and 3D
+          camera. Project names, IDs, coordinates and imported text remain
+          unchanged.
+        </p>
+        <h2>6. Save and export</h2>
+        <p>
+          JSON preserves parameters, templates, stock, results and saved
+          solutions. Loading revalidates geometry, coverage, cuts and stock.
+          Saved solutions can be selected only with identical constraints. SVG
+          is a millimeter-based vector drawing; PNG is a high-resolution image;
+          CSV lists source strips, pieces, coordinates and cut intervals. PDF
+          includes the drawing, statistics, cutting ledger and installation
+          steps; comparison PDF includes both solutions and their metrics.
+        </p>
+        <p>
+          Reports use the selected language. Multilingual PDF pages are embedded
+          images to preserve Japanese/Chinese and user names without downloading
+          fonts. For vector or machine-readable output use SVG/CSV/JSON. PDF
+          fits A4 and is <strong>not a 1:1 cutting template</strong>; dimensions
+          govern.
+        </p>
+        <h2>7. Privacy and offline use</h2>
+        <p>
+          The website serves static application files. Calculation, images,
+          templates and project data stay in browser memory; the optimizer does
+          not upload them. Only the language preference is stored automatically.
+          Refreshing clears unsaved work. No account, Python installation,
+          computation server, external CDN or runtime download is needed.
+          Extract the standalone ZIP and open index.html in current Microsoft
+          Edge; use Save JSON to retain work.
+        </p>
+        <p>
+          PNG import ignores transparent pixels, treats RGB≥235 as white/open
+          and samples at up to 128×128 before merging rectangles (maximum 1000).
+          It is an approximate visual import and must not replace verified
+          manufacturing dimensions.
+        </p>
+      </section>
+      <section data-guide-locale="ja" hidden>
+        <h1>Panel Plug Layout Optimizer 利用ガイド</h1>
+        <p>
+          在庫制約付きのパネル封止配置を計画し、切断回数・材料消費の二つの目的を比較します。2D
+          製図、貫通穴を含む
+          3D、元材を追跡する切断台帳・取付手順を出力できます。v1.1.0
+          は英語・日本語・中国語に対応します。
+        </p>
+        <div class="actions">
+          <a href="index.html" data-tool-link>最適化ツールを開く</a
+          ><a href="example-project.json" download>サンプル工程を保存</a
+          ><a href="PanelPlugLayoutOptimizer-v1.1.0.zip" download
+            >単独オフライン版を保存</a
+          >
+        </div>
+        <p class="callout">
+          <strong>PROVISIONAL MODEL — NOT INSTALLATION READY</strong
+          ><br />実際の材料テンプレート、穴原点、製造寸法は未確認です。既定値は明示した仮定であり、サンプルを現場の取付承認図として使用しないでください。
+        </p>
+        <h2>1. 基本操作</h2>
+        <ol>
+          <li>
+            パネル寸法・穴径・ピッチ・千鳥オフセット・原点を入力します。座標は実寸
+            mm、左上原点、Y は下向きです。
+          </li>
+          <li>
+            矩形の幅・高さ、各水平・垂直間隔、四辺の余白を設定し、配列生成後の寸法連鎖を確認します。矩形をドラッグ・個別編集すると自由配置になり、配列値は参考情報になります。
+          </li>
+          <li>
+            四種類それぞれのテンプレートを開き、実際の点座標を切断の物理的な順番で入力します。在庫・最小片・損失・基材包絡を設定し、点配置と実体形状を別々に確認します。
+          </li>
+          <li>
+            「切断回数を最小化」「材料消費を最小化」、または「両モードを比較」を実行します。求解状態・封止率・独立検証を確認してからプランを選択します。
+          </li>
+          <li>
+            穴・材料帯・手順をクリックし、座標、元材
+            ID、使用するプラグ番号と切断を確認します。続きの作業には工程 JSON
+            を保存してください。
+          </li>
+        </ol>
+        <h2>2. 既定値と 62 mm の矛盾</h2>
+        <table>
+          <tr>
+            <th>項目</th>
+            <th>既定値</th>
+          </tr>
+          <tr>
+            <td>パネル / 穴径</td>
+            <td>590 × 595 mm / Ø2.5 mm</td>
+          </tr>
+          <tr>
+            <td>水平 / 垂直ピッチ / 千鳥ずれ</td>
+            <td>7 / 12.12 / 6.06 mm</td>
+          </tr>
+          <tr>
+            <td>仮の穴原点 / 参考厚さ</td>
+            <td>(3.5, 3.5) mm / 1 mm</td>
+          </tr>
+          <tr>
+            <td>在庫 2H / 1H / 2V / 1V</td>
+            <td>44 / 27 / 54 / 51 本</td>
+          </tr>
+          <tr>
+            <td>開放矩形 / 左右上下余白</td>
+            <td>6 × 6 / 72,72,74,74 mm</td>
+          </tr>
+          <tr>
+            <td>水平間隔</td>
+            <td>13,23,13,23,13 mm</td>
+          </tr>
+          <tr>
+            <td>垂直間隔</td>
+            <td>23,13,23,13,23 mm</td>
+          </tr>
+          <tr>
+            <td>閉合する矩形寸法（仮）</td>
+            <td>60.1666667 × 58.6666667 mm</td>
+          </tr>
+        </table>
+        <p>
+          幅を 62 mm に固定すると水平寸法連鎖が
+          <strong>11 mm</strong>、高さを固定すると垂直方向が
+          <strong>20 mm</strong> 超過します。GEOMETRY CONFLICT
+          を表示し、パターンを引き伸ばして隠すことはありません。穴数は座標から再生成します。既定ケースは
+          4116 穴、開放 1619 穴、封止対象 2497 穴です。
+        </p>
+        <h2>3. 材料と切断モデル</h2>
+        <p>
+          テンプレートは mm 単位の
+          <code>points: [{x,y}, ...]</code>
+          を持ち、個数だけから形状を推定しません。取付は平行移動のみで、回転・反転は行いません。切断片は点列の連続区間です。隣接点間を結ぶ、両端が円形のカプセルの和集合で基材を表現し、基板範囲・開放領域横断・材料同士の衝突を確認します。
+        </p>
+        <p>
+          複雑な外形、分岐基材、任意の切断制限、実際の mm
+          切断幅はモデル化していません。カプセル包絡が実物を安全に表す場合に限り確認してください。損失・最小片の単位は
+          <strong>プラグスロット数</strong>
+          です。同じ元材からの複数片と余材は同じ ID
+          を共有し、在庫を二重に消費しません。
+        </p>
+        <h2>4. 目的と状態</h2>
+        <p>
+          開放穴の誤封止禁止、封止対象の一回だけの完全充填、在庫・形状制約を優先します。切断モードは、切断回数→切断元材数→回収不能廃棄→元材消費→手順数の辞書式比較です。材料モードは、回収不能廃棄→元材消費→切断回数→手順数です。完全充填時の取付プラグ総数は固定です。
+        </p>
+        <ul>
+          <li>
+            <strong>OPTIMAL：</strong>対象 18
+            穴以下の小問題で厳密な分枝限定探索を完了し、モデル内の最適性を証明。
+          </li>
+          <li>
+            <strong>FEASIBLE：</strong
+            >完全充填が独立検証に合格。大問題の全体最適性は未証明。
+          </li>
+          <li>
+            <strong>APPROXIMATE：</strong
+            >現在は部分解で、解なしの証明はありません。
+          </li>
+          <li>
+            <strong>INFEASIBLE：</strong
+            >在庫容量不足、全候補走査で合法候補のない穴、または厳密探索の完了により解なしを証明。
+          </li>
+          <li>
+            <strong>TIME LIMIT：</strong
+            >時間制限に到達。返された最良解が完全実行可能かを別途確認してください。
+          </li>
+        </ul>
+        <p>
+          大問題は周期位相の候補圧縮、反復走査、余材再利用、単穴修復を使用します。候補数は最大連続区間数であり、完全
+          MILP の行数ではありません。キャンセルは現在の Worker
+          を停止し、それまでに完了したプランを保持します。INSTALLATION READY
+          は、独立検証とパターン・全四種類の実テンプレート・基材包絡の確認がすべて揃った場合に限ります。
+        </p>
+        <h2>5. 表示と言語</h2>
+        <p>
+          2D はホイールで拡大縮小、ドラッグで移動、クリックで詳細確認。比較中の
+          2D 移動・縮尺は連動します。3D
+          はドラッグで回転、Shift+ドラッグで移動し、上面・側面・等角投影、不透明度、Y
+          断面、12/24
+          辺の貫通穴を利用できます。厚さは参考値、開放矩形はパターン境界であり、矩形の切り抜きではありません。
+        </p>
+        <p>
+          言語の切替で工程・結果・選択・2D 縮尺・3D
+          カメラを保持します。工程名、ID、座標、読み込んだ文字は変更しません。
+        </p>
+        <h2>6. 保存と出力</h2>
+        <p>
+          JSON
+          に入力・テンプレート・在庫・結果・保存プランを含み、読み込み時に形状・封止・切断・在庫を再検証します。保存プランは制約が同一の場合のみ選択できます。SVG
+          は mm 座標のベクトル図、PNG は高解像度画像、CSV
+          は元材・片・取付位置・切断区間です。PDF
+          に配置図・統計・台帳・手順を、比較 PDF に両プランと指標を含みます。
+        </p>
+        <p>
+          出力ラベルは選択言語を使用します。日本語・中国語・工程名を確実に表示するため、多言語
+          PDF ページは画像を埋め込みます。ベクトル・機械処理用には SVG/CSV/JSON
+          を使用してください。PDF は A4 に合わせた縮尺であり
+          <strong>1:1 の切断型紙ではありません</strong
+          >。寸法値を優先してください。
+        </p>
+        <h2>7. データとオフライン</h2>
+        <p>
+          公開サイトは静的アプリファイルを配信します。計算・画像・テンプレート・工程データはブラウザー内に留まり、アップロードしません。自動保存は言語設定のみです。再読み込みすると未保存の作業は消えるため
+          JSON を保存してください。アカウント、Python、計算サーバー、外部 CDN
+          は不要です。単独 ZIP を展開し、現行 Edge で index.html
+          を開けばオフラインでも動きます。
+        </p>
+        <p>
+          PNG 読み込みは透明画素を無視し、RGB≥235 を白い開放領域として最大
+          128×128 に標本化して矩形を統合します（最大 1000
+          個）。近似画像であり、製造寸法の代用ではありません。
+        </p>
+      </section>
+      <section data-guide-locale="zh" hidden>
+        <h1>Panel Plug 面板堵孔排布优化 · 使用说明</h1>
+        <p>
+          在库存约束下规划材料位置，比较最少裁剪与最少材料两种目标，查看二维工程图和贯穿孔三维模型，导出可追踪原条来源的裁剪台账及安装步骤。v1.1.0
+          支持英语、日语、中文。
+        </p>
+        <div class="actions">
+          <a href="index.html" data-tool-link>打开排布优化器</a
+          ><a href="example-project.json" download>下载示例工程</a
+          ><a href="PanelPlugLayoutOptimizer-v1.1.0.zip" download
+            >下载独立离线版</a
+          >
+        </div>
+        <p class="callout">
+          <strong>PROVISIONAL MODEL — NOT INSTALLATION READY</strong
+          ><br />真实材料模板、孔位原点及制造尺寸尚未确认。默认值明确属于暂定输入，不能把示例结果作为现场施工批准图。
+        </p>
+        <h2>1. 基本流程</h2>
+        <ol>
+          <li>
+            设置面板长宽、孔径、孔距、错位和原点。所有几何使用真实毫米，左上角为原点，Y
+            向下。
+          </li>
+          <li>
+            设置矩形宽高、每个水平与垂直间距、四边边距，生成阵列并检查尺寸链。拖动或单独编辑矩形后转为自定义图案，此时阵列字段仅作参考。
+          </li>
+          <li>
+            逐一打开四种材料模板，按实际可连续裁剪的物理顺序输入点坐标，设置库存、最小片段、损耗与基材包络，分别确认点位和实体轮廓。
+          </li>
+          <li>
+            选择最少裁剪、最少材料或“比较两种模式”。查看求解状态、覆盖与独立校验后再选择方案。
+          </li>
+          <li>
+            点击孔、材料带或安装步骤，查询坐标、原条 ID、保留 Plug
+            编号及裁剪位置。保存工程 JSON 后可继续工作。
+          </li>
+        </ol>
+        <h2>2. 默认参数与 62 mm 冲突</h2>
+        <table>
+          <tr>
+            <th>参数</th>
+            <th>默认值</th>
+          </tr>
+          <tr>
+            <td>面板 / 孔径</td>
+            <td>590 × 595 mm / Ø2.5 mm</td>
+          </tr>
+          <tr>
+            <td>水平 / 垂直孔距 / 千鸟错位</td>
+            <td>7 / 12.12 / 6.06 mm</td>
+          </tr>
+          <tr>
+            <td>暂定孔位原点 / 示意厚度</td>
+            <td>(3.5, 3.5) mm / 1 mm</td>
+          </tr>
+          <tr>
+            <td>库存 2H / 1H / 2V / 1V</td>
+            <td>44 / 27 / 54 / 51 条</td>
+          </tr>
+          <tr>
+            <td>开放矩形 / 左右上下边距</td>
+            <td>6 × 6 / 72,72,74,74 mm</td>
+          </tr>
+          <tr>
+            <td>水平间距</td>
+            <td>13,23,13,23,13 mm</td>
+          </tr>
+          <tr>
+            <td>垂直间距</td>
+            <td>23,13,23,13,23 mm</td>
+          </tr>
+          <tr>
+            <td>闭合尺寸链的暂定矩形</td>
+            <td>60.1666667 × 58.6666667 mm</td>
+          </tr>
+        </table>
+        <p>
+          固定宽度为 62 mm 会使水平尺寸链多 <strong>11 mm</strong>，固定高度为
+          62 mm 会使垂直链多 <strong>20 mm</strong>。工具显示 GEOMETRY
+          CONFLICT，不拉伸图案掩盖错误。实际孔数由坐标生成，不固定写死。默认案例为
+          4116 孔，其中开放 1619 孔、目标封堵 2497 孔。
+        </p>
+        <h2>3. 材料和裁剪模型</h2>
+        <p>
+          模板以毫米坐标数组 <code>points: [{x,y}, ...]</code> 定义，不能只修改
+          Plug
+          数量来自动生成形状。安装只允许平移，不自动旋转、翻面；每个片段是点序列的连续区间。基材采用相邻点之间、包含圆形端部的胶囊包络并集，检查面板边界、开放区跨越及不同材料实体交叠。
+        </p>
+        <p>
+          复杂轮廓、分支基材、任意裁剪限制及实际毫米锯缝尚未建模。只有实际材料可被此胶囊模型安全表达时才能确认。损耗和最小片段以
+          <strong>Plug 槽数</strong>
+          为单位，不是毫米。同一原条的所有片段、余料共享唯一来源
+          ID，不会重复扣库存。
+        </p>
+        <h2>4. 优化目标和状态</h2>
+        <p>
+          开放孔不误堵、目标孔恰好覆盖一次、库存和几何约束始终优先。最少裁剪模式按裁剪次数→裁剪原条数→不可回收废料→原条消耗→步骤数作字典序比较。最少材料模式按不可回收废料→原条消耗→裁剪次数→步骤数比较；完全覆盖时已安装
+          Plug 数量是固定的。
+        </p>
+        <ul>
+          <li>
+            <strong>OPTIMAL：</strong>目标孔不超过 18
+            个的小问题完成精确分枝定界，证明当前模型内的最优性。
+          </li>
+          <li>
+            <strong>FEASIBLE：</strong
+            >完整覆盖且通过独立校验；大面板的全局最优性未证明。
+          </li>
+          <li><strong>APPROXIMATE：</strong>当前为部分解，未证明无解。</li>
+          <li>
+            <strong>INFEASIBLE：</strong
+            >已证明库存容量不足、完整候选扫描后某孔无合法候选，或精确搜索穷尽后无解。
+          </li>
+          <li>
+            <strong>TIME LIMIT：</strong
+            >达到时间预算；需另看返回的当前最佳解是否完整可行。
+          </li>
+        </ul>
+        <p>
+          大问题使用周期相位候选压缩、多次增量扫描、余料复用和单孔修复。候选数是最大连续区间数，不声称建立了完整
+          MILP。取消会终止当前
+          Worker，保留此前已完成的方案。只有独立校验通过，并确认图案、四种真实模板和基材包络后，才能显示
+          INSTALLATION READY。
+        </p>
+        <h2>5. 视图和语言</h2>
+        <p>
+          二维：滚轮缩放、拖动平移、点击查询；比较视图同步二维缩放和平移。三维：拖动旋转、Shift+拖动平移，支持俯视、侧视、等轴测、不透明度、Y
+          截面及 12/24
+          边近似的贯穿孔网格。厚度为示意值；开放矩形只是图案边界，不是面板上的矩形切口。
+        </p>
+        <p>
+          切换语言保留工程、结果、选中步骤、二维缩放及三维相机。项目名称、编号、坐标和导入文字均保持原样。
+        </p>
+        <h2>6. 保存与导出</h2>
+        <p>
+          JSON
+          保存参数、模板、库存、结果及已保存方案；重新加载时复核几何、覆盖、裁剪和库存。已保存方案只能在约束一致时选择。SVG
+          为毫米坐标矢量工程图；PNG 为高清图；CSV
+          包含原条、片段、位置和裁剪区间。PDF
+          包含图纸、统计、台账及安装步骤；比较 PDF 同时包含两种方案和指标。
+        </p>
+        <p>
+          报告标签跟随所选语言。为确保中文、日文和工程名正确显示，多语 PDF
+          页面采用内嵌图像；矢量或机器可读数据请使用 SVG/CSV/JSON。PDF 按 A4
+          缩放，<strong>不是 1:1 裁剪纸样</strong>，施工以标注尺寸为准。
+        </p>
+        <h2>7. 隐私与离线使用</h2>
+        <p>
+          网站只提供静态应用文件；计算、图片、模板、工程数据均留在浏览器内，不上传。仅自动保存语言偏好，刷新会丢失未保存工作，请主动保存
+          JSON。无需账号、Python、计算服务器、外部 CDN 或额外运行时。下载独立
+          ZIP，解压后用当前 Microsoft Edge 打开 index.html 即可离线使用。
+        </p>
+        <p>
+          PNG 导入忽略透明像素，RGB≥235 视为白色开放区，最多按 128×128
+          采样后合并矩形（上限
+          1000）。它是近似图案，不能替代经过核对的制造尺寸。
+        </p>
+      </section>
+    </main>
+    <script src="messages.js?v=1.1.0"></script>
+    <script src="i18n.js?v=1.1.0"></script>
+    <script src="guide.js?v=1.1.0"></script>
+  </body>
+</html>

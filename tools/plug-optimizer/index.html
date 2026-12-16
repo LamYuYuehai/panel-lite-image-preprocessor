@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Panel Plug Layout Optimizer: stock-aware placement, cutting ledger, 2D/3D engineering views. English, Japanese and Chinese. All calculations stay in your browser."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; connect-src 'none'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <title>Panel Plug Layout Optimizer · Lam Panel</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css?v=1.1.0" />
+  </head>
+  <body>
+    <header>
+      <a class="back-hub" href="../../" data-ui="toolCenter">← Tool Center</a>
+      <div class="brand">
+        <span class="logo">▦</span>
+        <div>
+          PANEL PLUG
+          <small data-ui="subtitle"
+            >LAYOUT OPTIMIZER / ENGINEERING WORKSPACE</small
+          >
+        </div>
+      </div>
+      <span class="offline" data-ui="local">LOCAL COMPUTATION</span
+      ><input
+        id="projectName"
+        data-ui-aria="projectName"
+        aria-label="Project name"
+      /><button id="load" data-ui="openProject">Open project</button
+      ><button id="save" data-ui="saveProject">Save JSON</button
+      ><button id="help" data-ui="help">Quick help</button
+      ><a class="header-guide" href="guide.html" data-ui="guide">Guide</a
+      ><label class="language-control"
+        ><span data-ui="language">Language</span
+        ><select id="language" data-ui-aria="language" aria-label="Language">
+          <option value="en" lang="en">English</option>
+          <option value="ja" lang="ja">日本語</option>
+          <option value="zh" lang="zh-CN">中文</option>
+        </select></label
+      >
+    </header>
+    <div class="workspace">
+      <aside id="inputs">
+        <div class="sectiontitle" data-ui="inputParameters">
+          01 / INPUT PARAMETERS
+        </div>
+        <div id="forms"></div>
+      </aside>
+      <main>
+        <div class="viewbar">
+          <div class="tabs">
+            <button data-view="2d" class="active" data-ui="2d">
+              2D drawing</button
+            ><button data-view="3d" data-ui="3d">3D model</button
+            ><button data-view="split" data-ui="split">Split view</button
+            ><button data-view="compare" data-ui="compareView">Compare</button>
+          </div>
+          <button id="fit" data-ui="fit">Fit</button
+          ><button id="top" data-ui="top">Top</button
+          ><button id="side" data-ui="side">Side</button
+          ><button id="iso" data-ui="iso">Isometric</button>
+        </div>
+        <div class="toggles">
+          <label
+            ><input type="checkbox" id="showAreas" checked /><span
+              data-ui="areas"
+              >Open areas</span
+            ></label
+          ><label
+            ><input type="checkbox" id="showBands" checked /><span
+              data-ui="bands"
+              >Material bands</span
+            ></label
+          ><label
+            ><input type="checkbox" id="showColors" checked /><span
+              data-ui="colors"
+              >Material colors</span
+            ></label
+          ><label
+            ><input type="checkbox" id="showDims" checked /><span
+              data-ui="dimensions"
+              >Dimensions</span
+            ></label
+          ><label
+            ><input type="checkbox" id="showHoleIds" /><span data-ui="holeIds"
+              >Hole IDs</span
+            ></label
+          ><label
+            ><input type="checkbox" id="showIds" /><span data-ui="stripIds"
+              >Strip IDs</span
+            ></label
+          ><label
+            ><input type="checkbox" id="showDiff" /><span data-ui="differences"
+              >Highlight differences</span
+            ></label
+          ><label
+            ><input type="checkbox" id="compare3d" /><span data-ui="dual3d"
+              >Compare in 3D</span
+            ></label
+          >
+        </div>
+        <div id="notice" role="status"></div>
+        <div id="views">
+          <div class="viewport" id="leftView"></div>
+          <div class="viewport" id="rightView"></div>
+        </div>
+        <div class="viewfoot">
+          <span id="viewInfo" data-ui="viewHint"
+            >True millimeter coordinates · Wheel to zoom · Drag to pan · Click
+            to inspect</span
+          ><span id="legend"></span>
+        </div>
+        <div class="selection" id="selection" data-ui="selectionHint">
+          Click a hole, rectangle or material strip for details.
+        </div>
+        <div class="planhead">
+          <div>
+            <b data-ui="installationPlan">INSTALLATION PLAN</b
+            ><small id="planCount" data-ui="notComputed"> / Not computed</small>
+          </div>
+          <button id="prev" data-ui="previous">← Previous</button
+          ><button id="next" data-ui="next">Next →</button
+          ><button id="all" data-ui="showAll">Show all</button
+          ><button id="animate">Play sequence</button>
+        </div>
+        <div id="plan"></div>
+      </main>
+      <aside id="results">
+        <div class="sectiontitle" data-ui="optimizationResults">
+          02 / OPTIMIZATION RESULTS
+        </div>
+        <div id="resultBody"></div>
+      </aside>
+    </div>
+    <footer>
+      <span id="progressText" data-ui="initialStatus"
+        >READY · Parametric geometry / unconfirmed templates</span
+      ><progress id="progress" max="100" value="0"></progress
+      ><button id="cancel" disabled data-ui="cancel">Cancel</button
+      ><span data-ui="localData">v1.1.0 · Data stays on this device</span>
+    </footer>
+    <input id="fileInput" type="file" accept=".json" hidden /><input
+      id="pngInput"
+      type="file"
+      accept="image/png"
+      hidden
+    />
+    <dialog id="dialog">
+      <div id="dialogBody"></div>
+      <button id="closeDialog" data-ui="close">Close</button>
+    </dialog>
+    <script src="messages.js?v=1.1.0"></script>
+    <script src="i18n.js?v=1.1.0"></script>
+    <script src="engine.js?v=1.1.0"></script>
+    <script src="view3d.js?v=1.1.0"></script>
+    <script src="exports.js?v=1.1.0"></script>
+    <script src="app.js?v=1.1.0"></script>
+  </body>
+</html>

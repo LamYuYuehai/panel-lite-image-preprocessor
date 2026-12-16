@@ -28,5 +28,16 @@ window.PANEL_TOOLS=[
     "download": "https://github.com/yuyuehai/panel-lite-image-preprocessor/releases/download/v2026.12.08-rc2/Lam_Panel_GDS_Viewer.zip",
     "available": true,
     "icon": "⌘"
+  },
+  {
+    "id": "plug-optimizer",
+    "name": "Panel Plug Layout Optimizer",
+    "version": "V1.1.0 · Stock-aware layout planning",
+    "description": "Compare minimum cutting and minimum material, inspect 2D/3D placement, track reusable source strips and export installation reports. Calculations stay in your browser; actual templates must be verified.",
+    "url": "tools/plug-optimizer/",
+    "download": "tools/plug-optimizer/PanelPlugLayoutOptimizer-v1.1.0.zip",
+    "guide": "tools/plug-optimizer/guide.html",
+    "available": true,
+    "icon": "▦"
   }
 ];
