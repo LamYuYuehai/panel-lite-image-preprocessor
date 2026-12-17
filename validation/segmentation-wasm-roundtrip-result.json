@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "scope": "WASM inference plumbing on a private real-photo pseudo-label smoke model; not accuracy or released weights",
+  "runtime": {
+    "common": "1.31.1",
+    "web": "1.31.1"
+  },
+  "heads": {
+    "center": {
+      "max_abs": 0.0000014901161193847656,
+      "mean_abs": 6.482150638476014e-7
+    },
+    "foreground": {
+      "max_abs": 0.0000013709068298339844,
+      "mean_abs": 3.908426151610911e-7
+    },
+    "boundary": {
+      "max_abs": 0.0000011324882507324219,
+      "mean_abs": 4.782341420650482e-7
+    }
+  },
+  "tolerance": 0.0002,
+  "model_published": false
+}
