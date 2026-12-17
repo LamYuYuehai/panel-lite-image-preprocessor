@@ -65,3 +65,34 @@ if __name__ == "__main__":
     parser.add_argument("--destination", required=True)
     args = parser.parse_args()
     print(json.dumps(install(args.manifest, args.destination), sort_keys=True))
+
+    # V2.8 is an independent browser application sharing the frozen runtime.
+    # Only stage on Pages. Never edit the V2.6 source or publish review data.
+    site = Path(args.destination).resolve()
+    if site.parts[-3:] == ("_site", "tools", "preprocessor"):
+        import shutil
+        import zipfile
+        bundle = Path(__file__).with_name("beta28.zip")
+        if digest(bundle.read_bytes()) != "878a0e74fd9d4968d931b8e2de11a079cc85e42078c975787efffb7c790bded3":
+            raise ValueError("V2.8 bundle hash mismatch")
+        beta = site.parent / "preprocessor-v28"
+        beta.mkdir()
+        with zipfile.ZipFile(bundle) as z:
+            for member in z.infolist():
+                name = member.filename
+                target = beta / name
+                if not target.resolve().is_relative_to(beta) or member.is_dir():
+                    raise ValueError("Invalid V2.8 file")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(z.read(member))
+        shutil.copytree(site / "vendor", beta / "vendor")
+        (site / bundle.name).unlink(missing_ok=True)
+        hub = site.parents[1] / "hub.js"
+        page = site.parents[1] / "index.html"
+        js = hub.read_text(encoding="utf-8")
+        marker = "actions.append(online);"
+        if "tools/preprocessor-v28/" not in js and js.count(marker) == 1:
+            button = """if(tool.id==='preprocessor'){const beta=document.createElement('a');beta.href='tools/preprocessor-v28/';beta.className='button primary';beta.textContent='V2.8 Web Beta';actions.prepend(beta)}"""
+            hub.write_text(js.replace(marker, marker + button), encoding="utf-8")
+            page.write_text(page.read_text(encoding="utf-8").replace("hub.js?v=plug-optimizer-20261216-v1", "hub.js?v=v28-beta-1"), encoding="utf-8")
+        print("V2.8 Web Beta staged at tools/preprocessor-v28/")
