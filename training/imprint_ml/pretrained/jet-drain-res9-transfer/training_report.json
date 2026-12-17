@@ -1,0 +1,11 @@
+{
+  "training_scope": "J/D role only; never presence, full outer boundary, area or defect truth",
+  "training_policy": "verified_supervision",
+  "class_counts": {
+    "Jet": 4985,
+    "Drain": 641
+  },
+  "independent_accuracy": null,
+  "model_id": "jet-drain-res9-transfer",
+  "optimizer_updates_this_architecture": 0
+}
