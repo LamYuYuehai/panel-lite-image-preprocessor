@@ -22,8 +22,8 @@
       "sha256": "53838d061b815f2d5e039949286657a60e241f4ea45237b16689c0db562c1411"
     },
     "board29.js": {
-      "bytes": 49962,
-      "sha256": "cc1b393d81c1591e833560d42c0afab4a16757601ed9be06c86b3105db1b4461"
+      "bytes": 50045,
+      "sha256": "f01f93afb5d2b7e9c3ddbf6a0455a5c0065750b63c7507c6fd091151ed6fd58a"
     },
     "calculation.css": {
       "bytes": 3054,
@@ -115,7 +115,7 @@
     },
     "index.html": {
       "bytes": 15190,
-      "sha256": "0126fc86f598c91e5dc5e7915cab94ffed53cd4804d825bd8eadd70e06be80e0"
+      "sha256": "b6429b47f8c71f3af27c92710ef7e1e58c0ec320141440e34a504fe03d1937d0"
     },
     "jpeg-source.js": {
       "bytes": 763,
@@ -134,8 +134,8 @@
       "sha256": "3c4afa78b12133b6b42adb9e56cb4162f3ab5fcaef90c9587d5f98ce16fa013b"
     },
     "learning29.js": {
-      "bytes": 39231,
-      "sha256": "e3951e334a458ef6da6a25cbbfec8e08e5595998fc2007196d0f58de06f921ce"
+      "bytes": 40462,
+      "sha256": "163eb2fbe2589c54110e57008ea3cd9ab32a486f8dd176d776b5767b367f989a"
     },
     "neural-class.js": {
       "bytes": 5445,

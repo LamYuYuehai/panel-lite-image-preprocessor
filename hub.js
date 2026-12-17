@@ -27,7 +27,7 @@ const hubMessages={
   instructions:['运行说明','利用手順','Instructions'],
   download:['下载到本地 ↓','端末に保存 ↓','Download Locally ↓'],
   'version-preprocessor':["V2.9 · 学习测试版", "V2.9 · 学習ベータ", "V2.9 · Learning Beta"],
-  'description-preprocessor':["一键自动设置并进行Classic分析和J/D识别，查看真实CNN特征图与判断过程，保留批量标注、轮廓草稿及缺失／异常复核。图片在本机处理，可选加密备份到 GitHub、跨电脑取回训练。", "ワンクリックでClassic解析とJ/D分類を実行。実際のCNN特徴と判定過程、一括注釈、輪郭下書き、欠落・異常の確認を端末内で利用でき、GitHub暗号化保存で別PCへ引き継げます。", "One-click Classic analysis, learned J/D classification, actual CNN feature maps and decision scores, batch annotation and spatial review. Optional encrypted GitHub backup lets you continue training on another PC."],
+  'description-preprocessor':["整板定位与人工复核。学习中心提供优先筛选、撤销重做、本机保存、训练包和本地候选模型对照。保留V2.6与V2.8独立入口。", "全体の位置検出と手動確認。学習センターで優先候補、元に戻す・やり直し、端末内保存、学習ZIP、ローカル候補モデル比較を利用。V2.6・V2.8も個別に開けます。", "Whole-board geometry and active learning review, local autosave, undo/redo, training ZIP exchange and private ONNX candidate comparison. Independent V2.6 and V2.8 entries remain available."],
   'version-studio-v5':['V5 · 交互修正版','V5 · 操作改善版','V5 · InteractionFixed'],
   'description-studio-v5':['面板数据与图像分析工作区，提供画布交互、项目导入导出，以及现有Flow Analysis／ImageJ相关功能。','パネルデータと画像の解析用ワークスペースです。キャンバス操作、プロジェクトの入出力、既存のFlow Analysis／ImageJ関連機能を利用できます。','A workspace for panel data and image analysis, with canvas interaction, project import/export, and the existing Flow Analysis / ImageJ features.'],
   'version-gds-viewer':['浏览器版 · 中日英界面','ブラウザー版 · 中国語・日本語・英語','Browser edition · English / Japanese / Chinese'],

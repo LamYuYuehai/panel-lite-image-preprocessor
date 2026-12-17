@@ -529,7 +529,7 @@
   if(!selection||waiting)return;
   const s=selection,st=$('setStatus').value,physicalRole=$('setRole').value;
   const prev=s.manual||null;
-  s.manual=st||physicalRole!=='—'?{status:st||s.status,role:physicalRole==='—'?s.role:physicalRole,role_confirmed:physicalRole!=='—',source:'human',utc:new Date().toISOString()}:null;
+  s.manual=st||physicalRole!=='—'?{status:st||s.status,role:physicalRole==='—'?s.role:physicalRole,role_confirmed:physicalRole!=='—',status_confirmed:!!st,human_confirmed:true,source:'human_explicit',revision:(prev?.revision||0)+1,utc:new Date().toISOString()}:null;
   mark('revise',{site_id:s.site_id,previous:prev,value:s.manual});update();note('manual')
  };
  $('undo').onclick=()=>{
