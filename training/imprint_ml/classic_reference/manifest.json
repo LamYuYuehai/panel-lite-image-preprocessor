@@ -1,0 +1,18 @@
+{
+  "coreVersion": "image-preprocessor-v2-python-1.4.5",
+  "sha256": {
+    "adaptive_outer_trace.py": "caf4934d6001579e6470462f18bc882be29f03a3465623e07e1f329a2a2a8ef1",
+    "boundary_evidence.py": "8f5bedf201a9a36a508c0513b4976b9f8dcb90f12e000b7d0f24338a0087ada6",
+    "center_candidates.py": "095a622973ea9741e52d56799c9e1cc0bc0aa3c2889fddfb9d1813045e071a11",
+    "dark_ring_trace.py": "15b2f44ed2f5364b353e145d6116347d2ef28e385368921eb563b018b1604e7a",
+    "fitting_flow.py": "760d1df6ea5ea90b8512d594e1710a5a6e497fc36482fb20cc183d3ddba2d15f",
+    "geometry_authority.py": "129051e898f51d8e6f191ccc4c2f62d23cf1e2083a388d2b9e38cafacc826442",
+    "instance_identity.py": "b03919a51c54bdd66ae81da63a1f26c6121d4725e61583ec6bc9b718662c39dd",
+    "joint_dark_ring.py": "38026987d7a0527cfcd36b8ac22b77e9f6b07ea5a6a98190ff0a066ee1ff3dd3",
+    "ownership.py": "277bbd14eed0c89f82e34629cc2c9e1b16afd7386769b68308816c199cab91f7",
+    "photo_body_candidates.py": "9b10f16017cd6f64c1649aa5fc730f2a952b6b5a7d8512f9e266b504bc2f02f8",
+    "pipeline.py": "cef90b65e7fddb0f81d3209bf154d4d7c7be44283e9985a59fb32e275e431666",
+    "quality_tools.py": "e5c05673d1e73626939d126cc9c283884c292f232692ec426ea08f4d45fb9179"
+  },
+  "scope": "Exact experimental RC6 mathematics. Source/numeric authority is a separate native adapter; production tools are unchanged."
+}
