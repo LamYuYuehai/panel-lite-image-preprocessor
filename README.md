@@ -1,5 +1,16 @@
 # Panel Lite Tools · Lam Panel
 
+## Image Preprocessor V2.6 · Neural models and review
+
+- The deployed 3-convolution classifier remains the comparison baseline. A **9-convolution, 121,602-parameter residual candidate** transfers its trained weights without changing initial predictions. It has **zero new supervised optimizer updates**; this release does not claim an accuracy improvement.
+- Real class-contribution maps now explain Jet versus Drain decisions. Every stage summarizes all channels, with shared-scale channel inspection and explicit untrained-residual labels.
+- A separate **Neural boundary lab** imports an actually trained U-Net ONNX package, runs overlapping RGB tiles, displays center/foreground/boundary probabilities, and exports mutually exclusive candidate instance labels. No random segmentation model is published.
+- The V2.6 local training package supports residual model selection in the existing trilingual UI, preserves source/new-training lineage, and exports browser segmentation packages after training.
+- [Open preprocessor](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/) · [Neural boundary lab](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/seg-review.html) · [Local training V2.6](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/Panel_Lite_Training_V26.zip)
+
+The website deployment verifies the unchanged V2.5 runtime archive and then applies a separately hashed V2.6 overlay. Private photographs and annotations are not in the release. Training and validation on additional independent labeled panels are still required before promoting a new model.
+
+
 [Open the Tool Center](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/) · [CNN 计算说明与跨电脑学习](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/calculation.html)
 
 Browser-based tools for image preprocessing, panel analysis, and GDSII layout viewing. The online Image Preprocessor, GDS Viewer, Panel Plug Layout Optimizer, and Tool Center support Chinese, Japanese, and English.
@@ -11,7 +22,7 @@ The legacy three-tool offline release is **2026.12.08-rc2**. It does not include
 | Tool | Open online | Features |
 |---|---|---|
 | Panel Plug Layout Optimizer V1.1.0 | [Launch](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/plug-optimizer/) | Stock-limited minimum-cutting / minimum-material comparison, 2D/3D placement, source-strip reuse, installation steps and local PDF/SVG/PNG/CSV/JSON export. [Three-language guide](tools/plug-optimizer/guide.html). |
-| Image Preprocessor V2.5 | [Launch](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/) | One-click Classic analysis, learned J/D inference, real CNN feature maps and decision explanation, draft annotation, and computational missing/anomaly review. |
+| Image Preprocessor V2.6 | [Launch](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/) | One-click Classic analysis, learned J/D inference, real CNN feature maps and decision explanation, draft annotation, and computational missing/anomaly review. |
 | Panel Lite Studio V5 InteractionFixed | [Launch](https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/studio-v5/) | The existing analysis workspace, canvas interaction, and project import/export. Its original application HTML is preserved inside a separate navigation shell. |
 | Lam Panel GDS Viewer | [Launch](https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/) | GDSII parsing with upstream gdstk in a browser worker, cell hierarchies, layers, 2D layouts and measurements, 3D layer stacks, and stack-configuration import/export. |
 

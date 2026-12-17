@@ -1,0 +1,51 @@
+{
+  "scope": "Numerical parity only; synthetic inputs; no image accuracy claim",
+  "backend": "onnxruntime-web WASM executing in Node",
+  "runtime_version": "1.31.1",
+  "node_version": "v24.24.0",
+  "python_torch_version": "2.16.0+cpu",
+  "wasm_threads": 1,
+  "tolerance": 0.00001,
+  "checks": [
+    {
+      "case": "zeros",
+      "wasm_vs_torch_max_abs": 1.1920928955078125e-7,
+      "residual_vs_source_wasm_max_abs": 0,
+      "explain_vs_inference_wasm_max_abs": 0,
+      "feature_reconstruction_max_abs": 4.6372693240925855e-8,
+      "logits": [
+        1.452696681022644,
+        -0.995789647102356
+      ],
+      "passed": true
+    },
+    {
+      "case": "ones",
+      "wasm_vs_torch_max_abs": 0.0000050067901611328125,
+      "residual_vs_source_wasm_max_abs": 0,
+      "explain_vs_inference_wasm_max_abs": 0,
+      "feature_reconstruction_max_abs": 0.000008338896873016921,
+      "logits": [
+        12.382874488830566,
+        2.6109626293182373
+      ],
+      "passed": true
+    },
+    {
+      "case": "byte-ramp-257",
+      "wasm_vs_torch_max_abs": 0.0000021457672119140625,
+      "residual_vs_source_wasm_max_abs": 0,
+      "explain_vs_inference_wasm_max_abs": 0,
+      "feature_reconstruction_max_abs": 0.0000019250647866897452,
+      "logits": [
+        4.793691158294678,
+        1.1517611742019653
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "model_sha256": "cb06557a5c18879e68301a56d3c2d0806c3cf1bcb56829bdfb13402be4d834f6",
+  "explain_sha256": "b4dbb9cfd4d5c7003d362cb0fe1f21010d7f85cbf69d510b4331e1932ccbe6a5",
+  "checkpoint_sha256": "20a98a3d438bba13c88e63659b9f09c726a6bcf9f18bb4e9318d7479e0cdbb08"
+}

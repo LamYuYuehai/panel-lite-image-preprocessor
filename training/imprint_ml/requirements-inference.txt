@@ -1,0 +1,8 @@
+# Separate native Python inference / Hybrid environment. Not browser Pyodide.
+numpy==2.5.5
+pillow==13.0.0
+torch==2.15.0
+onnxruntime==1.32.0
+scipy==1.18.1
+opencv-python-headless==4.11.0.86
+shapely==2.2.0

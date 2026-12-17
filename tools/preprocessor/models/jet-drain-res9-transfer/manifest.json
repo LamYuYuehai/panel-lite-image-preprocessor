@@ -1,0 +1,58 @@
+{
+  "schema_version": "imprint-jet-drain-public-model-v1",
+  "model_id": "jet-drain-res9-transfer",
+  "weights": "weights.onnx",
+  "onnx_sha256": "cb06557a5c18879e68301a56d3c2d0806c3cf1bcb56829bdfb13402be4d834f6",
+  "onnx_bytes": 493072,
+  "checkpoint_sha256": "20a98a3d438bba13c88e63659b9f09c726a6bcf9f18bb4e9318d7479e0cdbb08",
+  "architecture": "imprint-instance-rgb-res9-16-32-64-center-context-v1",
+  "parameters": 121602,
+  "convolution_layers": 9,
+  "opset": 18,
+  "input_name": "rgb",
+  "input_shape": [
+    1,
+    3,
+    96,
+    96
+  ],
+  "input_dtype": "float32",
+  "input_normalization": "uint8 RGB /255",
+  "input_layout": "NCHW",
+  "output_name": "role_logits",
+  "output_shape": [
+    1,
+    2
+  ],
+  "class_names": [
+    "Jet",
+    "Drain"
+  ],
+  "output_transform": "stable softmax over the two role logits",
+  "crop_size": 96,
+  "context_scale": 2.5,
+  "thresholds": {
+    "confidence": 0.8,
+    "margin": 0.2
+  },
+  "unknown_semantics": "abstain; not a third logit or background class",
+  "probabilities_calibrated": false,
+  "training_policy": "verified_supervision",
+  "training_scope": "Function-preserving expansion of trained source weights; no new supervised updates",
+  "training_state": "weight_transfer_only",
+  "optimizer_updates_this_architecture": 0,
+  "source_training_steps": 2000,
+  "source_checkpoint_sha256": "02b0fc5d880bf9b8d3d564bb408df9c73077181cfad837ae29aac16309dbe5f4",
+  "independent_accuracy": null,
+  "requires_review": true,
+  "no_existence_or_geometry_authority": true,
+  "prediction_contract": "Class suggestion only; preserve user-confirmed classes and all geometry",
+  "public_checkpoint": "inference.pt",
+  "model_card": "model-card.json",
+  "runtime": {
+    "name": "onnxruntime-web",
+    "browser_runtime_version": "1.31.1",
+    "execution_provider": "wasm",
+    "num_threads": 1
+  }
+}

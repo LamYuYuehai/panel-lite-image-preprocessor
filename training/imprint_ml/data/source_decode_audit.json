@@ -1,0 +1,121 @@
+{
+  "passed": true,
+  "scope": "Actual independent Pillow EXIF-upright re-decode of 3 original encoded JPEGs and unmodified rectified PNG input, no candidate/overlay image input",
+  "records": [
+    {
+      "photo_id": "photo1",
+      "passed": true,
+      "RGBshape": [
+        4032,
+        3024,
+        3
+      ],
+      "record": {
+        "decoder": "Pillow 13.0.0 ImageOps.exif_transpose RGB",
+        "input": {
+          "encoded_dimensions": [
+            3024,
+            4032
+          ],
+          "exif_orientation": null,
+          "upright_dimensions": [
+            3024,
+            4032
+          ],
+          "pixel_sha256": "42880b2747ba536c1b330be8d806a40e969aa858a85d450679006bdea7233fb3"
+        },
+        "independent_encoded_source": {
+          "encoded_dimensions": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6,
+          "upright_dimensions": [
+            3024,
+            4032
+          ],
+          "pixel_sha256": "42880b2747ba536c1b330be8d806a40e969aa858a85d450679006bdea7233fb3"
+        },
+        "client_hash_trusted_without_decode": false,
+        "input_file_sha256": "eb975f6e948f15fd322ba7f43a3d2a0fa6d95b4e97360db6c9812cc0b448c498"
+      }
+    },
+    {
+      "photo_id": "photo2",
+      "passed": true,
+      "RGBshape": [
+        1707,
+        1280,
+        3
+      ],
+      "record": {
+        "decoder": "Pillow 13.0.0 ImageOps.exif_transpose RGB",
+        "input": {
+          "encoded_dimensions": [
+            1280,
+            1707
+          ],
+          "exif_orientation": null,
+          "upright_dimensions": [
+            1280,
+            1707
+          ],
+          "pixel_sha256": "9c2dead3aa0beeaa1eb6ca6f84cc13d25f91fdfe7b9aec34e4238133a51d44c5"
+        },
+        "independent_encoded_source": {
+          "encoded_dimensions": [
+            1280,
+            1707
+          ],
+          "exif_orientation": null,
+          "upright_dimensions": [
+            1280,
+            1707
+          ],
+          "pixel_sha256": "9c2dead3aa0beeaa1eb6ca6f84cc13d25f91fdfe7b9aec34e4238133a51d44c5"
+        },
+        "client_hash_trusted_without_decode": false,
+        "input_file_sha256": "bfd5466736513b46e0a24927f2a4e76f4f13f7a886c870496512935fe33371ad"
+      }
+    },
+    {
+      "photo_id": "photo3",
+      "passed": true,
+      "RGBshape": [
+        4032,
+        3024,
+        3
+      ],
+      "record": {
+        "decoder": "Pillow 13.0.0 ImageOps.exif_transpose RGB",
+        "input": {
+          "encoded_dimensions": [
+            3024,
+            4032
+          ],
+          "exif_orientation": null,
+          "upright_dimensions": [
+            3024,
+            4032
+          ],
+          "pixel_sha256": "7cb48aa847f9dd4785c42bc5551d43806d52db2d099fe506ab55bd3cc7818b53"
+        },
+        "independent_encoded_source": {
+          "encoded_dimensions": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 8,
+          "upright_dimensions": [
+            3024,
+            4032
+          ],
+          "pixel_sha256": "7cb48aa847f9dd4785c42bc5551d43806d52db2d099fe506ab55bd3cc7818b53"
+        },
+        "client_hash_trusted_without_decode": false,
+        "input_file_sha256": "ee0d4a15732696f489dc68b65b7d3061590edb6609d6e3c6093d3078b102ac4c"
+      }
+    }
+  ],
+  "manifest_sha256": "880a88a89e6d05000101c19c9893fca5b127d12676a98e0b3346a850fbe1cb61"
+}

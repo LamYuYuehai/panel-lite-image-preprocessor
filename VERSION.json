@@ -3,5 +3,11 @@
   "baseCommit": "a81b5528381bc28c670ff604344b287ae93fdd18",
   "previousCandidate": "44d4e233bfac66f0689c4c58e4a27fea830eed4a",
   "browserGDS": "gdstk 1.0.2 + Pyodide ABI 2025_0",
-  "status": "browser regression passed; awaiting public deployment verification"
+  "status": "browser regression passed; awaiting public deployment verification",
+  "imagePreprocessor": {
+    "version": "V2.6",
+    "release": "v26-neural-candidates-20261217",
+    "classifier": "jet-drain-res9-transfer",
+    "status": "candidate; function-preserving transfer; no new architecture training updates"
+  }
 }

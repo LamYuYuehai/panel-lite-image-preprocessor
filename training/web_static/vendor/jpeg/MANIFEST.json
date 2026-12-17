@@ -1,0 +1,44 @@
+[
+  {
+    "file": "decode.js",
+    "bytes": 1597,
+    "sha256": "399ae5ee673223c43d68727192eac9545796a031710608c950381b33c1df6429",
+    "url": "https://cdn.jsdelivr.net/npm/@jsquash/jpeg@1.6.0/decode.js"
+  },
+  {
+    "file": "utils.js",
+    "bytes": 1272,
+    "sha256": "e71535eeee820d68b68ece7c8af761c39f3ddec93d3d957d2f83b19191339e0d",
+    "url": "https://cdn.jsdelivr.net/npm/@jsquash/jpeg@1.6.0/utils.js"
+  },
+  {
+    "file": "meta.js",
+    "bytes": 683,
+    "sha256": "f1c1f3cd95d3a03de8e87b59e12aaf4f2d9a16a0b20531373d9164c26ca84fce",
+    "url": "https://cdn.jsdelivr.net/npm/@jsquash/jpeg@1.6.0/meta.js"
+  },
+  {
+    "file": "codec/dec/mozjpeg_dec.js",
+    "bytes": 36057,
+    "sha256": "a6836b2d03d4fdda64b4aef380e6298d7421c070e7e1e4cf13ec129df7aa0b5e",
+    "url": "https://cdn.jsdelivr.net/npm/@jsquash/jpeg@1.6.0/codec/dec/mozjpeg_dec.js"
+  },
+  {
+    "file": "codec/dec/mozjpeg_dec.wasm",
+    "bytes": 166470,
+    "sha256": "a7c4b12169817e779ff4af137981393ae924944e167ad1bd95747c9199162d3e",
+    "url": "https://cdn.jsdelivr.net/npm/@jsquash/jpeg@1.6.0/codec/dec/mozjpeg_dec.wasm"
+  },
+  {
+    "file": "LICENSE",
+    "bytes": 11343,
+    "sha256": "8c3690b09c168f196446cf5904332023bbc15eb92b6a7cee470ac829e6a65d20",
+    "url": "https://cdn.jsdelivr.net/npm/@jsquash/jpeg@1.6.0/LICENSE"
+  },
+  {
+    "file": "package.json",
+    "bytes": 916,
+    "sha256": "7b1e0578e6c3361393a8dc3873454e6b93fdc309911bad33bd911a70092ec783",
+    "url": "https://cdn.jsdelivr.net/npm/@jsquash/jpeg@1.6.0/package.json"
+  }
+]

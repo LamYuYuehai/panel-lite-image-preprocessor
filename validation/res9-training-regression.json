@@ -1,0 +1,89 @@
+{
+  "scope": "Synthetic contract regression; no image-accuracy or new real-data training claim",
+  "passed": true,
+  "transfer_checks": [
+    {
+      "case": "zeros",
+      "max_abs": 0.0
+    },
+    {
+      "case": "ones",
+      "max_abs": 0.0
+    },
+    {
+      "case": "random",
+      "max_abs": 0.0
+    }
+  ],
+  "onnx_checks": [
+    {
+      "case": "zeros",
+      "onnx_vs_torch_max_abs": 1.1920928955078125e-07,
+      "explain_vs_weights_max_abs": 0.0
+    },
+    {
+      "case": "ones",
+      "onnx_vs_torch_max_abs": 1.6689300537109375e-06,
+      "explain_vs_weights_max_abs": 0.0
+    },
+    {
+      "case": "random",
+      "onnx_vs_torch_max_abs": 2.6226043701171875e-06,
+      "explain_vs_weights_max_abs": 0.0
+    }
+  ],
+  "training_chain": [
+    {
+      "updates_this_run": 2,
+      "cumulative_updates": 2,
+      "log_steps": [
+        1,
+        2
+      ],
+      "source_updates": 2000,
+      "gradient_samples": 4,
+      "optimizer_restored": false
+    },
+    {
+      "updates_this_run": 2,
+      "cumulative_updates": 4,
+      "log_steps": [
+        3,
+        4
+      ],
+      "source_updates": 2000,
+      "gradient_samples": 4,
+      "optimizer_restored": false
+    },
+    {
+      "updates_this_run": 1,
+      "cumulative_updates": 5,
+      "log_steps": [
+        5
+      ],
+      "source_updates": 2000,
+      "gradient_samples": 4,
+      "optimizer_restored": true
+    }
+  ],
+  "cumulative_updates": [
+    0,
+    2,
+    4,
+    5
+  ],
+  "shape_and_context_guards": true,
+  "training_and_selection_holdout_guards": true,
+  "published_weights_unchanged": true,
+  "synthetic_weights_only_temporary": true,
+  "source_checkpoint_sha256": "02b0fc5d880bf9b8d3d564bb408df9c73077181cfad837ae29aac16309dbe5f4",
+  "candidate_checkpoint_sha256": "20a98a3d438bba13c88e63659b9f09c726a6bcf9f18bb4e9318d7479e0cdbb08",
+  "tested_versions": {
+    "python": "3.12.16",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0"
+  }
+}

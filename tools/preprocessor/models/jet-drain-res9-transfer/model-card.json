@@ -1,0 +1,35 @@
+{
+  "schema_version": "panel-lite-public-jd-model-card-v2",
+  "model_id": "jet-drain-res9-transfer",
+  "architecture": "imprint-instance-rgb-res9-16-32-64-center-context-v1",
+  "parameters": 121602,
+  "convolution_layers": 9,
+  "trainable_weight_layers": 10,
+  "input": "Original upright RGB, 96 x 96, RGB /255",
+  "training_state": "weight_transfer_only",
+  "optimizer_updates_this_architecture": 0,
+  "source_training_steps": 2000,
+  "source_architecture": "imprint-instance-rgb-cnn-16-32-64-center-context-v2",
+  "source_checkpoint_sha256": "02b0fc5d880bf9b8d3d564bb408df9c73077181cfad837ae29aac16309dbe5f4",
+  "initialization": {
+    "kind": "function_preserving_residual_expansion",
+    "seed": 20261217,
+    "new_residual_last_convolution": "zeros"
+  },
+  "source_class_counts": {
+    "Jet": 4985,
+    "Drain": 641
+  },
+  "independent_accuracy": null,
+  "scores_calibrated": false,
+  "improvement_claim": null,
+  "status": "Experimental candidate. Expanded capacity; no new-photo accuracy established.",
+  "scope": "J/D role only; never presence, full outer boundary, area or defect truth",
+  "private_images_and_annotations_published": false,
+  "checkpoint_sha256": "20a98a3d438bba13c88e63659b9f09c726a6bcf9f18bb4e9318d7479e0cdbb08",
+  "onnx_sha256": "cb06557a5c18879e68301a56d3c2d0806c3cf1bcb56829bdfb13402be4d834f6",
+  "explanation_sha256": "b4dbb9cfd4d5c7003d362cb0fe1f21010d7f85cbf69d510b4331e1932ccbe6a5",
+  "theoretical_max_local_receptive_field_pixels": 73,
+  "initial_effective_source_receptive_field_pixels": 17,
+  "receptive_field_note": "The additional residual paths are initially zero; a larger theoretical field is capacity, not learned improvement."
+}

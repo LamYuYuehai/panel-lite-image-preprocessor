@@ -2,6 +2,8 @@ name: Deploy Panel Lite Tools
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -30,6 +32,8 @@ jobs:
           cp -R tools _site/tools
       - name: Verify and install Image Preprocessor V2.2 model bundle
         run: python3 tools/preprocessor/deploy_v22.py --manifest tools/preprocessor/bundle_manifest.json --destination _site/tools/preprocessor
+      - name: Verify and apply neural upgrade
+        run: python3 tools/preprocessor/deploy_neural_upgrade.py --manifest tools/preprocessor/neural_release_manifest.json --destination _site/tools/preprocessor
       - name: Upload public site artifact
         uses: actions/upload-pages-artifact@v3
         with:

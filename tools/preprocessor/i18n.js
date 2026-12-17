@@ -192,6 +192,7 @@ const PanelI18n=(()=>{
    health:['V2.5 · 本机处理 · 可选加密备份','V2.5 · 端末内処理 · 任意の暗号化保存','V2.5 · Local processing · Optional encrypted backup'],
    calculationGuide:['计算说明','計算ガイド','Calculation guide']
   });
+  Object.assign(catalog,{"pageTitle": ["Panel Lite 图像预处理 V2.6 · 神经网络与轮廓复核", "Panel Lite 画像前処理 V2.6 · ニューラルモデルと輪郭確認", "Panel Lite Image Preprocessor V2.6 · Neural Models and Review"], "subtitle": ["图像预处理 V2.6 · 分类解释与分割候选", "画像前処理 V2.6 · 分類説明・分割候補", "Image Preprocessor V2.6 · Class Explanation and Segmentation"], "health": ["V2.6 · 本机处理 · 可选加密备份", "V2.6 · 端末内処理 · 任意の暗号化保存", "V2.6 · Local processing · Optional encrypted backup"], "res9Transfer": ["J/D 九层残差 · 权重迁移候选", "J/D 9層残差 · 重み移行候補", "J/D Residual 9 · transferred candidate"], "res9TransferNote": ["九层模型继承了已训练的三层模型，新增残差层从恒等变换开始。当前尚未用新标注再训练，初始预测与原模型一致。", "9層モデルは学習済み3層モデルを継承し、追加残差層は恒等変換から開始します。新しい注釈による再学習前のため、初期予測は元モデルと同じです。", "The 9-layer model inherits the trained 3-layer weights with identity residual blocks. It has not yet been retrained on new annotations; initial predictions match the baseline."], "neuralBoundaryLab": ["神经网络轮廓实验", "ニューラル輪郭実験", "Neural boundary lab"]});
   for(const entry of Object.values(catalog))Object.freeze(entry);
   Object.freeze(catalog);
   const legacy={

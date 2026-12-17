@@ -3,7 +3,7 @@
 (function(root){
   const MODEL_SHA='08e9e1ac25db1ffea3c82f63fa00ef33a500a90f3999b5423726aa4e9e82c8a7';
   const CHECKPOINT_SHA='9ec409c2397c5f8697833442018c080dfe4a7c4781fac3b86753c5a043f6e958';
-  const CATALOG=Object.freeze({'jet-drain-manual2000':{sha:'50922774c0e862f58a95e73099cfb7cceb81b4df65755bdf1a6502fa0f48975e',checkpoint:'02b0fc5d880bf9b8d3d564bb408df9c73077181cfad837ae29aac16309dbe5f4'},'jet-drain-v3':{sha:MODEL_SHA,checkpoint:CHECKPOINT_SHA},'jet-drain-trained64':{sha:'ddcc82407813ed8816857088bc19948fa3d00162ffce403119afed0475a6fcb6',checkpoint:'278e577c522708115eb6f1323c8b74e129a9b7ae91546e78dcb1272829648736'}});
+  const CATALOG=Object.freeze({'jet-drain-res9-transfer':{"sha":"cb06557a5c18879e68301a56d3c2d0806c3cf1bcb56829bdfb13402be4d834f6","checkpoint":"20a98a3d438bba13c88e63659b9f09c726a6bcf9f18bb4e9318d7479e0cdbb08"},'jet-drain-manual2000':{sha:'50922774c0e862f58a95e73099cfb7cceb81b4df65755bdf1a6502fa0f48975e',checkpoint:'02b0fc5d880bf9b8d3d564bb408df9c73077181cfad837ae29aac16309dbe5f4'},'jet-drain-v3':{sha:MODEL_SHA,checkpoint:CHECKPOINT_SHA},'jet-drain-trained64':{sha:'ddcc82407813ed8816857088bc19948fa3d00162ffce403119afed0475a6fcb6',checkpoint:'278e577c522708115eb6f1323c8b74e129a9b7ae91546e78dcb1272829648736'}});
   async function digest(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')}
   function validateManifest(m){
     const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -42,7 +42,7 @@
       if(!(input instanceof Float32Array)||input.length!==3*96*96||!input.every(x=>Number.isFinite(x)&&x>=0&&x<=1))throw Error('Classifier input must be original RGB float32 NCHW /255');
       const result=await session.run({[manifest.input_name]:new runtime.Tensor('float32',input,manifest.input_shape)}),out=result[manifest.output_name];
       if(!out||JSON.stringify(out.dims)!==JSON.stringify(manifest.output_shape))throw Error('Classifier ONNX output shape mismatch');
-      const answer=prediction(out.data,manifest);answer.logits=Array.from(out.data);return answer;
+      try{const answer=prediction(out.data,manifest);answer.logits=Array.from(out.data);return answer;}finally{for(const value of Object.values(result))value.dispose?.()}
     },async release(){await session.release()}};
   }
   const api=Object.freeze({create,validateManifest,prediction,MODEL_SHA,CHECKPOINT_SHA,CATALOG});

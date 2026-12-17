@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'wasm-unsafe-eval';worker-src 'self';connect-src 'self';img-src 'self' data: blob:;style-src 'self';object-src 'none';base-uri 'none';form-action 'none'">
+<title>Panel Lite · Neural Segmentation Review</title>
+<link rel="stylesheet" href="./seg-review.css">
+</head>
+<body>
+<header><a href="./" data-t="back">← Image Preprocessor</a><h1 data-t="title">Neural segmentation review</h1><select id="language" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></header>
+<main>
+<aside>
+<p class="tag" data-t="candidate">Candidate experiment · local processing</p>
+<p data-t="intro">Load a trained U-Net package and an already rectified RGB image. This workspace proposes centers and boundaries without changing Classic results.</p>
+<label class="file"><span data-t="image">1 · Import rectified RGB image</span><input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<p class="hint" data-t="imageHelp">Use the color image after perspective correction. Native pixels are kept; no whole-image resize. Up to 8,388,608 pixels.</p>
+<label class="file"><span data-t="model">2 · Import trained model</span><input id="model" type="file" accept=".json,.onnx" multiple></label>
+<p class="hint" data-t="modelHelp">Select segmentation-manifest.json and model.onnx together from the exported folder. No trained segmentation weights are bundled with this page.</p>
+<details><summary data-t="exportHelpTitle">How to export an existing checkpoint</summary><p data-t="exportHelp">After local segmentation training with ONNX export enabled, download segmentation-manifest.json and model.onnx from the task artifacts under segmentation_review. For an older checkpoint, use the command below. Photos and annotations are not included.</p><pre>python -m imprint_ml export_segmentation_review --checkpoint path/to/best.pt --image path/to/photo.jpg --output segmentation_export</pre></details>
+<details><summary data-t="mappingTitle">Optional mapping to original photo</summary><label class="file"><span data-t="mapping">Image-to-original matrix JSON</span><input id="mapping" type="file" accept=".json"></label><p class="hint" data-t="mappingHelp">Load a matrix exported for this exact rectified image. Without it, coordinates refer only to the selected image. A matrix does not replace perspective correction.</p><button id="clearMapping" data-t="clearMapping">Use selected-image coordinates</button></details>
+<div id="modelInfo" class="hint" role="status"></div>
+<button id="run" class="primary" disabled data-t="run">3 · Run neural candidate</button><button id="cancel" hidden data-t="cancel">Cancel</button><progress id="progress" value="0" max="1" hidden></progress>
+<details open><summary data-t="candidateSettings">Candidate separation</summary>
+<label><span data-t="foreground">Foreground threshold</span><input id="fgThreshold" type="number" min="0" max="1" step="0.05" value="0.5"></label>
+<label><span data-t="center">Center threshold</span><input id="centerThreshold" type="number" min="0" max="1" step="0.05" value="0.4"></label>
+<label><span data-t="separation">Minimum center spacing (px)</span><input id="minDistance" type="number" min="1" max="32" step="1" value="4"></label>
+<label><span data-t="minPixels">Minimum candidate pixels</span><input id="minPixels" type="number" min="1" max="4096" step="1" value="4"></label>
+<label><span data-t="boundaryWeight">Boundary barrier weight</span><input id="boundaryWeight" type="number" min="0" max="2" step="0.1" value="0.6"></label>
+<button id="rebuild" disabled data-t="rebuild">Rebuild candidates · no new inference</button>
+</details>
+<p class="hint warning" data-t="caution">Mutually exclusive pixel labels prevent overlap in the exported candidate mask. They do not prove correct outer rings, object presence or area. No automatic Jet/Drain class is assigned.</p>
+</aside>
+<section>
+<div class="toolbar"><select id="view" aria-label="View"><option value="image" data-t="original">Input RGB</option><option value="instances" data-t="instances">Candidate boundaries</option><option value="center" data-t="centerView">Center probability</option><option value="foreground" data-t="foregroundView">Foreground probability</option><option value="boundary" data-t="boundaryView">Boundary probability</option></select><button id="fit" data-t="fit">Fit</button><button id="toggle" data-t="toggle">Hold to view input</button></div>
+<div id="canvasWrap"><canvas id="canvas"></canvas><p id="empty" data-t="empty">Import a rectified RGB image to begin</p></div>
+<p class="hint" data-t="gesture">Drag to pan · wheel to zoom. The canvas is read-only; it cannot overwrite your annotations.</p>
+<div id="status" role="status"></div>
+<div id="summary"></div>
+<div class="toolbar"><button id="exportJSON" disabled data-t="exportJSON">Export candidate JSON</button><button id="exportPNG" disabled data-t="exportPNG">Export current image</button></div>
+<details><summary data-t="contract">Coordinate and boundary contract</summary><p data-t="contractText">Pixel centers use zero-based integer coordinates. Exported labels use row-major run lengths, with 0 for unassigned pixels. Candidate pixel counts are diagnostic, not physical areas. The checkpoint must declare whether it was supervised on the outer visible contour including the dark ring; an unverified or mixed definition is shown explicitly.</p></details>
+</section>
+</main>
+<script src="./segmentation-core.js"></script><script src="./seg-review.js"></script>
+</body>
+</html>

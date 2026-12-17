@@ -1,0 +1,11 @@
+# Runtime assets materialized from the existing, hash-verified transport archive.
+/tools/preprocessor/vendor/
+/tools/preprocessor/python/
+/tools/preprocessor/models/jet-drain-trained64/
+/tools/preprocessor/models/jet-drain-v3/
+/_site/
+__pycache__/
+*.pyc
+.venv*/
+/training/imprint_ml/local_data/
+/training/imprint_ml/experiments/local_runs/

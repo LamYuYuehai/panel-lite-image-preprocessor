@@ -1,0 +1,18 @@
+{
+  "scope": "Actually tested environment for residual transfer, export and training regression; not a cross-version compatibility promise",
+  "python": "3.12.16",
+  "platform": "Linux",
+  "pytorch_device": "cpu",
+  "packages": {
+    "torch": "2.16.0+cpu",
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "protobuf": "7.37.0",
+    "ml_dtypes": "0.7.0"
+  },
+  "onnx_opset": 18,
+  "torch_onnx_export_dynamo": false,
+  "older_project_lock_tested": false
+}

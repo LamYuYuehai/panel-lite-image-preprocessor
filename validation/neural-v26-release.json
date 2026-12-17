@@ -1,0 +1,53 @@
+{
+  "release": "v26-neural-candidates-20261217",
+  "base_upstream_commit": "1296acccf5bb940adcaa67e695295191bb9139c3",
+  "classification": {
+    "conv_layers": 9,
+    "linear_layers": 1,
+    "parameters": 121602,
+    "new_architecture_updates": 0,
+    "source_updates": 2000,
+    "independent_accuracy_improvement_established": false
+  },
+  "verified": {
+    "function_preserving_transfer": true,
+    "actual_web_wasm_numeric_parity_in_node": true,
+    "real_training_resume_chain": [
+      0,
+      2,
+      4,
+      5
+    ],
+    "explanation_score_conservation": true,
+    "segmentation_core_groups": 11,
+    "segmentation_training_export_integration_tests": 5,
+    "local_registry_finds_both_public_classifiers": true,
+    "legacy_bundle_then_upgrade_install": true,
+    "html_script_and_stylesheet_assets_resolved": 23,
+    "training_zip_files": 104,
+    "overlay_files": 28
+  },
+  "not_verified": [
+    "browser_visual_UI: cloud browser refused localhost access",
+    "Windows-native setup and training",
+    "independent unseen-panel accuracy",
+    "public GitHub deployment"
+  ],
+  "github_publish_attempt": {
+    "operation": "create upgrade branch",
+    "status": 403,
+    "reason": "Resource not accessible by integration",
+    "remote_branch_created": false
+  },
+  "privacy": {
+    "real_photos_in_release": false,
+    "human_annotation_files_in_release": false,
+    "synthetic_or_smoke_test_weights_published": false
+  },
+  "detailed_evidence": [
+    "res9-training-regression.json",
+    "res9-wasm-parity.json",
+    "segmentation-export-roundtrip-result.json",
+    "segmentation-wasm-roundtrip-result.json"
+  ]
+}

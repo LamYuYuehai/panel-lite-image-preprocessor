@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "scope": "export/inference smoke only; not accuracy, not a released model",
+  "real_source_photos": 1,
+  "pseudo_positive_objects_used": 16,
+  "optimizer_updates": 3,
+  "negative_loss_on_unreviewed_pixels": false,
+  "checkpoint_rejections": [
+    "zero_steps",
+    "synthetic"
+  ],
+  "native_onnx_parity": {
+    "passed": true,
+    "max_abs": 7.152557373046875e-07,
+    "tolerance": 0.0002,
+    "patch_count": 3,
+    "scope": "same real-image tensors; numerical parity is not accuracy",
+    "details": [
+      {
+        "patch": 0,
+        "heads": {
+          "center": {
+            "max_abs": 4.172325134277344e-07,
+            "mean_abs": 9.782525012269616e-08
+          },
+          "foreground": {
+            "max_abs": 4.76837158203125e-07,
+            "mean_abs": 9.67120286077261e-08
+          },
+          "boundary": {
+            "max_abs": 4.76837158203125e-07,
+            "mean_abs": 1.0731309885159135e-07
+          }
+        }
+      },
+      {
+        "patch": 1,
+        "heads": {
+          "center": {
+            "max_abs": 5.662441253662109e-07,
+            "mean_abs": 9.709037840366364e-08
+          },
+          "foreground": {
+            "max_abs": 4.172325134277344e-07,
+            "mean_abs": 8.742790669202805e-08
+          },
+          "boundary": {
+            "max_abs": 4.470348358154297e-07,
+            "mean_abs": 8.250935934484005e-08
+          }
+        }
+      },
+      {
+        "patch": 2,
+        "heads": {
+          "center": {
+            "max_abs": 5.364418029785156e-07,
+            "mean_abs": 1.293665263801813e-07
+          },
+          "foreground": {
+            "max_abs": 7.152557373046875e-07,
+            "mean_abs": 1.2242526281625032e-07
+          },
+          "boundary": {
+            "max_abs": 5.662441253662109e-07,
+            "mean_abs": 1.320004230365157e-07
+          }
+        }
+      }
+    ]
+  },
+  "parameters": 1097715,
+  "onnx_bytes": 4420920,
+  "boundary_definition": "unverified_or_mixed",
+  "model_published": false
+}
