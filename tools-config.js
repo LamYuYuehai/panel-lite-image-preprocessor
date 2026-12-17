@@ -2,7 +2,7 @@ window.PANEL_TOOLS=[
   {
     "id": "preprocessor",
     "name": "Image Preprocessor",
-    "version": "V2.5 · CNN and One-click Analysis",
+    "version": "V2.6 · Neural Models and Review",
     "description": "One-click Classic analysis, learned J/D classification, actual CNN feature maps and decision scores, batch annotation and spatial review. Optional encrypted GitHub backup and cross-computer training import.",
     "url": "tools/preprocessor/",
     "download": "https://github.com/yuyuehai/panel-lite-image-preprocessor/releases/download/v2026.12.08-rc2/Panel_Lite_Image_Preprocessor.zip",

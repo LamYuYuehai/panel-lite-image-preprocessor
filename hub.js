@@ -24,7 +24,7 @@ const hubMessages={
   calculationGuide:['CNN 计算说明 · 跨电脑学习','CNN計算・別PCで学習','CNN Guide · Train on Another PC'],
   instructions:['运行说明','利用手順','Instructions'],
   download:['下载到本地 ↓','端末に保存 ↓','Download Locally ↓'],
-  'version-preprocessor':["V2.5 · CNN与一键分析", "V2.5 · CNN・ワンクリック解析", "V2.5 · CNN and One-click Analysis"],
+  'version-preprocessor':["V2.6 · 神经网络与复核", "V2.6 · ニューラルモデルと確認", "V2.6 · Neural Models and Review"],
   'description-preprocessor':["一键自动设置并进行Classic分析和J/D识别，查看真实CNN特征图与判断过程，保留批量标注、轮廓草稿及缺失／异常复核。图片在本机处理，可选加密备份到 GitHub、跨电脑取回训练。", "ワンクリックでClassic解析とJ/D分類を実行。実際のCNN特徴と判定過程、一括注釈、輪郭下書き、欠落・異常の確認を端末内で利用でき、GitHub暗号化保存で別PCへ引き継げます。", "One-click Classic analysis, learned J/D classification, actual CNN feature maps and decision scores, batch annotation and spatial review. Optional encrypted GitHub backup lets you continue training on another PC."],
   'version-studio-v5':['V5 · 交互修正版','V5 · 操作改善版','V5 · InteractionFixed'],
   'description-studio-v5':['面板数据与图像分析工作区，提供画布交互、项目导入导出，以及现有Flow Analysis／ImageJ相关功能。','パネルデータと画像の解析用ワークスペースです。キャンバス操作、プロジェクトの入出力、既存のFlow Analysis／ImageJ関連機能を利用できます。','A workspace for panel data and image analysis, with canvas interaction, project import/export, and the existing Flow Analysis / ImageJ features.'],
