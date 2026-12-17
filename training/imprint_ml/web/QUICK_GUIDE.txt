@@ -1,0 +1,47 @@
+IMPRINT LEARNING WORKSPACE — QUICK GUIDE / クイックガイド / 简明说明
+
+ENGLISH
+1. Start run_imprint_learning.bat and open the local URL. This workspace stores originals, annotations, models and task logs on this computer. No cloud account or online teacher call is required.
+2. Images: import a JPEG/PNG original, set its panel/session and split, then open Annotate. Original bytes and upright RGB hashes are verified. Keep photos of the same panel together.
+3. Annotate: Pan only moves the image; Select only selects. Use Edit for explicit vertices/handles. Add Circle: press at the visible center, drag the radius and release. It creates a real editable approximate contour draft. Ellipse/free contour and inner body are independent tools. Space temporarily pans; Esc cancels. Ctrl/Cmd+Z and Shift+Z undo/redo. Shortcuts do not intercept text/IME input.
+4. Draw the actual outer visible dark rim. If an exterior is unresolved, retain open visible arcs/unknown instead of inventing a closed shape. Inner body, true-missing intent, ignored areas and completely reviewed ROIs have separate meanings. Mark a ROI fully reviewed only after inspecting every visible instance in it.
+5. Jet/Drain/unknown is independent of geometry and appearance subtype. Changing a class preserves ID and contour. Reference thumbnails use explicit labels from the current original. Class confirmation is not confirmation of normality; normal/defect/unknown is recorded separately. Prediction scores are uncalibrated, and an abstained class stays unknown.
+6. Drafts auto-save and can be saved manually; wait for Saved. Save failure keeps a recovery copy and requires Retry/version-conflict resolution. Undo history is retained per image. Export current JSON or a project ZIP to keep the original and draft. Annotation mask/labels export is independent of Classic output; invalid/overlapping drafts cannot be exported as accepted geometry.
+7. Confirmation requires an explicit reviewer and acknowledgement. Confirm class, inner body and normal reference independently. In AGENT DIAGNOSTIC mode, the service records agent review only; it never creates human truth. AI teacher packages are traceable suggestions awaiting review, not verified human labels.
+8. Training: inspect data provenance/head counts and panel groups, choose verified-only or explicit diagnostic policy, then Start Training. The real task freezes a snapshot. Later edits belong to the next version. Navigation/language changes do not launch tasks. Cancel stops the owned task; there is no simulated pause.
+9. Compare Models runs real Classic/Candidate processing with the same original/frame. Pan/zoom is synchronized. Try/rollback are explicit actions. Jet/Drain classifiers have a separate model selector, prediction preview and explicit Apply to selected IDs; they do not replace the segmentation model.
+10. Classic remains the reference/default. Hybrid, AI suggestions and current classifiers are experimental/diagnostic. Counts, loss and same-panel scores do not establish independent accuracy. Inspect difficult reflections, shadows, missing candidates and unresolved outers yourself.
+
+日本語
+1. run_imprint_learning.bat を起動し、ローカルURLを開きます。原画像・注釈・モデル・ログはこのPCに保存されます。クラウドアカウントやオンライン教師APIは不要です。
+2. ImagesでJPEG/PNGの原画像を読み込み、パネル・撮影セッション・分割を設定します。同じパネルの写真は同じグループに保ちます。元ファイルと正しい向きのRGBハッシュを検証します。
+3. 「画像移動」は表示だけ、「選択」は選択だけを操作します。形状は「編集」で変更します。「円を追加」は中心で押し、半径をドラッグして離すと、編集可能な近似輪郭の下書きを作成します。楕円・自由輪郭・内部主体は独立しています。Spaceで一時移動、Escで中止、Ctrl/Cmd+ZとShift+Zで元に戻す・やり直し。文字入力・IME中はショートカットを無効にします。
+4. 実際に見える外側の暗い輪郭を描きます。解決できない外側は開いた弧・不明として残し、形を捏造しません。内部主体、真の欠落の意図、不明領域、全件確認済みROIを区別します。全ての可視対象を確認してからROIを完全確認にします。
+5. Jet・Drain・不明は形状や外観サブタイプとは独立です。種類変更でIDや輪郭は動きません。参照画像は現在の原画像の明示的なラベルから表示します。種類確認と正常性確認は別で、正常・欠陥・不明を独立保存します。分類スコアは未校正で、保留は不明のままです。
+6. 下書きは自動・手動保存されます。「保存済み」を待ちます。失敗時も復元用下書きを保持し、再試行・版競合の解決が必要です。画像ごとに編集履歴を保存します。JSONまたは原画像を含むプロジェクトZIPを出力できます。注釈マスク・ラベルはClassicとは別で、不正・重複した形状は正式マスクにしません。
+7. 確認にはレビュアーと明示的な同意が必要です。種類・内部主体・正常参照を別々に確認します。AGENT DIAGNOSTICではエージェント確認のみを記録し、人の正解を作りません。AI教師パッケージも確認待ちの提案です。
+8. Trainingで出所・有効な教師情報・パネル分割を確認してから実際の学習を開始します。不変スナップショット以降の編集は次版に入ります。画面・言語の切替では処理を開始しません。中止は所有タスクを停止し、擬似的な一時停止はありません。
+9. Compare Modelsは同じ原画像・座標でClassicと候補を実行します。表示は同期し、試用・ロールバックは明示操作です。Jet・Drain分類器は領域モデルとは別に選択・予測し、選択IDへ明示適用します。
+10. Classicは参照・既定です。Hybrid・AI提案・現在の分類器は実験・診断用です。件数・損失・同一パネルのスコアは独立精度を意味しません。反射、影、漏れ、不明な外側を原画像で確認してください。
+
+简体中文
+1. 双击 run_imprint_learning.bat，打开本地网址。原图、标注、模型和日志保存在本机，不需要云账户或在线教师API。
+2. 在 Images 导入 JPEG/PNG 原图，设置板件、拍摄批次和数据划分，再进入标注。系统验证原始字节与正确方向的RGB哈希。同一板件的照片保持同组。
+3. “拖动图片”只移动视图，“选择”只选对象；“编辑几何”才改节点或控制柄。“画圆补漏”在可见中心按下、拖出半径、松开后生成真实可编辑的近似轮廓草稿。椭圆、自由轮廓、内部主体为独立工具。Space临时平移，Esc取消，Ctrl/Cmd+Z撤销、Shift+Z重做；文本框和输入法中不拦截快捷键。
+4. 按原图最外侧可见暗环绘制。外缘无法判明时保留开放弧或未知，不补画闭合轮廓。内部主体、真实缺失意图、忽略区、完整审核ROI分别保存；必须看完区域内所有可见对象才声明完整审核。
+5. Jet / Drain / 待确认与几何、外观子型独立，改类不改ID和轮廓。参考缩略图只来自当前原图的明确类别标注。类别确认不等于正常确认，正常、缺陷、未知单独记录。分类分数未校准，弃权仍保持未知。
+6. 草稿支持自动及手动保存，等待“已保存”。保存失败时保留恢复副本，按重试或处理版本冲突。每张图保留撤销历史；JSON或项目ZIP可导出草稿和原图。标注掩膜与Classic输出独立，无效或重叠几何不能作为正式掩膜导出。
+7. 确认需要填写审核人并明确勾选同意。类别、内部主体、正常参考分别确认。AGENT DIAGNOSTIC模式只记录代理审核，不创建真人真值。教师包是有来源、待审核的AI建议，不是已确认真人标注。
+8. Training先核对来源、监督头和板件分组，再明确启动真实训练。训练冻结当前快照，之后修改进入下一版本。切换语言和工作区不启动任务。取消会停止本服务持有的任务，不提供假暂停。
+9. Compare Models对同一原图、同一坐标执行真实Classic/候选比较，视角同步，试用与回退均需明确点击。Jet/Drain分类器有独立选择、预测预览和按选中ID应用，不替换分割模型。
+10. Classic保持参考/默认。Hybrid、AI预标与当前分类模型仍是实验或诊断。数量、loss和同板分数不是独立准确率，请亲自复核反光、阴影、漏检与未解决外缘。
+
+WORKFLOW NOTES / 操作の補足 / 操作补充
+EN: Automatic pre-label is always visible in Annotate and runs real Classic processing with defaults. Import completion explicitly. Additional source search adds only selected unknown review positions, with budget warnings, never closed bodies. Refine from original previews a candidate for an applied manual circle/ellipse; failure keeps the circle and acceptance still requires full review. Inspector text, geometry fields, reference controls and checkboxes remain unapplied editor state until Apply, including across language changes/reload. Training images offers All photos or Current original only; inspect the filename and panel before starting.
+JA: 標注画面の「自動プレラベル」は実際のClassicを既定設定で実行し、完了結果は明示的に取り込みます。追加検索は選択した不明の確認位置のみを追加し、閉じた主体を作りません。原画像での微調整は適用済み円・楕円への提案で、失敗時は元の形状を保持し、採用しても全周確認が必要です。未適用の入力・参照・チェック値は言語切替や再読み込み後も編集状態として保持します。学習は全写真または現在の原画像のみを明示選択し、ファイル名とパネルを確認してください。
+ZH: 标注页常驻“自动预标”按默认参数运行真实Classic，完成后需明确导入。额外搜索只添加明确勾选的未知待复核位置，告知预算截断，不生成闭合主体。按原图微调仅对已应用的圆/椭圆给建议；失败保留原圈，接受后仍须整圈复核。未按“应用”的文字、几何字段、参考选项与复选框作为独立编辑状态保留，切换语言或刷新也不自动应用。训练可选全部照片或仅当前原图，启动前核对文件名与板件。
+
+EDIT HISTORY / 編集履歴 / 编辑历史
+EN: Each photo retains up to the latest 60 edits applied to annotations. Unapplied Inspector form values are saved separately and are not the same geometry-edit history. History is kept in the local photo recovery state; it is not model training history.
+JA: 画像ごとに注釈へ適用した直近60回までの編集を保持します。未適用の入力値は別に保存し、形状編集の履歴には数えません。履歴はローカルの画像復元状態に保持され、モデルの学習履歴ではありません。
+ZH: 每张图最多保留最近60次已作用于标注的编辑。未按“应用”的检查器表单值独立保存，不计入同一种几何编辑历史。历史保存在本地图像恢复状态中，不是模型训练历史。
