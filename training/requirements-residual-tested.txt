@@ -1,0 +1,11 @@
+# Measured environment: Linux, Python 3.12.16.
+# CPU PyTorch was installed separately from its official CPU index:
+# python -m pip install torch==2.16.0+cpu --index-url https://download.pytorch.org/whl/cpu
+# These pins record the tested transfer/export/regression environment.
+# They do not assert that the previous project lock or Windows was tested.
+numpy==2.3.5
+Pillow==13.0.0
+onnx==1.23.2
+onnxruntime==1.32.0
+protobuf==7.37.0
+ml_dtypes==0.7.0
