@@ -1,0 +1,11 @@
+{
+  "training_scope": "J/D class suggestions only; Classic geometry, segmentation and physical defect confirmation are independent",
+  "training_policy": "verified_supervision",
+  "class_counts": {
+    "Jet": 4985,
+    "Drain": 641
+  },
+  "independent_accuracy": null,
+  "model_id": "jet-drain-manual2000",
+  "optimizer_updates_this_architecture": 2000
+}

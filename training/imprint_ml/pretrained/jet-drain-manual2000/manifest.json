@@ -1,0 +1,87 @@
+{
+  "schema_version": "imprint-jet-drain-public-model-v1",
+  "model_id": "jet-drain-manual2000",
+  "weights": "weights.onnx",
+  "onnx_sha256": "50922774c0e862f58a95e73099cfb7cceb81b4df65755bdf1a6502fa0f48975e",
+  "onnx_bytes": 101105,
+  "original_onnx_sha256": "d07bb358476038f6d6b5d850410e094cc2bf145c4a1959367ecb3fef7b4317b3",
+  "checkpoint_sha256": "02b0fc5d880bf9b8d3d564bb408df9c73077181cfad837ae29aac16309dbe5f4",
+  "architecture": "imprint-instance-rgb-cnn-16-32-64-center-context-v2",
+  "opset": 18,
+  "input_name": "rgb",
+  "input_shape": [
+    1,
+    3,
+    96,
+    96
+  ],
+  "input_dtype": "float32",
+  "input_normalization": "uint8 RGB /255",
+  "input_layout": "NCHW",
+  "output_name": "role_logits",
+  "output_shape": [
+    1,
+    2
+  ],
+  "class_names": [
+    "Jet",
+    "Drain"
+  ],
+  "output_transform": "stable softmax over the two role logits",
+  "crop_size": 96,
+  "context_scale": 2.5,
+  "crop_contract": {
+    "coordinate_space": "EXIF-upright original source pixels",
+    "source": "original RGB only; no grayscale, overlay or label input",
+    "box": "explicit source context bbox, else square of measured geometry extent times context_scale; center+source radius only when geometry absent",
+    "rounding": "floor low, ceil high; expand to square around rounded box center; floor square origin",
+    "outside_source_fill_rgb": [
+      255,
+      255,
+      255
+    ],
+    "resize": "bilinear to96x96; pixel-center affine",
+    "channel_order": "RGB"
+  },
+  "thresholds": {
+    "confidence": 0.8,
+    "margin": 0.2
+  },
+  "unknown_semantics": "abstain; not a third logit or background class",
+  "probabilities_calibrated": false,
+  "training_policy": "verified_supervision",
+  "training_scope": "Three user-supplied, source-bound, manually corrected photographs; development-only J/D classification",
+  "training": {
+    "optimizer_updates_this_run": 2000,
+    "initialization": "from_scratch",
+    "source_photos": 3,
+    "class_counts": {
+      "Jet": 4985,
+      "Drain": 641
+    },
+    "unknown_ignored": 1,
+    "oldest_backup_excluded": true,
+    "includes_unconfirmed_agent_reviewed_samples": false,
+    "sampler": "16 Jet + 16 Drain per batch",
+    "augmentation": "90-degree rotations, horizontal/vertical reflection, brightness 0.90..1.10"
+  },
+  "independent_accuracy": null,
+  "requires_review": true,
+  "no_existence_or_geometry_authority": true,
+  "prediction_contract": "class suggestion only; never confirms presence, complete outer boundary, normality, area or instance labels; preserve user-confirmed classes",
+  "publication_cleaning": {
+    "removed": "all doc_string and metadata_props fields recursively",
+    "inference_graph_and_initializers_unchanged": true,
+    "private_training_images_or_annotations_included": false,
+    "numeric_parity": "Checked separately against the trained PyTorch classifier and original export; not an accuracy claim"
+  },
+  "runtime": {
+    "name": "onnxruntime-web",
+    "tested_native_onnxruntime": "1.32.0",
+    "browser_runtime_version": "1.31.1",
+    "execution_provider": "wasm",
+    "num_threads": 1
+  },
+  "public_checkpoint": "inference.pt",
+  "model_card": "model-card.json"
+}

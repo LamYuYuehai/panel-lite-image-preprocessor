@@ -1,0 +1,48 @@
+{
+  "schema_version": "panel-lite-public-jd-model-card-v1",
+  "model_id": "jet-drain-manual2000",
+  "published_training_date": "2026-12-16 Asia/Tokyo",
+  "architecture": "imprint-instance-rgb-cnn-16-32-64-center-context-v2",
+  "parameters": 24610,
+  "input": "Original upright RGB context, 96 x 96, RGB /255",
+  "classes": [
+    "Jet",
+    "Drain"
+  ],
+  "training": {
+    "optimizer_updates_this_run": 2000,
+    "initialization": "from_scratch",
+    "source_photos": 3,
+    "class_counts": {
+      "Jet": 4985,
+      "Drain": 641
+    },
+    "unknown_ignored": 1,
+    "oldest_backup_excluded": true,
+    "includes_unconfirmed_agent_reviewed_samples": false,
+    "sampler": "16 Jet + 16 Drain per batch",
+    "augmentation": "90-degree rotations, horizontal/vertical reflection, brightness 0.90..1.10"
+  },
+  "source_verification": "Encrypted GitHub packages, original encoded bytes, independently decoded EXIF-upright RGB, stable instance IDs and manual label bindings verified locally",
+  "source_data_commit": "f884b7c6eeda0810123f1e1d11d2028fb5611119",
+  "data_policy": "Only the latest three explicitly authorized manual corrections; earliest package excluded",
+  "private_images_and_annotations_published": false,
+  "independent_accuracy": null,
+  "requires_new_photograph_validation": true,
+  "scores_calibrated": false,
+  "thresholds": {
+    "confidence": 0.8,
+    "margin": 0.2
+  },
+  "scope": "J/D class suggestions only; Classic geometry, segmentation and physical defect confirmation are independent",
+  "checkpoint_sha256": "02b0fc5d880bf9b8d3d564bb408df9c73077181cfad837ae29aac16309dbe5f4",
+  "checkpoint_file": "inference.pt",
+  "onnx_sha256": "50922774c0e862f58a95e73099cfb7cceb81b4df65755bdf1a6502fa0f48975e",
+  "explanation_sha256": "c4f8c56b6f31f7d6e983ab52d010e60af11f63c70c56ad1c27b4993a2a001809",
+  "dataset_manifest_sha256": "e3035b01849d1363d141773c3cd2468e1d60ceed2713345563c7ea562a197353",
+  "web_entry": "../../",
+  "preserved_comparison_models": [
+    "jet-drain-trained64",
+    "jet-drain-v3"
+  ]
+}
