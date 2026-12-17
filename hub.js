@@ -20,11 +20,13 @@ const hubMessages={
   localLabel:['离线使用：','オフライン利用：','Offline use: '],
   localNotice:['旧三工具合集为2026.12.08-rc2，按包内说明启动；Plug优化器独立离线包直接打开index.html，无需Python。在线更新独立发布。','旧3ツール一式は2026.12.08-rc2で、同梱手順で起動します。プラグ最適化の単独版はindex.htmlを開くだけで、Pythonは不要です。オンライン更新は別途公開します。','The legacy three-tool bundle is 2026.12.08-rc2; follow its startup instructions. The separate Plug Optimizer ZIP opens directly in the browser without Python. Online updates are published separately.'],
   footer:['Lam Panel · 工具中心 · 离线包 2026.12.08-rc2','Lam Panel · ツール一覧 · オフライン版 2026.12.08-rc2','Lam Panel · Tool collection · Offline package 2026.12.08-rc2'],
+  onlineV29:['V2.9 学习测试版 ↗','V2.9 学習ベータ ↗','V2.9 Learning Beta ↗'],
+  legacy26:['V2.6 旧版','V2.6 旧版','V2.6 Classic'],
   online:['在线使用 ↗','ブラウザーで開く ↗','Open Online ↗'],
   calculationGuide:['CNN 计算说明 · 跨电脑学习','CNN計算・別PCで学習','CNN Guide · Train on Another PC'],
   instructions:['运行说明','利用手順','Instructions'],
   download:['下载到本地 ↓','端末に保存 ↓','Download Locally ↓'],
-  'version-preprocessor':["V2.6 · 神经网络与复核", "V2.6 · ニューラルモデルと確認", "V2.6 · Neural Models and Review"],
+  'version-preprocessor':["V2.9 · 学习测试版", "V2.9 · 学習ベータ", "V2.9 · Learning Beta"],
   'description-preprocessor':["一键自动设置并进行Classic分析和J/D识别，查看真实CNN特征图与判断过程，保留批量标注、轮廓草稿及缺失／异常复核。图片在本机处理，可选加密备份到 GitHub、跨电脑取回训练。", "ワンクリックでClassic解析とJ/D分類を実行。実際のCNN特徴と判定過程、一括注釈、輪郭下書き、欠落・異常の確認を端末内で利用でき、GitHub暗号化保存で別PCへ引き継げます。", "One-click Classic analysis, learned J/D classification, actual CNN feature maps and decision scores, batch annotation and spatial review. Optional encrypted GitHub backup lets you continue training on another PC."],
   'version-studio-v5':['V5 · 交互修正版','V5 · 操作改善版','V5 · InteractionFixed'],
   'description-studio-v5':['面板数据与图像分析工作区，提供画布交互、项目导入导出，以及现有Flow Analysis／ImageJ相关功能。','パネルデータと画像の解析用ワークスペースです。キャンバス操作、プロジェクトの入出力、既存のFlow Analysis／ImageJ関連機能を利用できます。','A workspace for panel data and image analysis, with canvas interaction, project import/export, and the existing Flow Analysis / ImageJ features.'],
@@ -50,7 +52,7 @@ function createCards(){
     const title=document.createElement('h2');title.textContent=tool.name;card.append(title);
     const description=document.createElement('p');description.dataset.i18n='description-'+tool.id;card.append(description);
     const actions=document.createElement('div');actions.className='actions';
-    const online=document.createElement('a');online.className='button primary';online.dataset.i18n=tool.available?'online':'instructions';online.href=tool.url;actions.append(online);
+    const online=document.createElement('a');online.className='button primary';online.dataset.i18n=tool.id==='preprocessor'?'onlineV29':tool.available?'online':'instructions';online.href=tool.url;actions.append(online);if(tool.id==='preprocessor'){const old=document.createElement('a');old.className='button';old.dataset.i18n='legacy26';old.href='tools/preprocessor/';actions.append(old)}
     if(tool.download){const download=document.createElement('a');download.className='button';download.dataset.i18n='download';download.href=tool.download.startsWith('https://')||tool.download.startsWith('tools/')?tool.download:'downloads/'+tool.download;download.download=tool.download;actions.append(download)}
     if(tool.guide){const guide=document.createElement('a');guide.className='button';guide.dataset.i18n='instructions';guide.href=tool.guide;actions.append(guide)}
     if(tool.id==='preprocessor'){const guide=document.createElement('a');guide.className='button';guide.dataset.i18n='calculationGuide';guide.href='tools/preprocessor/calculation.html';actions.append(guide)}

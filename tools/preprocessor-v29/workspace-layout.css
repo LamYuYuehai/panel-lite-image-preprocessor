@@ -1,0 +1,67 @@
+/* Keep the image viewport independent of the review and CNN panel heights. */
+body{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+body>header{padding:14px 20px;gap:16px}
+body>main{min-height:0;grid-template-columns:clamp(220px,17vw,260px) minmax(0,1fr) clamp(290px,23vw,340px);overflow:hidden}
+.parameter-sidebar{min-height:0;max-height:none;padding:16px;overscroll-behavior:contain;scrollbar-gutter:stable}
+.image-workspace{min-height:0;overflow:hidden;padding:16px;gap:10px}
+.image-workspace>.toolbar{flex:none}
+.image-workspace #canvasWrap{flex:1 1 0;min-height:200px;margin:0}
+.image-workspace #canvas{display:block;inset:0}
+.image-workspace #canvas.ctrl-pan-ready{cursor:grab}
+.image-workspace #canvas.ctrl-panning{cursor:grabbing}
+.image-workspace #imageInfo{overflow-wrap:anywhere}
+.image-footer{flex:none;min-height:0}
+.image-footer #status{min-height:0;max-height:54px;overflow:auto;font-size:12px;line-height:1.5;margin-top:5px}
+.image-footer .row{margin-top:4px}
+.contour-data{flex:none;margin:0;min-width:0}
+.contour-data>summary{padding:5px 0}
+.contour-data #contourResults{max-height:27vh;overflow:auto;margin-top:5px}
+.review-sidebar{border-right:0;border-left:1px solid var(--line);min-height:0;max-height:none;overflow:auto;padding:14px 12px;overscroll-behavior:contain;scrollbar-gutter:stable;background:#111e1c}
+.review-sidebar .review-workspace,.review-sidebar .cnn-panel{margin:0 0 14px}
+.review-sidebar .review-heading{align-items:flex-start;gap:5px}
+.review-sidebar #reviewSelection{font-size:12px;color:#b9d2dc}
+.review-sidebar .review-modes{margin-top:9px;gap:6px}
+.review-sidebar .review-modes button{flex:1 1 100px;font-size:12px;white-space:normal}
+.review-sidebar .review-primary{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.review-sidebar .review-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.review-sidebar .review-actions button{font-size:12px;white-space:normal;min-width:0}
+.review-sidebar .review-candidates{grid-template-columns:1fr}
+.review-sidebar .review-selected button{max-width:100%}
+.review-sidebar .cnn-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.review-sidebar .cnn-stage{min-width:0;padding:8px 4px;overflow:hidden}
+.review-sidebar .cnn-bridge{display:none}
+.review-sidebar .cnn-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.review-sidebar .cnn-gallery-controls{gap:6px}
+.review-sidebar .cnn-gallery-controls button{font-size:11px;padding:5px 7px}
+.review-sidebar .cnn-decision{grid-template-columns:1fr;gap:7px}
+.review-sidebar .cnn-bar{gap:8px}
+.review-sidebar .cnn-bar h2{font-size:14px}
+.review-sidebar .cnn-bar button{font-size:12px}
+.review-placeholder{border:1px dashed #49615a;border-radius:8px;padding:14px;margin-bottom:14px}
+.review-placeholder h2{font-size:15px;margin:0 0 8px}
+.review-placeholder p{margin:0}
+.review-sidebar:has(#reviewWorkspace:not([hidden])) .review-placeholder{display:none}
+.review-output{border-top:1px solid var(--line);padding-top:12px}
+.review-output .toolbar{display:block}
+.review-output .contour-export{display:block}
+.review-output .contour-export select{max-width:none;width:100%;margin:6px 0}
+.review-output #export{width:100%;min-width:0;margin:5px 0 10px}
+.review-output #contourDisplay{gap:10px}
+.image-gesture-hint{margin:0;color:var(--muted);font-size:12px}
+@media(max-width:1050px){
+ body{height:auto;min-height:100vh;min-height:100dvh;display:block;overflow:auto}
+ body>main{overflow:visible;grid-template-columns:minmax(0,1fr) 290px}
+ .parameter-sidebar{grid-column:1/-1;max-height:240px;border-right:0;border-bottom:1px solid var(--line)}
+ .image-workspace{height:78vh;height:78dvh;min-height:540px}
+ .review-sidebar{max-height:max(540px,78vh);border-bottom:1px solid var(--line)}
+ .image-workspace #canvasWrap{min-height:200px}
+}
+@media(max-width:650px){
+ body>header{padding:12px;gap:10px;flex-wrap:wrap}
+ body>header h1{font-size:16px}
+ body>main{grid-template-columns:minmax(0,1fr)}
+ .parameter-sidebar{grid-column:1;max-height:220px}
+ .image-workspace{padding:12px;min-height:540px}
+ .review-sidebar{max-height:none;border-left:0;padding:12px}
+ .review-sidebar .cnn-gallery{grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px}
+}

@@ -1,0 +1,21 @@
+{
+ "version": "V2.8",
+ "mode": "D0",
+ "seed": 3109,
+ "step": 160,
+ "role_order": [
+  "Jet",
+  "Drain"
+ ],
+ "onnx_sha256": "d6d1fbf185a447da50bc95bc3e81aa883c65b3d7aebe338370e9cdf2b6cc8c21",
+ "onnx_opset": 18,
+ "conv_count": 9,
+ "input_shape": [
+  1,
+  3,
+  96,
+  96
+ ],
+ "normalization": "RGB uint8/255",
+ "source_scope": "Synthetic paired candidate classification. Only for review. D1 requires a verified larger-Jet convention."
+}

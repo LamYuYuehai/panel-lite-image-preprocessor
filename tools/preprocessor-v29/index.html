@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Preprocessor V2.9 Learning Beta</title>
+<style>
+:root{color-scheme:dark;font:14px/1.5 system-ui,sans-serif;color:#dfebe9;background:#101918;--line:#334541;--muted:#a5b9b4;--accent:#8fe4cb}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select,input[type=number]{color:inherit;border:1px solid #48605a;border-radius:6px;background:#22342f;padding:7px 9px}button{cursor:pointer}button:hover{border-color:var(--accent)}button:disabled{opacity:.4;cursor:default}button.primary{background:#32755e;border-color:#5faa8f;color:#fff;font-weight:650}button.active{background:#325c4e;border-color:var(--accent)}header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:19px 24px;border-bottom:1px solid var(--line)}h1{font-size:19px;margin:0;font-weight:650;letter-spacing:.2px}header small{color:var(--muted)}main{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 80px)}aside{padding:20px;border-right:1px solid var(--line);overflow:auto;max-height:calc(100vh - 80px)}label{display:block;margin:13px 0 6px;color:#cadcd6;font-size:12px}label>select{display:block;width:100%;margin-top:5px}input[type=range]{width:100%;accent-color:var(--accent)}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row>*{flex:1}.subtle{color:var(--muted);font-size:12px}.rule{height:1px;background:var(--line);margin:20px 0}.hint{font-size:12px;line-height:1.7;color:var(--muted)}.full{width:100%}.value{float:right;color:var(--accent);font-variant-numeric:tabular-nums}.check{display:flex;align-items:center;gap:6px;margin:10px 0}.check input{accent-color:var(--accent)}details{margin-top:12px;font-size:12px}summary{cursor:pointer;color:var(--muted)}details input[type=number]{min-width:0;width:80px}section{padding:18px 22px;min-width:0;display:flex;flex-direction:column;gap:12px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{font-size:12px;padding:6px 10px}#canvasWrap{position:relative;flex:1;min-height:460px;background:#090f0d;border:1px solid var(--line);border-radius:9px;overflow:hidden}canvas{width:100%;height:100%;position:absolute;touch-action:none}.empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:80%;color:var(--muted);pointer-events:none}#status{min-height:48px;white-space:pre-wrap;font-size:13px;color:#c1d7cf;line-height:1.7}#imageInfo{font-variant-numeric:tabular-nums}#export{min-width:170px}@media(max-width:850px){main{grid-template-columns:1fr}aside{max-height:none;border-right:0;border-bottom:1px solid var(--line)}section{min-height:660px}header{padding:14px 18px}header small{display:none}}
+</style>
+<style>
+header h1{min-width:0}.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:18px;margin-left:auto}.language-control{margin:0;flex:none}#language{min-width:116px;max-width:150px;margin:0}#coords{white-space:pre-line;font-variant-numeric:tabular-nums}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:1100px){header small{display:none}}@media(max-width:850px){header{align-items:flex-start;gap:12px}.subtitle{display:block}header h1{font-size:17px}.header-actions{padding-top:2px}}
+</style>
+<link rel="stylesheet" href="./contours.css?release=v26-neural-candidates-20261217">
+<link rel="stylesheet" href="./review-tools.css?release=v26-neural-candidates-20261217">
+<link rel="stylesheet" href="./assist-tools.css?release=v26-neural-candidates-20261217">
+<link rel="stylesheet" href="./workspace-layout.css?release=v26-neural-candidates-20261217">
+<link rel="stylesheet" href="./cnn-explanation.css?release=v26-neural-candidates-20261217">
+</head>
+<body>
+<header><button id="openBoard28" style="background:#12659e;color:white;white-space:nowrap;border-color:#358dd1">V2.8</button><button id="openLab" style="background:#145d9c;color:white">Geometry</button><a href="../../" data-i18n="toolCenter" style="color:#8fe4cb;white-space:nowrap">← Tool Center</a><h1>Panel Lite <span class="subtle subtitle" data-i18n="subtitle">Image Preprocessor V2.6 · Web Edition</span></h1><div class="header-actions"><a class="header-help" href="./seg-review.html" data-i18n="neuralBoundaryLab">Neural boundary lab</a><a class="header-help" href="./calculation.html" target="_blank" rel="noopener noreferrer" data-i18n="calculationGuide">Calculation guide</a><small id="health" data-i18n="health">V2.6 · Processed on your device · No image uploads</small><label class="language-control"><span class="sr-only" data-i18n="language">Interface language</span><select id="language" aria-label="Interface language" data-i18n-aria="language"><option value="en" lang="en" selected>English</option><option value="ja" lang="ja">日本語</option><option value="zh-CN" lang="zh-CN">中文</option></select></label></div></header>
+<main>
+<aside class="parameter-sidebar">
+  <button id="import" class="full" data-i18n="import">Import Image</button>
+  <input id="files" type="file" accept="image/png,image/jpeg,image/bmp,image/webp" hidden>
+  <div class="rule"></div>
+  <div class="row"><button id="reselect" data-i18n="reselect">Reselect Corners</button><button id="resetRoi" data-i18n="resetRoi">Full Image ROI</button></div>
+  <p class="hint" data-i18n="roiHint">Drag the four corners in Original view: top left, top right, bottom right, bottom left. Scroll to zoom; drag the image to pan.</p>
+  <div id="coords"></div>
+  <div class="rule"></div>
+  <label><span data-i18n="processingMode">Preprocessing Mode</span><select id="processingMode" data-param><option value="python_contours" selected data-i18n="pythonContours">Python / OpenCV Contour Pipeline</option><option value="geometry_phase" data-i18n="geometryMode">Geometry-Preserving / Phase Normalization</option></select></label>
+  <p id="pythonHint" class="hint" data-i18n="pythonHint">Runs Python, NumPy, SciPy and OpenCV in a background Worker. The first load may take a moment. Images stay on this device.</p>
+  <div id="classifierPanel" class="classifier-panel contour-only">
+    <label><span data-i18n="classifierModel">Class model</span><select id="classModel"><option value="off" selected data-i18n="classifierOff">Off · Classic</option><option disabled hidden value="jet-drain-manual2000" data-i18n="manual2000">J/D manual corrections · 2,000 updates</option><option disabled hidden value="jet-drain-res9-transfer" data-i18n="res9Transfer">J/D Residual 9 · transfer candidate</option><option disabled hidden value="jet-drain-trained64" data-i18n="trained64">J/D learned candidate · 64 updates</option><option disabled hidden value="jet-drain-v3" data-i18n="classifierV3">Jet / Drain v3 · Diagnostic</option></select></label>
+    <button id="classify" class="full" disabled data-i18n="classify">Classify · Explicit Diagnostic Run</button>
+    <p class="hint" data-i18n="classifierHint">Process the original first. Classification suggests a role only; it cannot confirm existence, an outer boundary or area.</p>
+    <p id="classModelNote" class="hint" hidden></p><p id="classificationStatus" role="status" class="hint"></p><p id="classificationMeta" class="classifier-meta"></p>
+    <div class="class-legend"><span class="role-Jet">J · Jet</span><span class="role-Drain">D · Drain</span><span class="role-unknown" data-i18n="classifierUnknown">? · Unknown</span></div>
+    <p class="hint" data-i18n="classifierDiagnostic">Scores are uncalibrated; no independent accuracy has been established. Classic geometry and confirmed roles are unchanged.</p>
+  </div>
+  <div id="legacySettings">
+  <p id="modeHint" class="hint" data-i18n="modeHint">Shared percentile and MAD references preserve structure across scales. Phase mode uses DoG, LoG and gradient consistency.</p>
+  <div class="row"><label><span data-i18n="tileSize">Tile Size</span><select id="tileSize" data-param><option>128</option><option selected>192</option><option>256</option><option>384</option></select></label><label><span data-i18n="overlap">Overlap</span><select id="overlap" data-param><option value=".25">25%</option><option value=".5">50%</option><option value=".75" selected>75%</option></select></label></div>
+  <div id="step" class="subtle">Tile Step 48 px · Processing Scale 1.0</div>
+  <label for="backgroundRadius"><span data-i18n="backgroundRadius">Background Radius</span> <output id="radiusValue" class="value">Auto</output></label><input id="backgroundRadius" data-param type="number" min="0" max="768" step="1" value="0" aria-label="Background Radius" data-i18n-aria="backgroundRadius"><p class="hint" data-i18n="radiusHint">0 selects automatic estimation. Manual values use rectified pixels. The automatic background scale is about 6 times the pattern pitch.</p>
+  <div id="geometryControls">
+    <label><span data-i18n="grayPreservation">Gray Preservation</span> <output id="grayValue" class="value">45%</output><input id="grayPreservation" data-param type="range" min="0" max="1" step=".05" value=".45"></label>
+    <label><span data-i18n="structurePreservation">Structure Preservation</span> <output id="structureValue" class="value">70%</output><input id="structurePreservation" data-param type="range" min="0" max="1" step=".05" value=".70"></label>
+    <label><span data-i18n="reflectionSuppression">Reflection Suppression</span> <output id="reflectionValue" class="value">85%</output><input id="reflectionSuppression" data-param type="range" min="0" max="1" step=".05" value=".85"></label>
+  </div>
+  <label><span data-i18n="polarity">Target Polarity</span><select id="polarity" data-param><option value="bright" data-i18n="bright">Bright Target</option><option value="dark" data-i18n="dark">Dark Target</option></select></label>
+  <p class="hint" data-i18n="polarityHint">Choose Bright Target for bright patterns in the source; choose Dark Target for dark patterns on a white background.</p>
+  <label><span data-i18n="binarization">Final Binarization</span><select id="thresholdMode" data-param><option value="manual" data-i18n="globalThreshold">Global Threshold</option><option value="adaptive" data-i18n="adaptiveThreshold">Adaptive Threshold (Full Fused Image)</option></select></label>
+  <label><span data-i18n="finalThreshold">Final Threshold</span> <output id="thresholdValue" class="value">128</output><input id="threshold" data-param type="range" min="0" max="255" value="128"></label>
+  <div id="adaptiveControls" hidden><label><span data-i18n="adaptiveRadius">Adaptive Radius</span> <input id="adaptiveRadius" data-param type="number" min="2" max="64" value="16"></label><label><span data-i18n="adaptiveOffset">Adaptive Offset</span> <input id="adaptiveOffset" data-param type="number" min="0" max="64" value="10"></label></div>
+  <label class="check"><input id="invert" data-param type="checkbox"><span data-i18n="invert">Invert (Final Binary)</span></label>
+  <p class="hint" data-i18n="outputHint">Continuous grayscale is the default. Reflections are suppressed; uncertain regions retain gray or visible low contrast. The final threshold affects only Binary.</p>
+  </div>
+  <div id="contourSettings"></div>
+  <button id="process" class="primary full" data-i18n="process">Process · Rebuild from Original</button>
+</aside>
+<section class="image-workspace">
+  <div class="toolbar"><div class="tabs" role="group" aria-label="Image Views" data-i18n-aria="imageViews"><button data-view="original" class="active" data-i18n="original">Original</button><button data-view="grayscale" data-i18n="processed">Processed</button><button data-view="binary" data-i18n="binary">Binary</button><button data-view="accepted_contour_mask" class="contour-only" data-i18n="acceptedMaskView">Accepted Contour Mask</button><button data-view="overlay" class="contour-only" data-i18n="contourOverlay">Contour Overlay</button><button data-view="final" class="contour-only" data-i18n="finalResult">Final Result</button></div><button id="fit" data-i18n="fit">Fit to Window</button></div>
+  <div id="canvasWrap"><canvas id="canvas" aria-label="Original four-corner ROI and current final image" data-i18n-aria="canvasLabel"></canvas><div id="empty" class="empty"><span data-i18n="empty">Import an image and select the four-corner ROI</span><br><span class="subtle" data-i18n="localHint">Import directly · Everything runs on your device</span></div></div>
+  <p class="image-gesture-hint" data-i18n="imageGestureHint">Ctrl + drag to move the image in any mode · Wheel to zoom</p>
+  <div class="image-footer">
+    <span id="imageInfo" class="subtle">No image imported</span>
+    <div class="row"><progress id="computeProgress" max="100" value="0" hidden></progress><button id="cancelProcess" hidden data-i18n="cancel">Cancel</button></div>
+    <div id="status" role="status">192 px tiles, 75% overlap. Each run starts from the original import; only the current final image is exported.</div>
+  </div>
+  <details class="contour-data contour-only"><summary data-i18n="results">Contour data</summary><div id="contourResults" class="contour-only"></div></details>
+</section>
+<aside id="reviewSidebar" class="review-sidebar" data-i18n-aria="reviewSidebar" aria-label="Review and selection">
+  <div class="review-placeholder"><h2 data-i18n="reviewSidebar">Review and selection</h2><p class="hint" data-i18n="reviewPrompt">Run One-click analysis to select and label contours here. Ctrl + drag moves the image.</p></div>
+  <div class="review-output"><div class="toolbar"><button id="export" class="primary" data-i18n="export" disabled>Export Current Image</button></div><div id="contourDisplay" class="contour-only"></div></div>
+</aside>
+</main>
+<script src="./png.js"></script>
+<script src="./i18n.js?release=v26-neural-candidates-20261217"></script>
+<script src="./app.js?release=v26-neural-candidates-20261217"></script>
+<script src="./size-plan.js?release=v26-neural-candidates-20261217"></script>
+<script src="./contours.js?release=v26-neural-candidates-20261217"></script>
+<script src="./review-core.js?release=v26-neural-candidates-20261217"></script>
+<script src="./review-tools.js?release=v26-neural-candidates-20261217"></script>
+<script src="./quick-plan.js?release=v26-neural-candidates-20261217"></script>
+<script src="./quick-analysis.js?release=v26-neural-candidates-20261217"></script>
+<script src="./explanation-math.js?release=v26-neural-candidates-20261217"></script>
+<script src="./cnn-view.js?release=v26-neural-candidates-20261217"></script>
+<script src="lab.js"></script><script src="vendor/onnxruntime/ort.wasm.min.js"></script><script src="cnn28/review.js"></script><script src="board29.js?v=29.1"></script><script src="learning29.js?v=29.1"></script></body>
+</html>

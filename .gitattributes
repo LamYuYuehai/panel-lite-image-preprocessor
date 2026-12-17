@@ -1,0 +1,3 @@
+# Release manifests verify exact bytes on both Windows and Linux.
+tools/preprocessor-v29/** -text
+tools/preprocessor-v29-release.json -text

@@ -1,0 +1,20 @@
+.cnn-summary-note{font-size:11px;line-height:1.5;color:#b0c5bf;max-width:180px}
+.cnn-contribution-controls,.cnn-scale-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.cnn-contribution-controls label,.cnn-scale-controls label{margin:0;font-size:12px}
+.cnn-contribution-controls select,.cnn-scale-controls select{display:inline-block;width:auto;margin:0;max-width:100%}
+.cnn-contribution-grid{display:grid;grid-template-columns:minmax(160px,260px) minmax(200px,1fr);gap:16px;align-items:start;padding:12px;border:1px solid #3a5950;border-radius:8px;background:#14221e}
+.cnn-contribution-grid canvas{position:static;display:block;width:100%;height:auto;image-rendering:auto;border:1px solid #60796f;border-radius:5px}
+.cnn-contribution-stats{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;font-size:12px;line-height:1.8}
+.cnn-contribution-stats strong{display:block;margin-bottom:6px;color:#e5f4ee}
+.cnn-sign-legend{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0;font-size:12px}
+.cnn-sign-legend .cnn-positive{color:#5ab4ff}.cnn-sign-legend .cnn-negative{color:#ff7a7a}
+.cnn-model-status{padding:9px 11px;background:#312c1d;border:1px solid #9a8553;border-radius:6px;line-height:1.6;color:#f5dfa6}
+.cnn-flow .cnn-stage small{white-space:normal}
+.cnn-layer-label{font-size:11px;line-height:1.5;color:#b8d3ca}
+.cnn-scale-controls{font-size:12px}
+@media(max-width:620px){.cnn-contribution-grid{grid-template-columns:1fr}.cnn-contribution-grid canvas{max-width:280px}}
+
+.cnn-stage.cnn-untrained{border-style:dashed;border-color:#a98a55}.cnn-stage .cnn-learning-label{color:#efcd91;font-weight:600}
+.cnn-contribution-stats{min-width:0}
+.review-sidebar .cnn-contribution-grid{grid-template-columns:minmax(0,1fr);padding:8px}
+.review-sidebar .cnn-contribution-grid canvas{max-width:100%;height:auto}
