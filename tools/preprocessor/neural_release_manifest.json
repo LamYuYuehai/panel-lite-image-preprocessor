@@ -1,0 +1,122 @@
+{
+  "entries": {
+    "NEURAL_UPGRADE_V26.md": {
+      "bytes": 6764,
+      "sha256": "ec0da8ed75cc60b6cec101417fe344b299fc680ee8f5a51d5831211e28569e80"
+    },
+    "Panel_Lite_Training_V26.zip": {
+      "bytes": 1035707,
+      "sha256": "23195b1b6efb7123a6cdcb2e9db998955935e8ccea5470dfb98be7d9a288f46c"
+    },
+    "calculation.html": {
+      "bytes": 846,
+      "sha256": "bdee161eea32c2c96e8fae5a2697aa7fb3ade400fa0990386c58e86279d6a20e"
+    },
+    "calculation.js": {
+      "bytes": 32134,
+      "sha256": "8eb188bdea3b23744686559503f901054e1fe56f3585434cc8151c1a16c98244"
+    },
+    "cnn-explanation.css": {
+      "bytes": 1834,
+      "sha256": "b3ba97cffa72e40c3ae9825c98173ee41a263701673beb233c59cff2ce3680e6"
+    },
+    "cnn-kernel.js": {
+      "bytes": 6436,
+      "sha256": "684c7ff1cd1c3dd50e0e6539225fd2a2252461a7bc21c4631f4dca92781989b4"
+    },
+    "cnn-view.js": {
+      "bytes": 28886,
+      "sha256": "2ca239e021bf0f4e74be7bef842bdf9d8f9caab3caf46bc476f6643f7c88257f"
+    },
+    "cnn-worker.js": {
+      "bytes": 1356,
+      "sha256": "80be1781988000fb6e219ec0e84a717fd5a98f106962be8dc9d4183d25c18e84"
+    },
+    "contour-worker.js": {
+      "bytes": 28525,
+      "sha256": "c2ab4a69cfd860d493174d9b668f11006efda4c5d30fa97c332d548295f8d68d"
+    },
+    "contours.js": {
+      "bytes": 56799,
+      "sha256": "cf13db0ca951ad060e0ad26d05b03d00e430d69365a7a7e102874863996f5c49"
+    },
+    "explain-model-pins.js": {
+      "bytes": 1224,
+      "sha256": "2bde1c0ca619ff51cffd0cdfac04099e8faaa4db194f5e84ebd4a0c75a5ad800"
+    },
+    "explanation-math.js": {
+      "bytes": 5360,
+      "sha256": "3b2cc3e665be0bf68b60d38f8db51bdeebab883033413020303cb285a6c695eb"
+    },
+    "i18n.js": {
+      "bytes": 69172,
+      "sha256": "ca38e1fc10647c9bbf40e1b17c2100ae505a8c65113c4e64d89af0d359fa4384"
+    },
+    "index.html": {
+      "bytes": 15032,
+      "sha256": "ddcc50040af5eaa8c438a5aedeef51b41ae2366af7cfb35f7ccac2d6f3c8a860"
+    },
+    "models/jet-drain-res9-transfer/explain-manifest.json": {
+      "bytes": 11902,
+      "sha256": "69d7370e8cd035d8fc347e47a165abf7b43fb3e91ba1e8796ac2a80c848c664c"
+    },
+    "models/jet-drain-res9-transfer/explain.onnx": {
+      "bytes": 493333,
+      "sha256": "b4dbb9cfd4d5c7003d362cb0fe1f21010d7f85cbf69d510b4331e1932ccbe6a5"
+    },
+    "models/jet-drain-res9-transfer/export-report.json": {
+      "bytes": 1869,
+      "sha256": "3186aae50effabbbaa1f411141bd77f361014f1eb8dff5c705580166cd3551b7"
+    },
+    "models/jet-drain-res9-transfer/inference.pt": {
+      "bytes": 494939,
+      "sha256": "20a98a3d438bba13c88e63659b9f09c726a6bcf9f18bb4e9318d7479e0cdbb08"
+    },
+    "models/jet-drain-res9-transfer/manifest.json": {
+      "bytes": 1838,
+      "sha256": "617de84a720d77ff2baa0cd8059894c97af3d978419f0b7e7d65163fd0229b10"
+    },
+    "models/jet-drain-res9-transfer/model-card.json": {
+      "bytes": 1674,
+      "sha256": "5b94f5a72a76995a5c929c24f811d0b5c40d88f7d8b50be8bfa142dfe1b088da"
+    },
+    "models/jet-drain-res9-transfer/transfer-report.json": {
+      "bytes": 2864,
+      "sha256": "c08ed8a0d48f081c641cce6fc823ff72f5edc6bb7606f1a97db4d0111f623c5e"
+    },
+    "models/jet-drain-res9-transfer/weights.onnx": {
+      "bytes": 493072,
+      "sha256": "cb06557a5c18879e68301a56d3c2d0806c3cf1bcb56829bdfb13402be4d834f6"
+    },
+    "neural-class.js": {
+      "bytes": 5495,
+      "sha256": "be92ea03d433a05de83f7f5be2deabc8ab3e217645c6b28594bc0e67fc526a95"
+    },
+    "seg-review.css": {
+      "bytes": 2499,
+      "sha256": "57a36bb503d2270e837bbf011e2379e29bc43c8f27daa8aea1a85c9e6b8bd17d"
+    },
+    "seg-review.html": {
+      "bytes": 5791,
+      "sha256": "2391ce5beeeb5c285bdf7339aea545a19e21b4038f018f40fb36467103e43f93"
+    },
+    "seg-review.js": {
+      "bytes": 25823,
+      "sha256": "8d32d7f97c481ebd194f865147e2a0f2df52a109e7ed9fab3bc314fdc58cf88f"
+    },
+    "segmentation-core.js": {
+      "bytes": 11509,
+      "sha256": "82fcbdc4ad2047ce682895ca063543572e08fa38936ea713742ddd77320bc68c"
+    },
+    "segmentation-worker.js": {
+      "bytes": 3874,
+      "sha256": "2bd1b6302adfe5a017b09c2f0dd98dece1c36b9d2c3a96f5ab6fba73349803ae"
+    }
+  },
+  "format": "panel-lite-neural-upgrade-v1",
+  "published_checkpoints": {
+    "models/jet-drain-res9-transfer/inference.pt": "20a98a3d438bba13c88e63659b9f09c726a6bcf9f18bb4e9318d7479e0cdbb08"
+  },
+  "release": "v26-neural-candidates-20261217",
+  "source_base_commit": "1296acccf5bb940adcaa67e695295191bb9139c3"
+}
