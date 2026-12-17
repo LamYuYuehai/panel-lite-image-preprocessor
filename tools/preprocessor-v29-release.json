@@ -115,7 +115,7 @@
     },
     "index.html": {
       "bytes": 15190,
-      "sha256": "b6429b47f8c71f3af27c92710ef7e1e58c0ec320141440e34a504fe03d1937d0"
+      "sha256": "9f4ff2afddfa78cf2d1c04aa8eac48a7ef05b8029c043fb96b989f6ada251fd7"
     },
     "jpeg-source.js": {
       "bytes": 763,
@@ -134,8 +134,8 @@
       "sha256": "3c4afa78b12133b6b42adb9e56cb4162f3ab5fcaef90c9587d5f98ce16fa013b"
     },
     "learning29.js": {
-      "bytes": 40462,
-      "sha256": "163eb2fbe2589c54110e57008ea3cd9ab32a486f8dd176d776b5767b367f989a"
+      "bytes": 41230,
+      "sha256": "4d0b78716c6cea0dd772f7170e70514eaf0bf0786c481b84f7e2c88cc134051c"
     },
     "neural-class.js": {
       "bytes": 5445,
