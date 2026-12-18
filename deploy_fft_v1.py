@@ -44,8 +44,21 @@ insert(site / "hub.js", anchor, anchor + """
     }
     """)
 insert(site / "index.html", "hub.js?v=", "hub.js?v=fft1-" + sha[:10] + "-")
-for version in ["preprocessor", "preprocessor-v291"]:
+for version in ["preprocessor"]:
     marker = '<div class="header-actions">'
     insert(site / "tools" / version / "index.html", marker, marker +
            '<a style="color:#8fe4cb;white-space:nowrap" href="../../imprint-fft-v1/">FFT Beta</a>')
+# V2.9.1 opens a modal over Classic. Place the shortcut in its actual header.
+v291 = site / "tools" / "preprocessor-v291"
+(v291 / "fft-entry.js").write_text("""(() => {
+    const header = document.querySelector('#boardHost29')?.shadowRoot?.querySelector('#panel header');
+    if (!header) return;
+    const entry = document.createElement('a');
+    entry.textContent = 'FFT Beta';
+    entry.style.cssText = 'color:#8fe4cb;white-space:nowrap';
+    entry.href = '../../imprint-fft-v1/';
+    header.append(entry);
+})();
+""", encoding="utf8")
+insert(v291 / "index.html", "</body>", '<script src="./fft-entry.js"></script></body>')
 print("Verified Imprint FFT 1.0 Beta", sha)
