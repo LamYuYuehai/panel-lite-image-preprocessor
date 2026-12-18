@@ -1,0 +1,38 @@
+{
+  "format": "imprint-v291-public-release-v1",
+  "release": "v291-train-compare-20261218",
+  "source_baseline": "5c6819fbb93cdbdc0eef5533d4c0bac593e6f6d7",
+  "private_models_published": false,
+  "public_baseline_sha256": "d6d1fbf185a447da50bc95bc3e81aa883c65b3d7aebe338370e9cdf2b6cc8c21",
+  "model_provenance": "Only existing public frozen weights. New real-trained V291 weights are loaded from a local ZIP, never published.",
+  "entries": {
+    "board291-worker.js": {
+      "bytes": 3487,
+      "sha256": "f9a65828cdbf56210da134598ce2d2e59f811d3ac434c21806c1488dbc87f6f6"
+    },
+    "board291.js": {
+      "bytes": 51885,
+      "sha256": "7c6d6b2488fb0006fae73d1b4988db09e6aa0920e618dbfed75fb67d0e7ebadf"
+    },
+    "compare291.js": {
+      "bytes": 47023,
+      "sha256": "ca6238565bb597723c08f793a21f26dc763d49f3dedc78124ac3da9c980cf7aa"
+    },
+    "index.html": {
+      "bytes": 15297,
+      "sha256": "6bf6acf6581e477a718ac3f3ebadce7c008079dffb526efc160c674bfc1de6ff"
+    },
+    "learning291.js": {
+      "bytes": 41243,
+      "sha256": "5cc4c3fa2f5523c9d3c88371aba5137ae14356f8ad3e11fdd7f5a93fb689f127"
+    },
+    "README.md": {
+      "bytes": 415,
+      "sha256": "cdc6a3b844f8740283dac1148eca2447b658e50c97f7b29807022cd3347b49f8"
+    },
+    "support291.js": {
+      "bytes": 3666,
+      "sha256": "1c8617ee01e2f0ba7cdb7d0e5a628fac2e4be26dadc9dfb5f916bfee2a939b2b"
+    }
+  }
+}

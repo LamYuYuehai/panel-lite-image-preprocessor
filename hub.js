@@ -20,14 +20,14 @@ const hubMessages={
   localLabel:['离线使用：','オフライン利用：','Offline use: '],
   localNotice:['旧三工具合集为2026.12.08-rc2，按包内说明启动；Plug优化器独立离线包直接打开index.html，无需Python。在线更新独立发布。','旧3ツール一式は2026.12.08-rc2で、同梱手順で起動します。プラグ最適化の単独版はindex.htmlを開くだけで、Pythonは不要です。オンライン更新は別途公開します。','The legacy three-tool bundle is 2026.12.08-rc2; follow its startup instructions. The separate Plug Optimizer ZIP opens directly in the browser without Python. Online updates are published separately.'],
   footer:['Lam Panel · 工具中心 · 离线包 2026.12.08-rc2','Lam Panel · ツール一覧 · オフライン版 2026.12.08-rc2','Lam Panel · Tool collection · Offline package 2026.12.08-rc2'],
-  onlineV29:['V2.9 学习测试版 ↗','V2.9 学習ベータ ↗','V2.9 Learning Beta ↗'],
+  onlineV29:['V2.9.1 同图对照 ↗','V2.9.1 同一画像比較 ↗','V2.9.1 Comparison ↗'],
   legacy26:['V2.6 旧版','V2.6 旧版','V2.6 Classic'],
   online:['在线使用 ↗','ブラウザーで開く ↗','Open Online ↗'],
   calculationGuide:['CNN 计算说明 · 跨电脑学习','CNN計算・別PCで学習','CNN Guide · Train on Another PC'],
   instructions:['运行说明','利用手順','Instructions'],
   download:['下载到本地 ↓','端末に保存 ↓','Download Locally ↓'],
-  'version-preprocessor':["V2.9 · 学习测试版", "V2.9 · 学習ベータ", "V2.9 · Learning Beta"],
-  'description-preprocessor':["整板定位与人工复核。学习中心提供优先筛选、撤销重做、本机保存、训练包和本地候选模型对照。保留V2.6与V2.8独立入口。", "全体の位置検出と手動確認。学習センターで優先候補、元に戻す・やり直し、端末内保存、学習ZIP、ローカル候補モデル比較を利用。V2.6・V2.8も個別に開けます。", "Whole-board geometry and active learning review, local autosave, undo/redo, training ZIP exchange and private ONNX candidate comparison. Independent V2.6 and V2.8 entries remain available."],
+  'version-preprocessor':["V2.9.1 · 同图对照", "V2.9.1 · 同一画像比較", "V2.9.1 · Same-image comparison"],
+  'description-preprocessor':["导入本地模型包，比较同一张照片的新旧整板分类。同步视图、人工修正和导出保存在本机。保留V2.6、V2.8与V2.9。", "端末内のモデル一括ZIPを読み込み、同じ写真の新旧一括分類を比較。同期表示、手動修正、保存・出力に対応。V2.6・V2.8・V2.9を保持。", "Load a local model bundle to compare old and new whole-board classifications on the same image. Linked views, manual review and exports stay on your device. V2.6, V2.8 and V2.9 remain available."],
   'version-studio-v5':['V5 · 交互修正版','V5 · 操作改善版','V5 · InteractionFixed'],
   'description-studio-v5':['面板数据与图像分析工作区，提供画布交互、项目导入导出，以及现有Flow Analysis／ImageJ相关功能。','パネルデータと画像の解析用ワークスペースです。キャンバス操作、プロジェクトの入出力、既存のFlow Analysis／ImageJ関連機能を利用できます。','A workspace for panel data and image analysis, with canvas interaction, project import/export, and the existing Flow Analysis / ImageJ features.'],
   'version-gds-viewer':['浏览器版 · 中日英界面','ブラウザー版 · 中国語・日本語・英語','Browser edition · English / Japanese / Chinese'],
@@ -52,7 +52,7 @@ function createCards(){
     const title=document.createElement('h2');title.textContent=tool.name;card.append(title);
     const description=document.createElement('p');description.dataset.i18n='description-'+tool.id;card.append(description);
     const actions=document.createElement('div');actions.className='actions';
-    const online=document.createElement('a');online.className='button primary';online.dataset.i18n=tool.id==='preprocessor'?'onlineV29':tool.available?'online':'instructions';online.href=tool.url;actions.append(online);if(tool.id==='preprocessor'){const old=document.createElement('a');old.className='button';old.dataset.i18n='legacy26';old.href='tools/preprocessor/';actions.append(old)}
+    const online=document.createElement('a');online.className='button primary';online.dataset.i18n=tool.id==='preprocessor'?'onlineV29':tool.available?'online':'instructions';online.href=tool.url;actions.append(online);if(tool.id==='preprocessor'){for(const [label,url]of[['V2.9','tools/preprocessor-v29/'],['V2.8','tools/preprocessor-v28/']]){const old29=document.createElement('a');old29.className='button';old29.textContent=label;old29.href=url;actions.append(old29)}}if(tool.id==='preprocessor'){for(const [label,url]of[['V2.9','tools/preprocessor-v29/'],['V2.8','tools/preprocessor-v28/']]){const old29=document.createElement('a');old29.className='button';old29.textContent=label;old29.href=url;actions.append(old29)}}if(tool.id==='preprocessor'){for(const [label,url]of[['V2.9','tools/preprocessor-v29/'],['V2.8','tools/preprocessor-v28/']]){const old29=document.createElement('a');old29.className='button';old29.textContent=label;old29.href=url;actions.append(old29)}}if(tool.id==='preprocessor'){const old=document.createElement('a');old.className='button';old.dataset.i18n='legacy26';old.href='tools/preprocessor/';actions.append(old)}
     if(tool.download){const download=document.createElement('a');download.className='button';download.dataset.i18n='download';download.href=tool.download.startsWith('https://')||tool.download.startsWith('tools/')?tool.download:'downloads/'+tool.download;download.download=tool.download;actions.append(download)}
     if(tool.guide){const guide=document.createElement('a');guide.className='button';guide.dataset.i18n='instructions';guide.href=tool.guide;actions.append(guide)}
     if(tool.id==='preprocessor'){const guide=document.createElement('a');guide.className='button';guide.dataset.i18n='calculationGuide';guide.href='tools/preprocessor/calculation.html';actions.append(guide)}

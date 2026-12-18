@@ -37,6 +37,8 @@ jobs:
         run: python3 tools/preprocessor/deploy_neural_upgrade.py --manifest tools/preprocessor/neural_release_manifest.json --destination _site/tools/preprocessor
       - name: Verify and install independent V2.9 Learning Beta
         run: python3 tools/deploy_v29.py --site _site
+      - name: Verify and install independent V2.9.1 comparison
+        run: python3 tools/deploy_v291.py --site _site
       - name: Upload public site artifact
         uses: actions/upload-pages-artifact@v3
         with:
