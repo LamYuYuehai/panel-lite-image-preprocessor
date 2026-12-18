@@ -1,0 +1,117 @@
+"""Fine-wave extraction and reconstruction from a shadowed texture image.
+Install: py -m pip install numpy scipy matplotlib pillow opencv-python
+Run: py fine_wave_reconstruction.py
+Two JPG outputs are written next to the input, and opened on Windows.
+"""
+from pathlib import Path
+import os
+import sys
+import traceback
+import numpy as np
+import cv2
+from scipy.ndimage import gaussian_filter
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+
+INPUT = Path(r'C:\Users\yuyu5\Downloads\Image (5).jpg')
+OUT = INPUT.parent / (INPUT.stem + '_Fine_Wave')
+
+# Parameters in ORIGINAL image pixels. Fine texture should survive.
+LARGE_WAVE_CUTOFF_PX = 24.0  # wavelengths much longer than this are removed
+TRANSITION_SHARPNESS = 4     # 2..8; larger means a sharper frequency transition
+MIN_DETAIL_WAVELENGTH_PX = 2.2  # suppress pixel-scale noise below this wavelength
+BACKGROUND_SIGMA_PX = 40.0   # additional illumination correction, much larger than texture
+LOCAL_GAIN_SIGMA_PX = 24.0    # normalize varying contrast from shadows/reflections
+MAX_GAIN = 6.0                # prevent amplification of near-flat noisy regions
+DISPLAY_GAIN = 3.0            # visual sensitivity only; does not change fitted wave
+DISPLAY_PERCENTILE = 99.0     # 99 -> 1% strongest amplitudes can saturate
+MAX_SURFACE_SAMPLES = 260     # 3D plot only; FFT uses full image resolution
+
+
+def robust_scale(a, pct=DISPLAY_PERCENTILE):
+    amp=float(np.percentile(np.abs(a),pct))
+    return max(amp,1e-8)
+
+
+def save_jpg(path, image):
+    ok=cv2.imwrite(str(path),image,[cv2.IMWRITE_JPEG_QUALITY,96])
+    if not ok:raise OSError('Cannot save '+str(path))
+
+
+def main():
+    if not INPUT.exists():raise FileNotFoundError(f'Image not found: {INPUT}')
+    OUT.mkdir(parents=True,exist_ok=True)
+    raw=np.fromfile(str(INPUT),dtype=np.uint8)
+    gray=cv2.imdecode(raw,cv2.IMREAD_GRAYSCALE)
+    if gray is None:raise RuntimeError('Could not decode input image')
+    h,w=gray.shape
+    print('Image size:',w,'x',h,'(full resolution used)')
+    signal=gray.astype(np.float32)/255.0
+
+    # 1) Correct broad illumination without assuming objects are circular.
+    illumination=gaussian_filter(signal,BACKGROUND_SIGMA_PX)
+    centered=signal-illumination
+
+    # 2) Local contrast normalization: boost weak fine patterns under shadows.
+    local_rms=np.sqrt(gaussian_filter(centered**2,LOCAL_GAIN_SIGMA_PX)+1e-8)
+    reference=float(np.median(local_rms))
+    gain=np.clip(reference/np.maximum(local_rms,1e-5),1/MAX_GAIN,MAX_GAIN)
+    normalized=centered*gain
+
+    # 3) FFT: smooth band-pass removes broad waves and very fine sensor noise.
+    # Spatial wavelength lambda = 1/frequency, measured in pixels here.
+    fy=np.fft.fftfreq(h)[:,None]
+    fx=np.fft.rfftfreq(w)[None,:]
+    radius=np.sqrt(fx**2+fy**2)
+    f_low=1.0/LARGE_WAVE_CUTOFF_PX
+    f_high=1.0/MIN_DETAIL_WAVELENGTH_PX
+    highpass=1.0-np.exp(-np.log(2)*(radius/f_low)**TRANSITION_SHARPNESS)
+    lowpass=np.exp(-np.log(2)*(radius/f_high)**TRANSITION_SHARPNESS)
+    bandpass=highpass*lowpass
+    bandpass[0,0]=0.0
+    spectrum=np.fft.rfft2(normalized)
+    fine_wave=np.fft.irfft2(spectrum*bandpass,s=(h,w)).real.astype(np.float32)
+    fine_wave-=fine_wave.mean()
+
+    # 4) Signed reconstruction: 128 is zero, bright/dark indicate opposite phases.
+    # This is an image reconstructed from filtered signal, not original reflectance.
+    scale=robust_scale(fine_wave)
+    reconstruction=np.clip(0.5+0.5*DISPLAY_GAIN*fine_wave/scale,0,1)
+    reconstruction_u8=np.uint8(np.round(reconstruction*255))
+    inverse_path=OUT/'02_reconstructed_fine_detail.jpg'
+    save_jpg(inverse_path,reconstruction_u8)
+
+    # 5) Render a 3D wave peak map; decimation is visualization only.
+    scale_down=min(1.0,MAX_SURFACE_SAMPLES/max(h,w))
+    pw=max(2,round(w*scale_down));ph=max(2,round(h*scale_down))
+    surface=cv2.resize(fine_wave,(pw,ph),interpolation=cv2.INTER_AREA)
+    xx=np.linspace(0,w-1,pw); yy=np.linspace(0,h-1,ph)
+    X,Y=np.meshgrid(xx,yy)
+    Z=surface/scale
+    fig=plt.figure(figsize=(13,10))
+    ax=fig.add_subplot(111,projection='3d')
+    ax.plot_surface(X,Y,Z,cmap='turbo',linewidth=0,antialiased=False,
+                    rcount=ph,ccount=pw,vmin=-1,vmax=1)
+    ax.set_title('Filtered fine-scale wave peaks (relative signal, not physical height)')
+    ax.set_xlabel('X (pixel)');ax.set_ylabel('Y (pixel)');ax.set_zlabel('Signed wave amplitude')
+    ax.view_init(elev=45,azim=-60)
+    wave_path=OUT/'01_filtered_wave_peaks_3D.jpg'
+    fig.savefig(wave_path,dpi=180,bbox_inches='tight',pil_kwargs={'quality':95})
+    plt.close(fig)
+
+    print('Large-wave cutoff:',LARGE_WAVE_CUTOFF_PX,'pixels')
+    print('Min detail wavelength:',MIN_DETAIL_WAVELENGTH_PX,'pixels')
+    print('Saved:',wave_path)
+    print('Saved:',inverse_path)
+    if sys.platform=='win32':
+        os.startfile(str(wave_path))
+        os.startfile(str(inverse_path))
+        os.startfile(str(OUT))
+
+if __name__=='__main__':
+    try:main()
+    except Exception:
+        traceback.print_exc()
+        input('Press Enter to close...')
+        sys.exit(1)
