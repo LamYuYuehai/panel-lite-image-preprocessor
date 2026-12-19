@@ -1,5 +1,15 @@
 # Panel Lite Tools · Lam Panel
 
+## Imprint FFT V1.0 Beta · four-corner inspection workflow
+
+[Open Imprint FFT](https://lamyuyuehai.github.io/panel-lite-image-preprocessor/imprint-fft-v1/) · [Interface source and maintenance](imprint-fft-ui/README.md)
+
+Open a local photo, select the four corners clockwise from top left, refine the existing cell-spacing calibration if the photo scale differs, and generate all three outputs: **FFT waveform**, **defect/deformation map**, and **reliability report**. No separate preview confirmation is required. Each output can be saved locally; the report is a self-contained HTML file with result images. Existing calibration and private fft-1 session files remain supported.
+
+The six FFT algorithm scripts, thresholds and runtime assets remain byte-identical to commit `51f54014e4786f807a65a45c2ca9e7f5e6f254dd`. Reliability statistics summarize existing evidence and review gates; they are not validated accuracy. The project reference is 2,672 Jets, and real-photo validation is still ongoing. A failed or cancelled inspection retains completed FFT output and does not issue a completed reliability conclusion. Photos, manual annotations and exported private reports are not published.
+
+Synthetic browser regression verified exact parity of all four audit CSVs, geometry and edge samples, together with exports, legacy restore, three languages and a 390px layout. [Validation summary](validation/imprint-fft-workflow.json).
+
 ## Image Preprocessor V2.6 · Neural models and review
 
 - The deployed 3-convolution classifier remains the comparison baseline. A **9-convolution, 121,602-parameter residual candidate** transfers its trained weights without changing initial predictions. It has **zero new supervised optimizer updates**; this release does not claim an accuracy improvement.

@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "fixture": "generated synthetic honeycomb; no real photos or labels",
+  "records": 935,
+  "counts": {
+    "usual": 902,
+    "shape": 5,
+    "large": 0,
+    "small": 0,
+    "missing": 2,
+    "review": 26
+  },
+  "qualityGatesPassed": 907,
+  "fftArrivedBeforeResult": true,
+  "rawAuditParity": [
+    "SecondPass",
+    "ThirdPass",
+    "FourthPass",
+    "JetAudit"
+  ],
+  "marksParity": true,
+  "perspectiveConfigParity": true,
+  "downloads": [
+    "wave PNG",
+    "defect PNG",
+    "self-contained report HTML",
+    "raw CSV",
+    "fft-1 session"
+  ],
+  "legacyRestore": true,
+  "languages": [
+    "zh",
+    "en",
+    "ja"
+  ],
+  "cancel": true,
+  "partialFailure": true,
+  "mobileWidth": 390,
+  "externalRequests": 0,
+  "pageErrors": [],
+  "baseline_commit": "51f54014e4786f807a65a45c2ca9e7f5e6f254dd",
+  "archive_sha256": "ce33e2b2aa3c4338fdf36a06b2771584c8651f42bac05a11ffa9ea22f846856e",
+  "changed_archive_entries": [
+    "index.html",
+    "ui.css",
+    "ui.js",
+    "worker.js"
+  ],
+  "unchanged_archive_entries": 18,
+  "frozen_algorithms_verified": 6,
+  "deployment_staging": "passed",
+  "real_photo_accuracy": "not assessed; real photos and annotations remain private",
+  "validated_at": "2026-12-19T05:01:13.751673+00:00"
+}
