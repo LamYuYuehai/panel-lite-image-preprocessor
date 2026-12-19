@@ -38,7 +38,25 @@ waveTitle:['FFT 波形图','FFT waveform','FFT 波形'],savePNG:['保存 PNG ↓
 waveNote:['全局二维 FFT 滤波后的空间波形','Spatial waveform after global 2D FFT filtering','全体2次元FFTで処理した空間波形'],
 waveView:['滤波波形','Filtered wave','処理後の波形'],peakView:['增强峰值','Enhanced peaks','強調ピーク'],planeView:['透视校正图','Rectified image','透視補正画像'],
 waiting:['等待分析','Waiting for analysis','解析待ち'],enlarge:['点击放大 · 支持缩放与平移','Click to enlarge · zoom and pan','クリックで拡大 · ズームと移動に対応'],
-defectTitle:['缺陷与变形检测图','Defect & deformation map','欠陥・変形の検査画像'],outlines:['实测边缘','Measured edges','実測輪郭'],
+defectTitle:['蜂窝拓扑与缺陷图','Honeycomb topology & defects','ハニカム構造と欠陥'],outlines:['实测边缘','Measured edges','実測輪郭'],
+topologyLayer:['蜂窝拓扑','Topology','ハニカム構造'],cellCenters:['胞心','Cell centers','胞心'],showFlags:['缺陷标记','Defect flags','欠陥マーク'],pendingTopology:['照片未确认网格','Unconfirmed grid','画像で未確認の格子'],
+grayPhoto:['灰度照片','Grayscale photo','グレー画像'],colorPhoto:['彩色照片','Color photo','カラー画像'],
+topologyPass1:['累计至第一轮','Through pass 1','第1段階まで'],topologyPass2:['累计至第二轮','Through pass 2','第2段階まで'],topologyPass3:['累计至第三轮','Through pass 3','第3段階まで'],topologyPass4:['累计至第四轮','Through pass 4','第4段階まで'],
+topologyStage1:['1 · 全局','1 · Global','1 · 全体'],topologyStage2:['2 · 连片','2 · Clusters','2 · 連続'],topologyStage3:['3 · 共边','3 · Shared edges','3 · 共有辺'],topologyStage4:['4 · 反向','4 · Local FFT','4 · 局所FFT'],
+centerKey:['胞心 · 红点','Cell centers · red dots','胞心 · 赤い点'],centerKeyPure:['胞心','Cell centers','胞心'],unresolvedKey:['红虚线 · 理论预测，照片未确认','Red dashed · predicted, unconfirmed','赤い破線 · 予測位置、画像で未確認'],supportedKey:['已支持网格','Supported grid','支持された格子'],
+topologyNote:['红色虚线是理论预测，表示照片中尚未确认；不等同于已确认缺失。点击图像可放大。','Red dashed cells are theoretical predictions unconfirmed in the photo, not confirmed missing marks. Click to inspect.','赤い破線は理論上の予測位置で、画像では未確認です。欠落の確定を意味しません。クリックで拡大できます。'],
+topologyStatus:['{n} 个 Jet 评价位点 · 胞心支持 {supported}/{cells}','{n} Jet sites · supported cells {supported}/{cells}','Jet評価点 {n} · 支持された胞心 {supported}/{cells}'],
+responseTitle:['峰值与陡坡响应图','Peak & slope response','ピーク・勾配応答'],responseNote:['颜色表示响应强弱，不代表缺陷概率。点选 A、B 位置可比较局部三维数据。','Color represents response strength, not defect probability. Pick A and B to compare local 3D data.','色は応答の強さで、欠陥確率ではありません。A・Bを選択して局所3Dデータを比較できます。'],
+pureTitle:['纯拓扑与缺陷图','Topology & defects only','構造と欠陥のみ'],pureNote:['深色底图，仅显示网格、胞心与缺陷标记。','Dark background with the mesh, centers and defect flags.','暗い背景に格子・胞心・欠陥マークを表示します。'],
+weak:['弱响应','Low response','弱い応答'],strong:['强响应','High response','強い応答'],
+enlargeShort:['放大','Enlarge','拡大'],
+surfaceTitle:['局部三维波形与峰值','Local 3D waveform & response','局所3D波形・応答'],refreshSurfaces:['生成 / 刷新三维图','Generate / refresh 3D','3Dを生成・更新'],
+surfaceNote:['左列为真实滤波波形数值，右列为峰值响应；A、B 共用全图最大峰值归一化。坐标采用分析像素。可拖动旋转、滚轮缩放。','Left: numerical filtered waveform. Right: response normalized by the same full-image maximum for A and B. Coordinates are analysis pixels. Drag to rotate; scroll to zoom.','左は実際の処理後波形、右は全画像の共通最大値で正規化した応答です。座標は解析画素です。ドラッグで回転、ホイールで拡大できます。'],
+surfaceIdle:['FFT 完成后可生成局部三维图；旧记录会按需重算 FFT 数值，不重新判定缺陷。','After FFT, generate local surfaces. Legacy sessions recompute FFT values on demand without reclassifying defects.','FFT完了後に局所3D図を生成できます。旧記録では必要に応じてFFT数値のみ再計算し、欠陥は再判定しません。'],
+surfaceLoading:['正在读取真实局部波形数值…','Reading numerical waveform samples…','実際の局所波形データを読込中…'],surfaceRecompute:['正在重算 FFT 数值，已有缺陷判定保持不变…','Recomputing FFT values; existing defect decisions are preserved…','FFT数値を再計算中です。既存の欠陥判定は保持します…'],
+surfaceReady:['局部三维图已生成 · 每点最多 81×81 个真实样本','Local surfaces ready · up to 81×81 real samples per point','局所3D図を生成しました · 各点最大81×81の実サンプル'],surfaceError:['三维数据暂不可用：','3D data unavailable: ','3Dデータを利用できません：'],
+waveSurface:['滤波波形 / 相对灰度','Filtered wave / relative grayscale','処理後波形 / 相対輝度'],peakSurface:['峰值与陡坡 / 归一化响应','Peak & slope / normalized response','ピーク・勾配 / 正規化応答'],sampleHint:['点击响应图设置 {point} 点','Click the response map to set point {point}','応答画像をクリックして{point}点を指定'],
+noTopology:['无法建立可靠的整体定位，不能生成预测网格。','No reliable global localization; a predicted mesh cannot be generated.','全体の位置を信頼して推定できないため、予測格子を生成できません。'],
 reportTitle:['信赖度报告','Reliability report','信頼性レポート'],saveReport:['保存报告 ↓','Save report ↓','レポートを保存 ↓'],
 reportIntro:['报告展示本次检测的证据、支持程度和待复核项。信赖度依据现有判定门槛，不等同于已验证的准确率。','This report summarizes evidence, support and review items using existing gates. It does not claim a validated accuracy.','既存の判定条件に基づき、根拠・支持状況・要確認項目を示します。検証済みの正解率ではありません。'],
 reportWaiting:['分析完成后，自动生成定位支持、轮廓质量和异常复核报告。','Evidence and review statistics will appear after analysis.','解析完了後、位置支持・輪郭品質・異常確認の統計を生成します。'],
@@ -90,9 +108,11 @@ let language='zh';
 function t(k,args={}){let s=words[k]?.[{zh:0,en:1,ja:2}[language]]??k;for(const [a,b] of Object.entries(args))s=s.replaceAll('{'+a+'}',String(b));return s}
 const states=['usual','shape','large','small','missing','review'];
 const colors={usual:'#35c7a2',shape:'#e868ad',large:'#f6be4f',small:'#b092f1',missing:'#f06464',review:'#7eaeeb'};
+const topologyColors=['#788491','#69b9ff','#ffd35a','#dc9ee8','#59d8bd'];
 const gateNames={geometry:'geometry',arc:'arcGate',peak:'peak',slope:'slope',offset:'offset',context:'context'};
 let source=null,photo=null,photoName='',corners=[],imported=null,measurePoints=null,result=null,records=[],images={},urls={},busy=false,worker=null,token=0,timer=null,started=0,analysisTime='',selected=-1,page=0,currentStep=-1;
-let sourceCamera={s:1,x:0,y:0},sourceDrag=null,zoomCamera={s:1,x:0,y:0},zoomDrag=null,zoomKind='wave',hdConfig=null;
+let sourceCamera={s:1,x:0,y:0},sourceDrag=null,zoomCamera={s:1,x:0,y:0},zoomDrag=null,zoomKind='wave',hdConfig=null,topologyGraph=null;
+let surfaceData=null,surfaceView=null,surfaceLoading=false,surfaceRequestId=0,diagnosticReady=false,samplePoints=null,pickSample=0,surfaceErrorText='',surfaceModule=null;
 const sourceCanvas=$('sourceCanvas'),sourceContext=sourceCanvas.getContext('2d');
 const message=(text='')=>{$('message').textContent=text;$('message').hidden=!text};
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -109,7 +129,7 @@ const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 function localize(){
  document.documentElement.lang={zh:'zh-CN',en:'en',ja:'ja'}[language];
  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
- updateControls();renderOutputs();drawSource();if(result){renderReport();renderAudit()}
+ updateControls();renderOutputs();drawSource();if(result){renderReport();renderAudit()}renderSurfaces();
 }
 function validateConfig(c,image=source){
  if(!image||c?.version!==1||String(c.size)!==[image.width,image.height].join()||c.matrix?.length!==3||!c.matrix.every(r=>Array.isArray(r)&&r.length===3&&r.every(Number.isFinite))||c.out?.length!==2||!c.out.every(n=>Number.isInteger(n)&&n>=96&&n<=8192&&n%2===0)||c.out[0]*c.out[1]>32000000)throw Error(t('invalidSetup'));
@@ -159,9 +179,11 @@ function updateControls(){
  $('step1').className=source?'done':'active';$('step2').className=source?(result?'done':'active'):'';$('step3').className=result?'active':'';
  $('saveSession').disabled=!result||busy;
  $('setupInfo').textContent=imported?t('setupLoaded'):'';
+ updateDiagnosticControls();
 }
 function clearResults(preserveHD=false){
- result=null;records=[];selected=-1;page=0;analysisTime='';
+ result=null;records=[];selected=-1;page=0;analysisTime='';topologyGraph=null;
+ surfaceRequestId++;surfaceLoading=false;surfaceData=null;diagnosticReady=false;samplePoints=null;surfaceErrorText='';surfaceView?.dispose();surfaceView=null;responseCache=null;zoomResponseCanvas=null;$('surfaceHost').replaceChildren();
  const hd=preserveHD?images.hd:null,hdURL=preserveHD?urls.hd:null;
  for(const [name,im] of Object.entries(images))if(name!=='hd'||!preserveHD)im?.close?.();images=hd?{hd}:{};if(!hd)hdConfig=null;
  for(const [name,u] of Object.entries(urls))if(name!=='hd'||!preserveHD)URL.revokeObjectURL(u);urls=hdURL?{hd:hdURL}:{};
@@ -170,6 +192,7 @@ function clearResults(preserveHD=false){
  $('downloadWave').disabled=$('downloadDefects').disabled=$('downloadReport').disabled=true;
  $('reportContent').replaceChildren();let p=document.createElement('p');p.className='muted';p.textContent=t('reportWaiting');$('reportContent').append(p);
  message();updateControls();
+ renderSurfaces();
 }
 async function openPhoto(file){
  if(!file||busy)return;const id=++token;let bitmap;
@@ -318,23 +341,29 @@ function checkResult(payload){
  if(rows.length!==payload.edges.length||rows.some((r,i)=>Number(r.id)!==i||!states.includes(r.state)||!finite(r.fit_x)||!finite(r.fit_y)||!finite(r.source_x)||!finite(r.source_y)||!finite(r.closure)||!Number.isFinite(+r.closure)||+r.closure<0||+r.closure>1||typeof r.gates!=='string'||r.gates.split('|').filter(Boolean).some(g=>!Object.hasOwn(gateNames,g)))||payload.edges.some(e=>!Array.isArray(e)||e.some(p=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite))))throw Error(t('sessionError'));
  return rows;
 }
-function installResult(payload){
- const rows=checkResult(payload);result=payload;records=rows;selected=-1;page=0;
+function installResult(payload,preparedGraph=null){
+ const rows=checkResult(payload),graph=preparedGraph||buildTopology(rows,payload);result=payload;records=rows;topologyGraph=graph;selected=-1;page=0;
  $('results').hidden=false;$('auditCard').hidden=false;$('sourcePanel').classList.add('compact');
  $('downloadDefects').disabled=$('downloadReport').disabled=false;
  renderOutputs();renderReport();renderAudit();
 }
 async function handleMessage(d,id){
- if(id!==token||!busy)return;
+ if(id!==token)return;
+ if(d.surface){if(d.requestId!==surfaceRequestId)return;surfaceData=validateSurfaceData(d.surface);samplePoints=surfaceData.points.map(p=>[p.x,p.y]);surfaceLoading=false;surfaceErrorText='';diagnosticReady=true;renderDiagnosticImages();await renderSurfaces();return}
+ if(d.surfaceError){surfaceFailure(d.surfaceError,d.requestId);return}
+ if(d.diagnosticError){diagnosticReady=false;surfaceErrorText=String(d.diagnosticError).trim().split('\n').at(-1);return}
+ if(d.diagnosticStep!==undefined){if(surfaceLoading)$('surfaceStatus').textContent=t('surfaceRecompute');return}
+ if(d.signal&&d.diagnosticOnly){diagnosticReady=!!d.meta;return}
+ if(!busy){if(d.error&&surfaceLoading)surfaceFailure(d.error);return}
  if(d.ready)return;
  if(d.error){worker?.terminate();worker=null;let detail=String(d.error).trim().split('\n').slice(-1)[0];if(/网格|晶格|六重|支持不足|Insufficient|ROI \/ lattice/.test(detail))detail=t('gridError');retainPartial(t('failed')+' · '+detail+(images.wave?'\n'+t('partial'):''));return}
  if(d.step!=null){progress(d.step);return}
  if(d.rectified){await putImage('plane',d.rectified,id);return}
- if(d.signal){await putImage('wave',d.signal.wave,id);await putImage('peak',d.signal.peak,id);if(id!==token)return;$('results').hidden=false;renderOutputs();return}
+ if(d.signal){diagnosticReady=!!d.meta;await putImage('wave',d.signal.wave,id);await putImage('peak',d.signal.peak,id);if(id!==token)return;$('results').hidden=false;renderOutputs();return}
  if(d.result){
   if(d.images){await putImage('plane',d.images[0],id);await putImage('wave',d.images[1],id);await putImage('peak',d.images[2],id)}
   if(id!==token)return;
-  analysisTime=new Date().toISOString();installResult(d.result);finish();message();$('results').scrollIntoView({behavior:'smooth',block:'start'});
+  analysisTime=new Date().toISOString();installResult(d.result);finish();message();$('results').scrollIntoView({behavior:'smooth',block:'start'});if(diagnosticReady)requestSurfaces();
  }
 }
 async function runAnalysis(){
@@ -347,36 +376,188 @@ async function runAnalysis(){
   timer=setInterval(()=>{$('elapsed').textContent=((performance.now()-started)/1000).toFixed(1)+' s'},250);
   if(!images.hd)await makeHighResolution(display,id);if(id!==token||!busy)return;
   if(error){finish();message(error.message);$('selectionNotice').scrollIntoView({behavior:'smooth',block:'nearest'});if(!$('calibrateRegion').hidden)$('calibrateRegion').focus();return}
-  worker?.terminate();worker=new Worker('worker.js?v=capacity-4');let queue=Promise.resolve();
-  worker.onmessage=({data})=>{queue=queue.then(()=>handleMessage(data,id)).catch(e=>{if(id===token){worker?.terminate();worker=null;retainPartial(t('failed')+' · '+e.message)}})};
-  worker.onerror=e=>{if(id===token){worker?.terminate();worker=null;retainPartial(t('failed')+' · '+e.message)}};
+  worker?.terminate();worker=new Worker('worker.js?v=diagnostics-6');bindWorker(id);
   progress(-1);updateControls();
   worker.postMessage({photo,cfg});
  }catch(e){if(id!==undefined&&id!==token)return;finish();message(e.message)}
+}
+function buildTopology(rows,payload){
+ const pairs=new Map();
+ const vertices=rows.map((r,index)=>{
+  if(typeof r.parents!=='string'||!/^\d+\/\d+\/\d+$/.test(r.parents))throw Error(t('sessionError'));
+  const parents=r.parents.split('/').map(Number);
+  if(new Set(parents).size!==3||parents.some(i=>i<0||i>=payload.centers.length||!Number.isSafeInteger(i)))throw Error(t('sessionError'));
+  const point=parents.reduce((sum,i)=>[sum[0]+payload.centers[i][0]/3,sum[1]+payload.centers[i][1]/3],[0,0]);
+  for(const [a,b] of [[parents[0],parents[1]],[parents[1],parents[2]],[parents[2],parents[0]]]){
+   const cells=[Math.min(a,b),Math.max(a,b)],key=cells.join('/');
+   if(!pairs.has(key))pairs.set(key,{cells,vertices:[]});
+   const edge=pairs.get(key);edge.vertices.push(index);if(edge.vertices.length>2)throw Error(t('sessionError'));
+  }
+  return {parents,point};
+ });
+ const edges=[...pairs.values()].filter(e=>e.vertices.length===2);
+ return {vertices,edges,boundaryPairs:pairs.size-edges.length,paths:new Map()};
+}
+function mapView(){
+ return {topology:$('topology').checked,centers:$('cellCenters').checked,flags:$('showFlags').checked,pending:$('pendingTopology').checked,outlines:$('outlines').checked,pass:Number($('topologyPass').value),background:$('mapBackground').value};
+}
+function applyMapView(view={}){
+ for(const [id,key,value] of [['topology','topology',true],['cellCenters','centers',true],['showFlags','flags',true],['pendingTopology','pending',true],['outlines','outlines',false]])$(id).checked=typeof view[key]==='boolean'?view[key]:value;
+ $('topologyPass').value=[1,2,3,4].includes(view.pass)?String(view.pass):'4';
+ $('mapBackground').value=['gray','color'].includes(view.background)?view.background:'gray';
+}
+function topologyPaths(pass){
+ if(topologyGraph.paths.has(pass))return topologyGraph.paths.get(pass);
+ const paths=Array.from({length:5},()=>new Path2D()),nodes=Array.from({length:5},()=>new Path2D()),unconfirmed=new Path2D();
+ for(const edge of topologyGraph.edges){
+  const stages=edge.cells.map(i=>result.stage[i]).map(s=>s>0&&s<=pass?s:0),stage=Math.max(...stages);
+  const a=topologyGraph.vertices[edge.vertices[0]].point,b=topologyGraph.vertices[edge.vertices[1]].point;
+  const path=edge.cells.some(i=>result.stage[i]===0)?unconfirmed:paths[stage];path.moveTo(...a);path.lineTo(...b);
+ }
+ result.centers.forEach(([x,y],i)=>{const stage=result.stage[i]===0?0:result.stage[i]<=pass?result.stage[i]:-1;if(stage<0)return;nodes[stage].moveTo(x+.7,y);nodes[stage].arc(x,y,.7,0,2*Math.PI)});
+ const cache={paths,nodes,unconfirmed};topologyGraph.paths.set(pass,cache);return cache;
+}
+function paintTopology(c,scale,pure=false){
+ if(!$('topology').checked||!topologyGraph)return;
+ const {paths,nodes,unconfirmed}=topologyPaths(Number($('topologyPass').value));
+ c.save();c.lineWidth=Math.max(.72,.8/Math.max(scale,.04));c.lineJoin='round';c.lineCap='round';
+ for(let stage=1;stage<=4;stage++){c.strokeStyle=pure?'#32bdd5':topologyColors[stage];c.stroke(paths[stage])}
+ if($('pendingTopology').checked){c.setLineDash([Math.max(2.5,3/Math.max(scale,.25)),Math.max(1.8,2/Math.max(scale,.25))]);c.strokeStyle='#ff5d68';c.stroke(unconfirmed);c.setLineDash([])}
+ if($('cellCenters').checked){
+  if($('pendingTopology').checked){c.fillStyle='#ff5d68';c.fill(nodes[0])}
+  c.fillStyle=pure?'#9bbdcb':'#ff8a7b';for(let stage=1;stage<=4;stage++)c.fill(nodes[stage]);
+ }
+ c.restore();
+}
+function mapLegendRows(pure=false){
+ const view=mapView(),rows=[];
+ if(view.topology){
+  const row=pure?[{color:'#32bdd5',label:t('supportedKey'),kind:'topology-stage'}]:[1,2,3,4].filter(s=>s<=view.pass).map(s=>({color:topologyColors[s],label:t('topologyStage'+s),kind:'topology-stage'}));
+  if(view.centers)row.push({color:pure?'#9bbdcb':'#ff8a7b',label:t(pure?'centerKeyPure':'centerKey'),kind:'center-key'});
+  if(view.pending)row.push({color:'#ff5d68',label:t('unresolvedKey'),kind:'unconfirmed-key'});
+  rows.push(row);
+ }
+ if(view.flags)rows.push(['missing','shape','large','small',...(view.pending?['review']:[])].map(s=>({color:colors[s],label:t(s)+(result?' '+records.filter(r=>r.state===s).length:''),kind:'defect-key'})));
+ return rows;
+}
+function drawMapBackground(c,im){
+ c.save();c.filter=$('mapBackground').value==='gray'?'grayscale(1)':'none';c.drawImage(im,0,0);c.restore();
+}
+
+let responseCache=null,zoomResponseCanvas=null;
+function defaultSamples(){
+ const im=images.wave||images.peak;if(!im)return;
+ if(!samplePoints)samplePoints=[[Math.round(im.width/2),Math.round(im.height*.4)],[Math.round(im.width/2),Math.round(im.height*.72)]];
+}
+function updateDiagnosticControls(){
+ const available=!!images.peak;
+ for(const id of ['downloadResponse','zoomResponse'])$(id).disabled=!available;
+ $('downloadPure').disabled=!result;
+ $('refreshSurfaces').disabled=!available||busy||surfaceLoading;
+ $('downloadSurfaces').disabled=!surfaceData||surfaceLoading||!surfaceView;
+ $('downloadSurfaceCSV').disabled=!surfaceData||surfaceLoading;
+ for(const id of ['pickA','pickB'])$(id).disabled=!available||busy||surfaceLoading;
+ defaultSamples();
+ if(samplePoints){$('pickA').textContent='A ('+samplePoints[0].join(', ')+')';$('pickB').textContent='B ('+samplePoints[1].join(', ')+')'}
+ $('pickA').classList.toggle('active',pickSample===0);$('pickB').classList.toggle('active',pickSample===1);
+ $('sampleHint').textContent=t('sampleHint',{point:pickSample?'B':'A'});
+}
+const responseStops=[[0,[4,15,31]],[.18,[0,51,84]],[.5,[0,130,176]],[.78,[16,208,231]],[.94,[144,241,251]],[1,[255,255,255]]];
+function makeResponseCanvas(preview=false){
+ const im=images.peak;if(!im)return null;
+ if(preview&&responseCache?.image===im)return responseCache.canvas;
+ const scale=preview?Math.min(1,1400/Math.max(im.width,im.height)):1,c=new OffscreenCanvas(Math.max(1,Math.round(im.width*scale)),Math.max(1,Math.round(im.height*scale))),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,c.width,c.height);
+ const image=g.getImageData(0,0,c.width,c.height),a=image.data,lut=[];
+ for(let k=0;k<256;k++){const v=k/255;let n=1;while(n<responseStops.length-1&&v>responseStops[n][0])n++;const [lo,left]=responseStops[n-1],[hi,right]=responseStops[n],f=(v-lo)/(hi-lo);lut.push(left.map((x,i)=>Math.round(x+(right[i]-x)*f)))}
+ for(let i=0;i<a.length;i+=4){const rgb=lut[a[i]];a[i]=rgb[0];a[i+1]=rgb[1];a[i+2]=rgb[2]}
+ g.putImageData(image,0,0);if(preview)responseCache={image:im,canvas:c};return c;
+}
+function paintSamplePoints(c,scale){
+ if(!samplePoints)return;c.save();c.lineWidth=1.5/scale;c.font='600 '+12/scale+'px system-ui';c.textAlign='left';c.textBaseline='bottom';
+ samplePoints.forEach(([x,y],i)=>{c.strokeStyle=c.fillStyle=i?'#ffd36a':'#fff';c.beginPath();c.arc(x,y,7/scale,0,2*Math.PI);c.stroke();c.fillText(i?'B':'A',x+10/scale,y-4/scale)});c.restore();
+}
+function renderDiagnosticImages(){
+ updateDiagnosticControls();
+ const heat=makeResponseCanvas(true),cv=$('responseCanvas');cv.hidden=!heat;$('responseEmpty').hidden=!!heat;
+ if(heat){cv.width=heat.width;cv.height=heat.height;const c=cv.getContext('2d');c.drawImage(heat,0,0);const ratio=heat.width/images.peak.width;c.scale(ratio,ratio);paintSamplePoints(c,ratio)}
+ const pure=$('pureCanvas');pure.hidden=!result;$('pureEmpty').hidden=!!result;$('pureEmpty').textContent=images.wave&&!busy?t('noTopology'):t('waiting');
+ $('pureLegend').replaceChildren();
+ if(result){
+  const im=defectImage(),ratio=Math.min(1,1400/Math.max(im.width,im.height));pure.width=Math.round(im.width*ratio);pure.height=Math.round(im.height*ratio);
+  const c=pure.getContext('2d');c.fillStyle='#07172a';c.fillRect(0,0,pure.width,pure.height);c.scale(ratio,ratio);const b=$('pureZoom');paintDefects(c,Math.min(b.clientWidth/im.width,b.clientHeight/im.height)||ratio,true);
+  for(const row of mapLegendRows(true)){const line=document.createElement('div');line.className='legend-row';for(const item of row){const s=document.createElement('span');s.className=item.kind;s.style.setProperty('--marker',item.color);s.textContent=item.label;line.append(s)}$('pureLegend').append(line)}
+ }
+}
+function validateSurfaceData(data,expected=null){
+ const im=images.wave;
+ if(!data||data.normalization!=='global_max'||!Number.isInteger(data.width)||!Number.isInteger(data.height)||!Number.isFinite(data.peakScale)||data.peakScale<0||!Array.isArray(data.points)||data.points.length!==2)throw Error(t('sessionError'));
+ const size=expected||(im?[im.width,im.height]:null);if(size&&(data.width!==size[0]||data.height!==size[1]))throw Error(t('sessionError'));
+ for(const p of data.points){
+  if(!Number.isInteger(p.width)||!Number.isInteger(p.height)||p.width<2||p.height<2||p.width>81||p.height>81||![p.x,p.y,p.x0,p.y0].every(Number.isInteger)||p.x0<0||p.y0<0||p.x0+p.width>data.width||p.y0+p.height>data.height||p.x<0||p.y<0||p.x>=data.width||p.y>=data.height||!Number.isFinite(p.validFraction)||p.validFraction<0||p.validFraction>1)throw Error(t('sessionError'));
+  for(const key of ['wave','response'])if(!Array.isArray(p[key])||p[key].length!==p.width*p.height||!p[key].every(Number.isFinite))throw Error(t('sessionError'));
+ }
+ return data;
+}
+function surfaceLabels(){
+ return {titles:surfaceData.points.flatMap((p,i)=>[t('waveSurface')+' · '+(i?'B':'A')+' ('+p.x+', '+p.y+')',t('peakSurface')+' · '+(i?'B':'A')+' ('+p.x+', '+p.y+')'])};
+}
+async function renderSurfaces(){
+ updateDiagnosticControls();
+ $('surfaceStatus').textContent=surfaceLoading?t(diagnosticReady?'surfaceLoading':'surfaceRecompute'):surfaceErrorText?t('surfaceError')+surfaceErrorText:surfaceData?t('surfaceReady'):t('surfaceIdle');
+ if(!surfaceData)return;
+ const data=surfaceData,id=token;
+ try{
+  surfaceModule=surfaceModule||import('./surface-view.js?v=diagnostics-6');
+  const module=await surfaceModule;if(id!==token||surfaceData!==data)return;
+  if(!surfaceView)surfaceView=new module.SurfaceDashboard($('surfaceHost'));
+  surfaceView.render(data,surfaceLabels());updateDiagnosticControls();
+ }catch(e){surfaceModule=null;surfaceErrorText=String(e);$('surfaceStatus').textContent=t('surfaceError')+surfaceErrorText}
+}
+function surfaceFailure(error,requestId){
+ if(requestId!==undefined&&requestId!==surfaceRequestId)return;
+ surfaceLoading=false;surfaceErrorText=String(error).trim().split('\n').at(-1);renderSurfaces();
+}
+function bindWorker(id){
+ let queue=Promise.resolve();
+ worker.onmessage=({data})=>{queue=queue.then(()=>handleMessage(data,id)).catch(e=>{if(id!==token)return;if(busy){worker?.terminate();worker=null;retainPartial(t('failed')+' · '+e.message)}else surfaceFailure(e.message)})};
+ worker.onerror=e=>{if(id!==token)return;worker?.terminate();worker=null;if(busy)retainPartial(t('failed')+' · '+e.message);else surfaceFailure(e.message)};
+}
+function requestSurfaces(){
+ if(!images.wave||busy||surfaceLoading)return;
+ try{
+  const cfg=config();defaultSamples();surfaceRequestId++;surfaceLoading=true;surfaceErrorText='';surfaceData=null;surfaceView?.dispose();surfaceView=null;
+  const reuse=!!worker&&diagnosticReady;if(!worker)worker=new Worker('worker.js?v=diagnostics-6');diagnosticReady=reuse;bindWorker(token);renderSurfaces();
+  worker.postMessage({query:'surface',requestId:surfaceRequestId,points:samplePoints,...(reuse?{}:{photo,cfg})});
+ }catch(e){surfaceFailure(e.message)}
+}
+function chooseSample(x,y){
+ if(!images.peak||busy||surfaceLoading)return;defaultSamples();samplePoints[pickSample]=[Math.max(0,Math.min(images.peak.width-1,Math.round(x))),Math.max(0,Math.min(images.peak.height-1,Math.round(y)))];pickSample=1-pickSample;renderDiagnosticImages();requestSurfaces();
 }
 function renderOutputs(){
  const name=$('waveLayer').value,im=images[name]||images.wave;
  $('waveImage').hidden=!im;$('waveEmpty').hidden=!!im;
  if(im){const key=images[name]?name:'wave';$('waveImage').src=urls[key];$('downloadWave').disabled=false}
  $('defectCanvas').hidden=!result;$('defectEmpty').hidden=!!result;
- $('defectStatus').textContent=result?t('done',{n:records.length}):busy?t('waiting'):images.wave?t('failed'):t('waiting');
+ $('defectStatus').textContent=result?t('topologyStatus',{n:records.length,supported:result.stage.filter(s=>s>0&&s<=Number($('topologyPass').value)).length,cells:result.stage.length}):busy?t('waiting'):images.wave?t('failed'):t('waiting');
  $('defectEmpty').textContent=t(!busy&&images.wave?'failed':'waiting');
  $('legend').replaceChildren();
- for(const state of states){const span=document.createElement('span');span.style.setProperty('--marker',colors[state]);span.textContent=t(state)+(result?' '+records.filter(r=>r.state===state).length:'');$('legend').append(span)}
+ for(const row of mapLegendRows()){const line=document.createElement('div');line.className='legend-row';for(const item of row){const span=document.createElement('span');span.className=item.kind;span.style.setProperty('--marker',item.color);span.textContent=item.label;line.append(span)}$('legend').append(line)}
  if(result)drawDefectMap($('defectCanvas'));
  if(busy)progress(currentStep);
  if($('zoomDialog').open)drawZoom();
+ renderDiagnosticImages();
 }
 function defectImage(){return images.hd||images.plane}
 function defectScale(){const im=defectImage();return [(im.width-1)/(images.plane.width-1),(im.height-1)/(images.plane.height-1)]}
-function paintDefects(c,s){
+function paintDefects(c,s,pure=false){
  const [sx,sy]=defectScale();c.save();c.scale(sx,sy);s*=Math.sqrt(sx*sy);
+ paintTopology(c,s,pure);
  for(let i=0;i<records.length;i++){
   const r=records[i],x=+r.fit_x,y=+r.fit_y;
   if($('outlines').checked||i===selected){
    c.fillStyle=colors[r.state];for(const [a,b] of result.edges[i])c.fillRect(a+.18,b+.18,.64,.64);
   }
-  if(r.state!=='usual'){
+  if($('showFlags').checked&&r.state!=='usual'&&(r.state!=='review'||$('pendingTopology').checked)){
    const size=r.state==='review'?2.2:8;
    c.beginPath();c.arc(x+.5,y+.5,size,0,2*Math.PI);c.strokeStyle=c.fillStyle=colors[r.state];c.lineWidth=1.5/Math.min(1,s);r.state==='review'?c.fill():c.stroke();
   }
@@ -386,7 +567,7 @@ function paintDefects(c,s){
 function drawDefectMap(canvas){
  if(!result||!images.plane)return;
  const im=defectImage();canvas.width=im.width;canvas.height=im.height;
- const c=canvas.getContext('2d');c.drawImage(im,0,0);paintDefects(c,1);
+ const c=canvas.getContext('2d');drawMapBackground(c,im);const box=$('defectZoom');paintDefects(c,Math.min(box.clientWidth/im.width,box.clientHeight/im.height)||1);
 }
 function reportStats(){
  const n=records.length,counts=Object.fromEntries(states.map(s=>[s,records.filter(r=>r.state===s).length]));
@@ -426,10 +607,10 @@ function renderAudit(){
  $('auditTotal').textContent=String(records.length);$('pageInfo').textContent=t('page',{page:page+1,pages,n:filtered.length});$('prevPage').disabled=page===0;$('nextPage').disabled=page>=pages-1;
  if(selected>=0){$('siteDetail').hidden=false;$('siteDetail').textContent=detailText(records[selected])}
 }
-function zoomImage(){return zoomKind==='hd'?images.hd:zoomKind==='defects'?defectImage():images[$('waveLayer').value]||images.wave}
+function zoomImage(){return zoomKind==='response'?zoomResponseCanvas:zoomKind==='hd'?images.hd:['defects','pure'].includes(zoomKind)?defectImage():images[$('waveLayer').value]||images.wave}
 function openZoom(kind,id=-1){
- if(kind==='defects'&&!result)return;zoomKind=kind;const im=zoomImage();if(!im)return;
- $('zoomTitle').textContent=t(kind==='hd'?'hdTitle':kind==='defects'?'defectTitle':'waveTitle');$('zoomDialog').showModal();
+ if(['defects','pure'].includes(kind)&&!result)return;zoomKind=kind;if(kind==='response')zoomResponseCanvas=makeResponseCanvas(false);const im=zoomImage();if(!im)return;
+ $('zoomTitle').textContent=t(kind==='response'?'responseTitle':kind==='pure'?'pureTitle':kind==='hd'?'hdTitle':kind==='defects'?'defectTitle':'waveTitle');$('zoomDialog').showModal();
  const c=$('zoomCanvas'),rect=$('zoomViewport').getBoundingClientRect();c.width=rect.width;c.height=rect.height;
  zoomCamera.s=Math.min(c.width/im.width,c.height/im.height)*.96;zoomCamera.x=(c.width-im.width*zoomCamera.s)/2;zoomCamera.y=(c.height-im.height*zoomCamera.s)/2;
  if(id>=0){const [sx,sy]=defectScale();selected=id;zoomCamera.s=Math.max(5/Math.sqrt(sx*sy),zoomCamera.s);zoomCamera.x=c.width/2-records[id].fit_x*sx*zoomCamera.s;zoomCamera.y=c.height/2-records[id].fit_y*sy*zoomCamera.s}
@@ -437,14 +618,16 @@ function openZoom(kind,id=-1){
 }
 function drawZoom(){
  const im=zoomImage();if(!im)return;const c=$('zoomCanvas').getContext('2d'),v=zoomCamera;
- c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,$('zoomCanvas').width,$('zoomCanvas').height);c.save();c.setTransform(v.s,0,0,v.s,v.x,v.y);c.drawImage(im,0,0);if(zoomKind==='defects')paintDefects(c,v.s);c.restore();
- $('zoomDetail').textContent=zoomKind==='defects'&&selected>=0?detailText(records[selected]):t('zoomHint');
+ c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,$('zoomCanvas').width,$('zoomCanvas').height);c.save();c.setTransform(v.s,0,0,v.s,v.x,v.y);if(['defects','pure'].includes(zoomKind)){if(zoomKind==='pure'){c.fillStyle='#07172a';c.fillRect(0,0,im.width,im.height)}else drawMapBackground(c,im);paintDefects(c,v.s,zoomKind==='pure')}else{c.drawImage(im,0,0);if(zoomKind==='response')paintSamplePoints(c,v.s)}c.restore();
+ $('zoomDetail').textContent=['defects','pure'].includes(zoomKind)&&selected>=0?detailText(records[selected]):zoomKind==='response'?t('sampleHint',{point:pickSample?'B':'A'}):t('zoomHint');
 }
 $('zoomCanvas').onwheel=e=>{e.preventDefault();let r=$('zoomCanvas').getBoundingClientRect();zoom(zoomCamera,e.deltaY>0?.84:1.19,e.clientX-r.left,e.clientY-r.top);drawZoom()};
 $('zoomCanvas').onpointerdown=e=>{$('zoomCanvas').setPointerCapture(e.pointerId);zoomDrag={x:e.clientX,y:e.clientY,ox:zoomCamera.x,oy:zoomCamera.y,moved:false}};
 $('zoomCanvas').onpointermove=e=>{if(!zoomDrag)return;let d=zoomDrag;d.moved=d.moved||Math.hypot(e.clientX-d.x,e.clientY-d.y)>3;zoomCamera.x=d.ox+e.clientX-d.x;zoomCamera.y=d.oy+e.clientY-d.y;drawZoom()};
 $('zoomCanvas').onpointerup=e=>{
- const d=zoomDrag;zoomDrag=null;if(!d||d.moved||zoomKind!=='defects'||!records.length)return;
+ const d=zoomDrag;zoomDrag=null;if(!d||d.moved)return;
+ if(zoomKind==='response'){const r=$('zoomCanvas').getBoundingClientRect();chooseSample((e.clientX-r.left-zoomCamera.x)/zoomCamera.s,(e.clientY-r.top-zoomCamera.y)/zoomCamera.s);drawZoom();return}
+ if(!['defects','pure'].includes(zoomKind)||!records.length)return;
  const rect=$('zoomCanvas').getBoundingClientRect(),[sx,sy]=defectScale(),p=[(e.clientX-rect.left-zoomCamera.x)/zoomCamera.s/sx,(e.clientY-rect.top-zoomCamera.y)/zoomCamera.s/sy];
  const r=records.reduce((a,b)=>distance([+a.fit_x,+a.fit_y],p)<distance([+b.fit_x,+b.fit_y],p)?a:b);
  if(distance([+r.fit_x,+r.fit_y],p)<15){selected=+r.id;drawZoom();drawDefectMap($('defectCanvas'));renderAudit()}
@@ -461,18 +644,22 @@ function fromDataURL(s){
  if(typeof s!=='string'||!s.startsWith('data:image/png;base64,'))throw Error(t('sessionError'));
  return new Blob([Uint8Array.from(atob(s.split(',')[1]),x=>x.charCodeAt(0))],{type:'image/png'});
 }
-function exportMap(){
- const im=defectImage(),legendHeight=Math.max(52,Math.ceil(im.width*.035)),c=document.createElement('canvas');c.width=im.width;c.height=im.height+legendHeight;const g=c.getContext('2d');g.drawImage(im,0,0);
- const saved=selected;try{selected=-1;paintDefects(g,1)}finally{selected=saved}
- g.fillStyle='#10202d';g.fillRect(0,im.height,c.width,legendHeight);g.font=Math.max(12,Math.round(im.width*.013))+'px system-ui';g.textBaseline='middle';
- states.forEach((s,i)=>{g.fillStyle=colors[s];g.fillText(t(s)+' '+records.filter(r=>r.state===s).length,7+i*c.width/6,im.height+legendHeight/2,c.width/6-10)});return c;
+function exportMap(pure=false){
+ const im=defectImage(),rows=mapLegendRows(pure),rowHeight=Math.max(52,Math.ceil(im.width*.035)),legendHeight=rowHeight*rows.length,c=document.createElement('canvas');c.width=im.width;c.height=im.height+legendHeight;const g=c.getContext('2d');if(pure){g.fillStyle='#07172a';g.fillRect(0,0,im.width,im.height)}else drawMapBackground(g,im);
+ const saved=selected;try{selected=-1;paintDefects(g,1,pure)}finally{selected=saved}
+ g.fillStyle='#10202d';g.fillRect(0,im.height,c.width,legendHeight);g.font=Math.max(11,Math.round(im.width*.012))+'px system-ui';g.textBaseline='middle';
+ rows.forEach((row,j)=>row.forEach((item,i)=>{g.fillStyle=item.color;g.fillText(item.label,8+i*c.width/row.length,im.height+rowHeight*(j+.5),c.width/row.length-15)}));return c;
 }
 async function saveReport(){
  if(!result)return;
  const languageAtExport=language,reportMarkup=reportHTML(),title=t('reportTitle'),intro=t('reportIntro'),waveTitle=t('waveTitle'),mapTitle=t('defectTitle');
  const map=exportMap().toDataURL('image/png'),wave=await asDataURL(await bitmapBlob(images.wave));
+ const extraFigures=[];const heat=makeResponseCanvas(true);if(heat)extraFigures.push([t('responseTitle'),await asDataURL(await heat.convertToBlob())]);
+ if(result)extraFigures.push([t('pureTitle'),$('pureCanvas').toDataURL('image/png')]);
+ if(surfaceView)extraFigures.push([t('surfaceTitle'),surfaceView.exportCanvas().toDataURL('image/png')]);
+ const extraMarkup=extraFigures.map(([label,url])=>'<figure><figcaption>'+escapeHTML(label)+'</figcaption><img alt="Diagnostic" src="'+url+'"></figure>').join('');
  const css='body{font:14px/1.7 system-ui,sans-serif;color:#20394b;max-width:1080px;margin:35px auto;padding:0 24px}h1{font-size:26px}h2{font-size:17px}.intro,.report-meta,.small{color:#627b8c;font-size:12px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:25px 0}.metric{background:#f0f6f4;padding:15px;border-radius:7px}.metric label,.metric small{display:block;font-size:11px}.metric strong{font-size:25px}.report-columns,.pictures{display:grid;grid-template-columns:1fr 1fr;gap:25px}.gate-row,.stage-row{display:flex;align-items:center;gap:10px;font-size:12px;margin:8px 0}.gate-row>span,.stage-row>span{min-width:100px}.meter{flex:1;height:5px;background:#e4eeed}.meter i{display:block;height:5px;background:#309d8f}.gate-row em,.stage-row em{font-style:normal;min-width:65px;text-align:right}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;margin-top:16px}.legend span:before{content:"";display:inline-block;width:7px;height:7px;background:var(--marker);border-radius:50%;margin-right:5px}.report-note{background:#f2f7f5;border-left:3px solid #81b6a9;padding:15px;font-size:12px;margin:25px 0 12px}.pictures{margin-top:25px}.pictures img{width:100%;background:#162532}figure{margin:0}figcaption{font-size:13px;margin-bottom:10px}@media(max-width:700px){.metrics{grid-template-columns:1fr 1fr}.report-columns,.pictures{grid-template-columns:1fr}}@media print{body{margin:0}.metric,.report-columns,figure{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}';
- const html='<!doctype html><html lang="'+({zh:'zh-CN',en:'en',ja:'ja'}[languageAtExport])+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHTML(title)+'</title><style>'+css+'</style><h1>Imprint FFT · '+escapeHTML(title)+'</h1><p class="intro">'+escapeHTML(intro)+'</p>'+reportMarkup+'<div class="pictures"><figure><figcaption>'+escapeHTML(waveTitle)+'</figcaption><img alt="FFT" src="'+wave+'"></figure><figure><figcaption>'+escapeHTML(mapTitle)+'</figcaption><img alt="Inspection" src="'+map+'"></figure></div></html>';
+ const html='<!doctype html><html lang="'+({zh:'zh-CN',en:'en',ja:'ja'}[languageAtExport])+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHTML(title)+'</title><style>'+css+'</style><h1>Imprint FFT · '+escapeHTML(title)+'</h1><p class="intro">'+escapeHTML(intro)+'</p>'+reportMarkup+'<p class="intro">'+escapeHTML(t('topologyNote'))+'</p><div class="pictures"><figure><figcaption>'+escapeHTML(waveTitle)+'</figcaption><img alt="FFT" src="'+wave+'"></figure><figure><figcaption>'+escapeHTML(mapTitle)+'</figcaption><img alt="Inspection" src="'+map+'"></figure>'+extraMarkup+'</div></html>';
  download('FFT-reliability-report-private.html',new Blob([html],{type:'text/html;charset=utf-8'}));
 }
 async function restoreSession(file){
@@ -480,7 +667,7 @@ async function restoreSession(file){
  try{
   const a=JSON.parse(await file.text());
   if(a.version!=='fft-1'||!Array.isArray(a.pictures)||a.pictures.length!==4)throw Error(t('sessionError'));
-  checkResult(a.result);
+  const restoredGraph=buildTopology(checkResult(a.result),a.result);const restoredSurfaces=a.metadata?.diagnostics?validateSurfaceData(a.metadata.diagnostics,a.cfg.out):null;
   const blobs=a.pictures.map(fromDataURL),ims=await Promise.all(blobs.map(async b=>{const im=await createImageBitmap(b);decoded.push(im);return im}));
   validateConfig(a.cfg,ims[0]);
   let restoredHD,restoredHDBlob;const hd=a.metadata?.highResolution;
@@ -491,7 +678,7 @@ async function restoreSession(file){
   ['plane','wave','peak'].forEach((name,i)=>{images[name]=ims[i+1];urls[name]=URL.createObjectURL(blobs[i+1])});
   if(restoredHD){images.hd=restoredHD;urls.hd=URL.createObjectURL(restoredHDBlob);hdConfig=hd.config}
   analysisTime=typeof a.metadata?.analysisTime==='string'&&Number.isFinite(Date.parse(a.metadata.analysisTime))?a.metadata.analysisTime:new Date(file.lastModified).toISOString();
-  installResult(a.result);updateControls();message(t('restored'));$('results').scrollIntoView({behavior:'smooth'});
+  applyMapView(a.metadata?.mapView);surfaceData=restoredSurfaces;if(surfaceData)samplePoints=surfaceData.points.map(p=>[p.x,p.y]);installResult(a.result,restoredGraph);updateControls();renderSurfaces();message(t('restored'));$('results').scrollIntoView({behavior:'smooth'});
  }catch(e){decoded.forEach(im=>im.close());message(e.message)}
 }
 function bindFile(id,fn){$(id).onchange=async e=>{const file=e.target.files[0];e.target.value='';if(file)try{await fn(file)}catch(err){message(err.message)}}}
@@ -513,19 +700,26 @@ $('pitch').oninput=()=>{if(!source||busy)return;clearResults(true);updateControl
 $('aspect').onchange=()=>{if(!source||busy)return;clearResults();updateControls();drawSource()};
 $('plus').onclick=()=>{zoom(sourceCamera,1.3,sourceCanvas.width/2,sourceCanvas.height/2);drawSource()};
 $('minus').onclick=()=>{zoom(sourceCamera,1/1.3,sourceCanvas.width/2,sourceCanvas.height/2);drawSource()};$('fit').onclick=fitSource;
-$('waveLayer').onchange=renderOutputs;$('outlines').onchange=renderOutputs;
-$('waveZoom').onclick=()=>openZoom('wave');$('defectZoom').onclick=()=>openZoom('defects');$('closeZoom').onclick=()=>$('zoomDialog').close();
+$('waveLayer').onchange=renderOutputs;for(const id of ['outlines','topology','cellCenters','showFlags','pendingTopology','topologyPass','mapBackground'])$(id).onchange=renderOutputs;
+$('waveZoom').onclick=()=>openZoom('wave');$('defectZoom').onclick=()=>openZoom('defects');$('pureZoom').onclick=()=>openZoom('pure');$('zoomResponse').onclick=()=>openZoom('response');$('closeZoom').onclick=()=>{$('zoomDialog').close();zoomResponseCanvas=null};
 $('lang').onchange=()=>{language=$('lang').value;localize()};
 $('editRegion').onclick=()=>{$('sourcePanel').classList.remove('compact');requestAnimationFrame(()=>{resizeSource();fitSource()});$('sourcePanel').scrollIntoView({behavior:'smooth'})};
 $('downloadWave').onclick=async()=>{let im=images[$('waveLayer').value]||images.wave;if(im)download('FFT-'+$('waveLayer').value+'.png',await bitmapBlob(im))};
-$('downloadDefects').onclick=()=>{if(result)exportMap().toBlob(b=>{if(b)download('FFT-defects-private.png',b)})};
+$('downloadDefects').onclick=()=>{if(result)exportMap().toBlob(b=>{if(b)download($('topology').checked?'FFT-topology-defects-private.png':'FFT-defects-private.png',b)})};
+$('downloadPure').onclick=()=>{if(result)exportMap(true).toBlob(b=>{if(b)download('FFT-topology-only-private.png',b)})};
+$('downloadResponse').onclick=async()=>{const c=makeResponseCanvas(false);if(c)download('FFT-peak-response-private.png',await c.convertToBlob())};
+$('refreshSurfaces').onclick=requestSurfaces;
+$('pickA').onclick=()=>{pickSample=0;updateDiagnosticControls()};$('pickB').onclick=()=>{pickSample=1;updateDiagnosticControls()};
+$('responsePreview').onclick=e=>{if(!images.peak)return;const r=$('responseCanvas').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;chooseSample((e.clientX-r.left)/r.width*images.peak.width,(e.clientY-r.top)/r.height*images.peak.height)};
+$('downloadSurfaces').onclick=()=>{if(surfaceView)surfaceView.exportCanvas().toBlob(b=>{if(b)download('FFT-local-3D-private.png',b)})};
+$('downloadSurfaceCSV').onclick=()=>{if(!surfaceData)return;const rows=['point,x,y,wave,normalized_response,valid_fraction,global_peak_scale'];surfaceData.points.forEach((p,i)=>{for(let y=0;y<p.height;y++)for(let x=0;x<p.width;x++){const k=y*p.width+x;rows.push([i?'B':'A',p.x0+x,p.y0+y,p.wave[k],p.response[k],p.validFraction,surfaceData.peakScale].join(','))}});download('FFT-local-values-private.csv',new Blob(['\ufeff',rows.join('\r\n')],{type:'text/csv;charset=utf-8'}))};
 $('viewHD').onclick=()=>openZoom('hd');
 $('downloadHD').onclick=$('downloadHDResults').onclick=async()=>{if(images.hd)download('FFT-rectified-full-resolution-private.png',await bitmapBlob(images.hd))};
 $('downloadReport').onclick=()=>saveReport().catch(e=>message(e.message));
 $('downloadCSV').onclick=()=>{if(result)download('JetAudit.csv',new Blob(['\ufeff',result.tables.JetAudit.replace(/^\ufeff/,'')],{type:'text/csv;charset=utf-8'}))};
 $('saveSession').onclick=async()=>{
  if(!result)return;
- try{const payload={version:'fft-1',cfg:config(),result,metadata:{interface:'workflow-3',photoName,analysisTime}};const hd=images.hd,display=hdConfig;payload.pictures=await Promise.all([source,images.plane,images.wave,images.peak].map(async im=>asDataURL(await bitmapBlob(im))));if(hd)payload.metadata.highResolution={config:display,picture:await asDataURL(await bitmapBlob(hd))};saveJSON('FFT-session-private.json',payload)}catch(e){message(e.message)}
+ try{const payload={version:'fft-1',cfg:config(),result,metadata:{interface:'diagnostics-6',photoName,analysisTime,mapView:mapView(),...(surfaceData?{diagnostics:surfaceData}:{})}};const hd=images.hd,display=hdConfig;payload.pictures=await Promise.all([source,images.plane,images.wave,images.peak].map(async im=>asDataURL(await bitmapBlob(im))));if(hd)payload.metadata.highResolution={config:display,picture:await asDataURL(await bitmapBlob(hd))};saveJSON('FFT-session-private.json',payload)}catch(e){message(e.message)}
 };
 $('auditRows').onclick=e=>{const row=e.target.closest('tr[data-id]');if(row){selected=+row.dataset.id;renderAudit();drawDefectMap($('defectCanvas'));openZoom('defects',selected)}};
 $('filter').onchange=()=>{page=0;renderAudit()};$('find').oninput=()=>{page=0;renderAudit()};

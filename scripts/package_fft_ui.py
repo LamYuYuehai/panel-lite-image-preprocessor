@@ -1,6 +1,6 @@
 """Package UI and explicitly authorized pixel/index capacity bounds."""
 from pathlib import Path, PurePosixPath
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import argparse
 import hashlib
 import io
@@ -23,6 +23,12 @@ REVIEW_GRID_CAPACITY = b"Q=np.mgrid[-512:513,-512:513].reshape(2,-1).T"
 REVIEW_GUARD_BASELINE = b"abs(Q).max()>=60"
 REVIEW_GUARD_CAPACITY = b"abs(Q).max()>=512"
 OVERLAY = ("index.html", "ui.css", "ui.js", "worker.js", "prepare.py", "review.py")
+VENDORS = {
+    "vendor/three.module.js": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+    "vendor/OrbitControls.js": "80efaadea4f8a636a65fb0bd08bfef62f3d93a0bb94e2e7500f23176c5c07f4e",
+    "vendor/THREE-LICENSE.txt": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+}
+ADDITIONS = ("surface-view.js", *VENDORS)
 
 
 def digest(data):
@@ -48,6 +54,9 @@ def verify(z):
             raw = raw.replace(REVIEW_GUARD_CAPACITY, REVIEW_GUARD_BASELINE)
         if digest(raw) != expected:
             raise ValueError("Frozen algorithm changed: " + name)
+    for name, expected in VENDORS.items():
+        if name in names and digest(z.read(name)) != expected:
+            raise ValueError("Unexpected plotting library bytes: " + name)
     if z.testzip() is not None:
         raise ValueError("Archive CRC failure")
 
@@ -59,13 +68,19 @@ def package(preview=None):
     with ZipFile(io.BytesIO(old)) as z, ZipFile(output, "w") as result:
         verify(z)
         for entry in z.infolist():
-            raw = (ROOT / "imprint-fft-ui" / entry.filename).read_bytes() if entry.filename in OVERLAY else z.read(entry)
+            raw = (ROOT / "imprint-fft-ui" / entry.filename).read_bytes() if entry.filename in (*OVERLAY, *ADDITIONS) else z.read(entry)
             result.writestr(entry, raw)
+        for name in ADDITIONS:
+            if name not in z.namelist():
+                info = ZipInfo(name, date_time=(2026, 12, 19, 0, 0, 0))
+                info.compress_type = ZIP_DEFLATED
+                info.external_attr = 0o100644 << 16
+                result.writestr(info, (ROOT / "imprint-fft-ui" / name).read_bytes())
     new = output.getvalue()
     with ZipFile(io.BytesIO(new)) as after, ZipFile(io.BytesIO(old)) as before:
         verify(after)
-        changed = [n for n in after.namelist() if after.read(n) != before.read(n)]
-        if set(changed) - set(OVERLAY):
+        changed = [n for n in after.namelist() if n not in before.namelist() or after.read(n) != before.read(n)]
+        if set(changed) - set((*OVERLAY, *ADDITIONS)):
             raise ValueError("Unexpected changes outside interface overlay")
         if preview:
             destination = preview.resolve()

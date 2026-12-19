@@ -74,12 +74,15 @@ async function main(){
  console.log(JSON.stringify({stage:'selected',cfg}));
  await page.locator('#confirmRegion').click();
  await page.waitForFunction(()=>images.wave||(!busy&&document.getElementById('message').textContent),{},{timeout:180000});
- assert.equal(await page.evaluate(()=>!!images.wave),true,'FFT must be emitted');
+ assert.equal(await page.evaluate(()=>!!images.wave),true,'FFT must be emitted: '+await page.locator('#message').textContent());
  const fftArrivedBeforeResult=await page.evaluate(()=>!result);
  await page.waitForFunction(()=>!busy,{},{timeout:180000});
  const status=await page.evaluate(()=>({complete:!!result,message:document.getElementById('message').textContent,records:records.length}));
  console.log(JSON.stringify({stage:'analyzed',...status}));
  assert.equal(status.complete,true,status.message);
+ await page.waitForFunction(()=>surfaceData||surfaceErrorText,{},{timeout:90000});assert.equal(await page.evaluate(()=>!!surfaceData),true,await page.locator('#surfaceStatus').textContent());
+ await page.waitForFunction(()=>surfaceView?.rigs.length===4||surfaceErrorText,{},{timeout:90000});assert.equal(await page.evaluate(()=>surfaceView?.rigs.length),4,await page.locator('#surfaceStatus').textContent());
+ const numericalProof=await page.evaluate(()=>({normalization:surfaceData.normalization,notQuantized:surfaceData.points[0].wave.some(v=>Math.abs(v*500-Math.round(v*500))>.01),shape:surfaceData.points.map(p=>[p.width,p.height]),data:surfaceData}));assert.equal(numericalProof.normalization,'global_max');assert.equal(numericalProof.notQuantized,true,'3D data must retain numeric precision beyond the display PNG');
  const payload=await page.evaluate(()=>result),stats=await page.evaluate(()=>reportStats()),hdSize=await page.evaluate(()=>[images.hd.width,images.hd.height]);
  const mappingError=await page.evaluate(()=>{const cfg=config(),hd=hdConfig,[sx,sy]=defectScale(),map=(m,x,y)=>{const z=m[2][0]*x+m[2][1]*y+m[2][2];return m.slice(0,2).map(r=>(r[0]*x+r[1]*y+r[2])/z)};return Math.max(...records.map(r=>{const a=map(cfg.matrix,+r.fit_x,+r.fit_y),b=map(hd.matrix,+r.fit_x*sx,+r.fit_y*sy);return Math.hypot(a[0]-b[0],a[1]-b[1])}))});assert.ok(mappingError<1e-6,'Detection markers must map to the same source pixels on the full-resolution image');
  const cpuMatch=await page.evaluate(async()=>{const im=await createImageBitmap(await cpuRectify(hdConfig,token)),c=new OffscreenCanvas(im.width,im.height),g=c.getContext('2d');g.drawImage(im,0,0);const a=g.getImageData(0,0,im.width,im.height).data;g.drawImage(images.hd,0,0);const b=g.getImageData(0,0,im.width,im.height).data;let difference=0;for(let y=20;y<im.height-20;y+=31)for(let x=20;x<im.width-20;x+=29)for(let ch=0;ch<3;ch++)difference=Math.max(difference,Math.abs(a[(y*im.width+x)*4+ch]-b[(y*im.width+x)*4+ch]));im.close();return difference});assert.ok(cpuMatch<=3,'GPU and CPU rectification should agree at sampled source positions');
@@ -98,11 +101,15 @@ async function main(){
  assert.deepEqual(payload.stage,baseline.stage);assert.deepEqual(payload.centers,baseline.centers);assert.deepEqual(payload.edges,baseline.edges);
  async function download(id,name){const event=page.waitForEvent('download');await page.locator('#'+id).click();const d=await event;await d.saveAs(path.join(out,name));return fs.readFile(path.join(out,name))}
  const wave=await download('downloadWave','wave.png');assert.equal(wave.readUInt32BE(16),cfg.out[0]);assert.equal(wave.readUInt32BE(20),cfg.out[1]);
- const map=await download('downloadDefects','defects.png');assert.equal(map.readUInt32BE(16),hdSize[0]);assert.equal(map.readUInt32BE(20),hdSize[1]+Math.max(52,Math.ceil(hdSize[0]*.035)));
+ const map=await download('downloadDefects','defects.png');assert.equal(map.readUInt32BE(16),hdSize[0]);assert.equal(map.readUInt32BE(20),hdSize[1]+2*Math.max(52,Math.ceil(hdSize[0]*.035)));
  const hd=await download('downloadHDResults','rectified-hd.png');assert.equal(hd.readUInt32BE(16),hdSize[0]);assert.equal(hd.readUInt32BE(20),hdSize[1]);
- const report=String(await download('downloadReport','report.html'));assert.ok(report.includes('2672'));assert.ok(report.includes('Synthetic &lt;panel&gt;.png'));assert.equal((report.match(/data:image\/png;base64,/g)||[]).length,2);assert.ok(!/<script\b/i.test(report));
+ const response=await download('downloadResponse','response.png');assert.equal(response.readUInt32BE(16),cfg.out[0]);assert.equal(response.readUInt32BE(20),cfg.out[1]);
+ const pure=await download('downloadPure','pure-topology.png');assert.equal(pure.readUInt32BE(16),hdSize[0]);
+ const surfaces=await download('downloadSurfaces','local-3D.png');assert.equal(surfaces.readUInt32BE(16),2048);assert.equal(surfaces.readUInt32BE(20),1440);
+ const numericCSV=String(await download('downloadSurfaceCSV','local-values.csv'));assert.ok(numericCSV.includes('normalized_response'));
+ const report=String(await download('downloadReport','report.html'));assert.ok(report.includes('2672'));assert.ok(report.includes('Synthetic &lt;panel&gt;.png'));assert.equal((report.match(/data:image\/png;base64,/g)||[]).length,5);assert.ok(!/<script\b/i.test(report));
  const csv=String(await download('downloadCSV','JetAudit.csv'));assert.equal(csv.replace(/^\ufeff/,''),payload.tables.JetAudit.replace(/^\ufeff/,''));
- const saved=JSON.parse(String(await download('saveSession','session.json')));assert.equal(saved.version,'fft-1');assert.deepEqual(saved.cfg,cfg);assert.deepEqual(saved.metadata.highResolution.config.out,hdSize);
+ const saved=JSON.parse(String(await download('saveSession','session.json')));assert.equal(saved.version,'fft-1');assert.deepEqual(saved.cfg,cfg);assert.deepEqual(saved.metadata.highResolution.config.out,hdSize);assert.deepEqual(saved.metadata.diagnostics,numericalProof.data);
  await page.reload();await page.locator('#sessionFile').setInputFiles({name:'hd-session.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(saved))});await page.waitForFunction(()=>!!result);assert.deepEqual(await page.evaluate(()=>[images.hd.width,images.hd.height]),hdSize);
  for(const lang of ['en','ja','zh']){await page.locator('#lang').selectOption(lang);assert.equal(await page.evaluate(()=>result.tables.JetAudit),payload.tables.JetAudit)}
  const legacy={...saved};delete legacy.metadata;
@@ -120,6 +127,7 @@ async function main(){
  const blank=Buffer.from(await page.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#777';g.fillRect(0,0,512,512);return c.toDataURL().split(',')[1]}),'base64');
  await page.locator('#photo').setInputFiles({name:'blank.png',mimeType:'image/png',buffer:blank});await page.waitForFunction(()=>photoName==='blank.png');await page.locator('#full').click();await page.locator('#run').click();await page.waitForFunction(()=>!busy,{},{timeout:180000});
  assert.equal(await page.evaluate(()=>!!images.wave),true,'FFT survives insufficient grid evidence');assert.equal(await page.evaluate(()=>result),null);assert.equal(await page.locator('#downloadWave').isEnabled(),true);assert.equal(await page.locator('#downloadReport').isDisabled(),true);assert.equal(await page.locator('#results').isVisible(),true);
+ assert.equal(await page.locator('#pureCanvas').isVisible(),false);assert.equal(await page.locator('#downloadPure').isDisabled(),true);assert.match(await page.locator('#pureEmpty').textContent(),/无法建立可靠/);
  await page.screenshot({path:path.join(out,'06-incomplete.png'),fullPage:true});
  assert.deepEqual(network,[],'No external or photo-upload requests');assert.deepEqual(errors,[]);
  const summary={status:'passed',fixture:'generated synthetic honeycomb; no real photos or labels',records:stats.n,counts:stats.counts,qualityGatesPassed:stats.allPassed,fftArrivedBeforeResult,rawAuditParity:['SecondPass','ThirdPass','FourthPass','JetAudit'],marksParity:true,perspectiveConfigParity:true,clockwiseCornerOrder:true,crossedClicksCorrected:true,explicitConfirmation:true,analysisCapacity:capacityBounds,largePhotoInput:[4284,5712],largeRectification:fullSize,pitchCalibrationRetainsHD:true,markerMappingErrorBelow:1e-6,cpuGpuSampleDifferenceAtMost:3,hdSessionRestore:true,downloads:['full-resolution rectified PNG','wave PNG','defect PNG','self-contained report HTML','raw CSV','fft-1 session'],legacyRestore:true,languages:['zh','en','ja'],cancel:true,partialFailure:true,mobileWidth:390,externalRequests:network.length,pageErrors:errors};

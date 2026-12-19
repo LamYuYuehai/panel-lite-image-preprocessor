@@ -1,0 +1,226 @@
+{
+  "status": "passed",
+  "baseline_algorithm_commit": "51f54014e4786f807a65a45c2ca9e7f5e6f254dd",
+  "previous_deployed_commit": "f474572a4012262a59bb98eecc37e0536d555245",
+  "archive_sha256": "ae5e388567e7203b5fd2daa8e2b19e1309080a684f28e927c3824082b896428a",
+  "archive_entries": 26,
+  "changed_archive_entries": [
+    "index.html",
+    "ui.css",
+    "ui.js",
+    "worker.js",
+    "surface-view.js",
+    "vendor/three.module.js",
+    "vendor/OrbitControls.js",
+    "vendor/THREE-LICENSE.txt"
+  ],
+  "six_python_files": "byte-identical to previous deployment; original frozen hashes verified after reversing only the three previously authorized capacity substitutions",
+  "runtime_assets": "byte-identical to previous deployment",
+  "source_and_preview_match_archive": true,
+  "deployment_staging": "passed",
+  "plotting_library": "local Three.js and OrbitControls, pinned hashes and MIT license included",
+  "new_export_assertions": [
+    "full-size blue response PNG",
+    "full-size pure topology PNG",
+    "2048x1440 four-panel numerical 3D PNG",
+    "numerical sample CSV",
+    "five embedded images in report HTML",
+    "numerical samples in private session metadata"
+  ],
+  "regression": {
+    "status": "passed",
+    "fixture": "generated synthetic honeycomb; no real photos or labels",
+    "records": 935,
+    "counts": {
+      "usual": 902,
+      "shape": 5,
+      "large": 0,
+      "small": 0,
+      "missing": 2,
+      "review": 26
+    },
+    "qualityGatesPassed": 907,
+    "fftArrivedBeforeResult": true,
+    "rawAuditParity": [
+      "SecondPass",
+      "ThirdPass",
+      "FourthPass",
+      "JetAudit"
+    ],
+    "marksParity": true,
+    "perspectiveConfigParity": true,
+    "clockwiseCornerOrder": true,
+    "crossedClicksCorrected": true,
+    "explicitConfirmation": true,
+    "analysisCapacity": {
+      "accepted": [
+        8192,
+        3906
+      ],
+      "pixelReject": true,
+      "sideReject": true
+    },
+    "largePhotoInput": [
+      4284,
+      5712
+    ],
+    "largeRectification": [
+      4201,
+      4201
+    ],
+    "pitchCalibrationRetainsHD": true,
+    "markerMappingErrorBelow": 1e-06,
+    "cpuGpuSampleDifferenceAtMost": 3,
+    "hdSessionRestore": true,
+    "downloads": [
+      "full-resolution rectified PNG",
+      "wave PNG",
+      "defect PNG",
+      "self-contained report HTML",
+      "raw CSV",
+      "fft-1 session"
+    ],
+    "legacyRestore": true,
+    "languages": [
+      "zh",
+      "en",
+      "ja"
+    ],
+    "cancel": true,
+    "partialFailure": true,
+    "mobileWidth": 390,
+    "externalRequests": 0,
+    "pageErrors": []
+  },
+  "topology": {
+    "status": "passed",
+    "fixture": "generated synthetic workflow session only",
+    "structure": {
+      "vertices": 935,
+      "edges": 1359,
+      "cells": 512,
+      "completeHexagons": 425,
+      "trivalentVertices": 851,
+      "boundaryPairs": 87,
+      "predictionError": 0.0007001029232514074,
+      "supported": 484,
+      "pendingEdges": 0
+    },
+    "stageFiltering": true,
+    "unresolvedToggle": true,
+    "centersToggle": true,
+    "defectToggle": true,
+    "grayscaleAndColor": true,
+    "rawTablesUnchanged": true,
+    "viewSettingsRestore": true,
+    "legacyRestore": true,
+    "invalidParentsRejected": true,
+    "PNG": {
+      "width": 494,
+      "height": 598
+    },
+    "reportEmbedding": true,
+    "mobileLanguages": [
+      "zh",
+      "en",
+      "ja"
+    ],
+    "pageErrors": [],
+    "externalRequests": 0
+  },
+  "diagnostics": {
+    "status": "passed",
+    "fixture": "synthetic images and display-only unconfirmed-region fixture",
+    "legacyNumericalRecomputeSteps": [
+      0,
+      1
+    ],
+    "classificationTablesPreserved": true,
+    "samplePointSelection": true,
+    "originalFloatPrecision": true,
+    "globalPeakNormalization": true,
+    "wavePNGConsistency": {
+      "shown": 63,
+      "expected": 63,
+      "normalization": "global_max",
+      "nonQuantized": true,
+      "shape": [
+        [
+          81,
+          81
+        ],
+        [
+          81,
+          81
+        ]
+      ]
+    },
+    "linked3DCameras": true,
+    "restoredSamplesWithoutRecompute": true,
+    "unconfirmedCells": 25,
+    "redPredictionPixels": 1221,
+    "pixelsWithoutPredictions": 391,
+    "globalFailureDoesNotFabricateGrid": true,
+    "PNG": {
+      "width": 2048,
+      "height": 1440
+    },
+    "pageErrors": [],
+    "externalRequests": 0
+  },
+  "capacity_fft_and_samples": {
+    "status": "passed",
+    "fixture": "generated dense synthetic lattice; no real photos or annotations",
+    "limits": {
+      "maxSide": 8192,
+      "maxPixels": 32000000
+    },
+    "cases": [
+      {
+        "status": "passed",
+        "completed": [
+          "prepare",
+          "signal_fft",
+          "surface_samples"
+        ],
+        "observedHeapBytes": 3427598336,
+        "samplePoints": 2,
+        "name": "fft-32MP",
+        "source": [
+          4284,
+          5712
+        ],
+        "out": [
+          8000,
+          4000
+        ],
+        "elapsedSeconds": 42.609,
+        "metrics": [
+          {
+            "step": 0,
+            "heapBytes": 108527616,
+            "time": 1797669975840
+          },
+          {
+            "step": 1,
+            "heapBytes": 3427598336,
+            "time": 1797669986664
+          },
+          {
+            "heapBytes": 3427598336,
+            "time": 1797670013299
+          },
+          {
+            "heapBytes": 3427598336,
+            "time": 1797670013402
+          }
+        ]
+      }
+    ],
+    "pageErrors": []
+  },
+  "scope": "Synthetic validation only. Red dashed edges are topology predictions unconfirmed in the photo; they do not change missing-defect decisions. No grid is fabricated without global localization.",
+  "capacity_scope": "This release rechecks 32 MP preparation, FFT and numeric sampling. Full six-stage 17.89 MP evidence is recorded in imprint-fft-capacity.json from the previous release.",
+  "privacy": "No real photos, manual labels, private sessions or image exports included in this commit.",
+  "validated_at": "2026-12-19T08:53:01.551880+00:00"
+}

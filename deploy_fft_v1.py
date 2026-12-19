@@ -6,7 +6,7 @@ import os
 from zipfile import ZipFile
 
 archive = Path(__file__).with_name("imprint-fft-v1.zip")
-sha = "420911c73de721ea83c950e5df06be831487e952208046a768dd91ed3934ecdd"
+sha = "ae5e388567e7203b5fd2daa8e2b19e1309080a684f28e927c3824082b896428a"
 if hashlib.sha256(archive.read_bytes()).hexdigest() != sha:
     raise ValueError("Imprint FFT: archive checksum mismatch")
 site = Path("_site")
@@ -23,7 +23,9 @@ with ZipFile(archive) as z:
     "version": "1.0-beta", "commit": os.environ.get("GITHUB_SHA", "local"),
     "archive_sha256": sha,
     "analysis_limits": {"max_side": 8192, "max_pixels": 32000000},
-    "capacity_overrides": ["prepare_pixel_guard", "review_index_extent"]
+    "capacity_overrides": ["prepare_pixel_guard", "review_index_extent"],
+    "diagnostic_views": ["response_heatmap", "photo_topology", "pure_topology", "local_3d"],
+    "unconfirmed_grid": "red dashed; theoretical prediction, unconfirmed in photo"
 }) + "\n", encoding="utf8")
 
 

@@ -4,3 +4,5 @@ tools/preprocessor-v29-release.json -text
 
 # Keep interface source reproducible across Windows and Linux.
 imprint-fft-ui/** text eol=lf
+# Preserve the pinned upstream library's indentation.
+imprint-fft-ui/vendor/three.module.js -whitespace

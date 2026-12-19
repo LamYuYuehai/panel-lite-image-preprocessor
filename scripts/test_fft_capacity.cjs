@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'../..'),out=path.join(root,'fft-capacity-vali
 let browser,server;
 async function main(){
  await fs.mkdir(out,{recursive:true});
- const probe="const benchPost=self.postMessage.bind(self);self.postMessage=(d,...rest)=>{const heap=typeof py==='undefined'?0:(py?._module?.HEAP8?.byteLength||0);if(d.step!==undefined||d.error||d.result)benchPost({metric:{step:d.step,error:d.error,heapBytes:heap,time:Date.now()}});if(d.result){benchPost({done:{sites:d.result.tables.JetAudit.trim().split(/\\r?\\n/).length-1,cells:d.result.stage.length,heapBytes:heap,tableBytes:Object.fromEntries(Object.entries(d.result.tables).map(([k,v])=>[k,v.length]))}})}else benchPost(d,...rest)};importScripts('worker.js?v=capacity-4');";
+ const probe="const benchPost=self.postMessage.bind(self);self.postMessage=(d,...rest)=>{const heap=typeof py==='undefined'?0:(py?._module?.HEAP8?.byteLength||0);if(d.step!==undefined||d.diagnosticStep!==undefined||d.signal||d.surface||d.error||d.result)benchPost({metric:{step:d.step??d.diagnosticStep,error:d.error,heapBytes:heap,time:Date.now()}});if(d.result){benchPost({done:{sites:d.result.tables.JetAudit.trim().split(/\\r?\\n/).length-1,cells:d.result.stage.length,heapBytes:heap,tableBytes:Object.fromEntries(Object.entries(d.result.tables).map(([k,v])=>[k,v.length]))}})}else benchPost(d,...rest)};importScripts('worker.js?v=diagnostics-6');";
  server=http.createServer(async(req,res)=>{
   try{
    const p=decodeURIComponent(new URL(req.url,'http://local').pathname);
@@ -27,7 +27,7 @@ async function main(){
   {name:'full-17.89MP',source:[4270,4190],out:[4270,4190],full:true}
  ];
  const results=[];
- for(const test of cases){
+ for(const test of cases.filter(c=>!process.env.FFT_CAPACITY_FFT_ONLY||!c.full)){
   console.log(JSON.stringify({stage:'starting',...test}));
   const result=await page.evaluate(async({base,test})=>{
    const c=document.createElement('canvas');[c.width,c.height]=test.source;const g=c.getContext('2d');g.fillStyle='#282828';g.fillRect(0,0,c.width,c.height);
@@ -48,10 +48,12 @@ async function main(){
     w.onmessage=({data:d})=>{
      if(d.metric){metrics.push(d.metric);window.benchLog({case:test.name,...d.metric})}
      if(d.error){clearTimeout(timeout);w.terminate();reject(Error(d.error))}
-     if(d.signal&&!test.full)finish({status:'passed',completed:['prepare','signal_fft'],observedHeapBytes:Math.max(...metrics.map(m=>m.heapBytes))});
+     if(d.signal&&!test.full)w.postMessage({query:'surface',requestId:1,points:[[test.out[0]/2,test.out[1]/2],[test.out[0]/2,test.out[1]*.7]]});
+     if(d.surface&&!test.full){if(d.surface.points.length!==2||d.surface.points.some(p=>p.wave.length!==p.width*p.height||!p.wave.every(Number.isFinite)))reject(Error('Invalid numeric samples'));else finish({status:'passed',completed:['prepare','signal_fft','surface_samples'],observedHeapBytes:Math.max(...metrics.map(m=>m.heapBytes)),samplePoints:d.surface.points.length})}
+     if(d.surfaceError){clearTimeout(timeout);w.terminate();reject(Error(d.surfaceError))}
      if(d.done)finish({status:'passed',completed:['prepare','signal_fft','lattice','review','reverse','jet'],...d.done});
     };
-    w.postMessage({photo,cfg});
+    w.postMessage({photo,cfg,diagnosticsOnly:!test.full});
    });
   },{base,test});
   if(test.full)assert.ok(result.sites>50000);
