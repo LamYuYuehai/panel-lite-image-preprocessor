@@ -6,7 +6,7 @@ async function initialize(){
  importScripts(base+'pyodide.js');
  py=await loadPyodide({indexURL:base});
  await py.loadPackage(['numpy','scipy','pillow']);
- codes=await Promise.all(steps.map(async name=>{const response=await fetch(name+'.py');if(!response.ok)throw Error(name);return response.text()}));
+ codes=await Promise.all(steps.map(async name=>{const response=await fetch(name+'.py?v=capacity-4');if(!response.ok)throw Error(name);return response.text()}));
  py.runPython('import numpy,scipy,scipy.signal,PIL,gc');
 }
 const ready=initialize();

@@ -1,0 +1,199 @@
+{
+  "status": "passed",
+  "baseline_algorithm_commit": "51f54014e4786f807a65a45c2ca9e7f5e6f254dd",
+  "interface_baseline_commit": "ea8a45b336ba6a45ee274654ea8ff3533f156f29",
+  "archive_sha256": "420911c73de721ea83c950e5df06be831487e952208046a768dd91ed3934ecdd",
+  "analysis_limits": {
+    "max_side": 8192,
+    "max_pixels": 32000000
+  },
+  "authorized_exceptions": [
+    "prepare.py: pixel dimensions and area guard only",
+    "review.py: axial index range and corresponding extent guard only"
+  ],
+  "other_algorithm_bytes": "identical after reversing exactly three capacity substitutions",
+  "runtime_assets": "byte-identical",
+  "unexpected_capacity_or_scoring_mutations": "rejected by packager",
+  "deployment_staging": "passed",
+  "changed_archive_entries": [
+    "index.html",
+    "prepare.py",
+    "review.py",
+    "ui.js",
+    "worker.js"
+  ],
+  "capacity_tests": {
+    "status": "passed",
+    "fixture": "generated dense synthetic lattice; no real photos or annotations",
+    "limits": {
+      "maxSide": 8192,
+      "maxPixels": 32000000
+    },
+    "cases": [
+      {
+        "status": "passed",
+        "completed": [
+          "prepare",
+          "signal_fft"
+        ],
+        "name": "fft-32MP",
+        "source": [
+          4284,
+          5712
+        ],
+        "out": [
+          8000,
+          4000
+        ],
+        "elapsedSeconds": 41.885,
+        "metrics": [
+          {
+            "step": 0,
+            "heapBytes": 108527616,
+            "time": 1797666560045
+          },
+          {
+            "step": 1,
+            "heapBytes": 3427401728,
+            "time": 1797666570197
+          }
+        ],
+        "observedHeapBytes": 3427401728
+      },
+      {
+        "status": "passed",
+        "completed": [
+          "prepare",
+          "signal_fft",
+          "lattice",
+          "review",
+          "reverse",
+          "jet"
+        ],
+        "sites": 70094,
+        "cells": 35423,
+        "heapBytes": 2249261056,
+        "tableBytes": {
+          "SecondPass": 33536,
+          "ThirdPass": 1659488,
+          "FourthPass": 42852,
+          "JetAudit": 8963687
+        },
+        "name": "full-17.89MP",
+        "source": [
+          4270,
+          4190
+        ],
+        "out": [
+          4270,
+          4190
+        ],
+        "elapsedSeconds": 161.708,
+        "metrics": [
+          {
+            "step": 0,
+            "heapBytes": 108527616,
+            "time": 1797666604657
+          },
+          {
+            "step": 1,
+            "heapBytes": 2120941568,
+            "time": 1797666611911
+          },
+          {
+            "step": 2,
+            "heapBytes": 2120941568,
+            "time": 1797666627185
+          },
+          {
+            "step": 3,
+            "heapBytes": 2120941568,
+            "time": 1797666651559
+          },
+          {
+            "step": 4,
+            "heapBytes": 2120941568,
+            "time": 1797666660165
+          },
+          {
+            "step": 5,
+            "heapBytes": 2120941568,
+            "time": 1797666664499
+          },
+          {
+            "heapBytes": 2249261056,
+            "time": 1797666759075
+          }
+        ]
+      }
+    ],
+    "pageErrors": []
+  },
+  "regression": {
+    "status": "passed",
+    "fixture": "generated synthetic honeycomb; no real photos or labels",
+    "records": 935,
+    "counts": {
+      "usual": 902,
+      "shape": 5,
+      "large": 0,
+      "small": 0,
+      "missing": 2,
+      "review": 26
+    },
+    "qualityGatesPassed": 907,
+    "fftArrivedBeforeResult": true,
+    "rawAuditParity": [
+      "SecondPass",
+      "ThirdPass",
+      "FourthPass",
+      "JetAudit"
+    ],
+    "marksParity": true,
+    "perspectiveConfigParity": true,
+    "clockwiseCornerOrder": true,
+    "crossedClicksCorrected": true,
+    "explicitConfirmation": true,
+    "analysisCapacity": {
+      "accepted": [
+        8192,
+        3906
+      ],
+      "pixelReject": true,
+      "sideReject": true
+    },
+    "largePhotoInput": [
+      4284,
+      5712
+    ],
+    "largeRectification": [
+      4201,
+      4201
+    ],
+    "pitchCalibrationRetainsHD": true,
+    "markerMappingErrorBelow": 1e-06,
+    "cpuGpuSampleDifferenceAtMost": 3,
+    "hdSessionRestore": true,
+    "downloads": [
+      "full-resolution rectified PNG",
+      "wave PNG",
+      "defect PNG",
+      "self-contained report HTML",
+      "raw CSV",
+      "fft-1 session"
+    ],
+    "legacyRestore": true,
+    "languages": [
+      "zh",
+      "en",
+      "ja"
+    ],
+    "cancel": true,
+    "partialFailure": true,
+    "mobileWidth": 390,
+    "externalRequests": 0,
+    "pageErrors": []
+  },
+  "real_photo_accuracy": "not assessed; synthetic images only; no real photos or manual labels published",
+  "validated_at": "2026-12-19T07:55:35.325010+00:00"
+}

@@ -1,4 +1,4 @@
-"""Package the interface overlay without modifying any frozen algorithm or runtime."""
+"""Package UI and explicitly authorized pixel/index capacity bounds."""
 from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 import argparse
@@ -16,7 +16,13 @@ FROZEN = {
     "reverse.py": "0e53919655e78b2842edb1d1ddef330999629699e457d79b04995a940e31d742",
     "jet.py": "01503f09b683d7fdfc1ad3c7ace8fe64048e2a3a9bbdab957bb2cd5e2b72f5db",
 }
-OVERLAY = ("index.html", "ui.css", "ui.js", "worker.js")
+PREPARE_GUARD_BASELINE = b"if not(96<=w<=2400 and 96<=h<=2400 and w*h<=2400000 and w%2==h%2==0):raise ValueError('ROI size')"
+PREPARE_GUARD_CAPACITY = b"if not(96<=w<=8192 and 96<=h<=8192 and w*h<=32000000 and w%2==h%2==0):raise ValueError('ROI size')"
+REVIEW_GRID_BASELINE = b"Q=np.mgrid[-60:61,-60:61].reshape(2,-1).T"
+REVIEW_GRID_CAPACITY = b"Q=np.mgrid[-512:513,-512:513].reshape(2,-1).T"
+REVIEW_GUARD_BASELINE = b"abs(Q).max()>=60"
+REVIEW_GUARD_CAPACITY = b"abs(Q).max()>=512"
+OVERLAY = ("index.html", "ui.css", "ui.js", "worker.js", "prepare.py", "review.py")
 
 
 def digest(data):
@@ -32,7 +38,15 @@ def verify(z):
         if p.is_absolute() or ".." in p.parts or "\\" in name or ":" in name or z.getinfo(name).is_dir():
             raise ValueError("Unsafe archive path")
     for name, expected in FROZEN.items():
-        if digest(z.read(name)) != expected:
+        raw = z.read(name)
+        if name == "prepare.py":
+            # This exact guard substitution is the entire authorized exception.
+            # Every remaining preparation byte must match the original release.
+            raw = raw.replace(PREPARE_GUARD_CAPACITY, PREPARE_GUARD_BASELINE)
+        if name == "review.py":
+            raw = raw.replace(REVIEW_GRID_CAPACITY, REVIEW_GRID_BASELINE)
+            raw = raw.replace(REVIEW_GUARD_CAPACITY, REVIEW_GUARD_BASELINE)
+        if digest(raw) != expected:
             raise ValueError("Frozen algorithm changed: " + name)
     if z.testzip() is not None:
         raise ValueError("Archive CRC failure")
@@ -71,7 +85,7 @@ def package(preview=None):
         raise ValueError("Installer checksum anchor is ambiguous")
     archive.write_bytes(new)
     installer.write_text(updated, encoding="utf-8")
-    print(json.dumps({"archive_sha256": digest(new), "frozen_algorithms_verified": len(FROZEN), "changed_entries": changed}))
+    print(json.dumps({"archive_sha256": digest(new), "unchanged_algorithm_files": 4, "prepare_and_review_math_verified": True, "capacity_bounds_only": True, "changed_entries": changed}))
 
 
 if __name__ == "__main__":

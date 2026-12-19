@@ -27,6 +27,7 @@ async function main(){
  assert.equal(await page.locator('#confirmRegion').isDisabled(),true);
  const large=Buffer.from(await page.evaluate(()=>{const c=document.createElement('canvas');c.width=4284;c.height=5712;const g=c.getContext('2d');g.fillStyle='#333';g.fillRect(0,0,c.width,c.height);for(const [color,x,y] of [['#f00',40,1200],['#0f0',4040,1200],['#00f',4040,5200],['#ff0',40,5200]]){g.fillStyle=color;g.fillRect(x,y,200,200)}return c.toDataURL().split(',')[1]}),'base64');
  await page.locator('#photo').setInputFiles({name:'synthetic-large.png',mimeType:'image/png',buffer:large});await page.waitForFunction(()=>photoName==='synthetic-large.png'&&sourceCamera.s<.5);
+ await page.locator('#pitch').fill('4');
  const largeCamera=await page.evaluate(()=>({...sourceCamera}));
  for(const [x,y] of [[40,1200],[4240,1200],[40,5400],[4240,5400]])await page.locator('#sourceCanvas').click({position:{x:largeCamera.x+x*largeCamera.s,y:largeCamera.y+y*largeCamera.s}});
  const ordered=await page.evaluate(()=>corners);assert.ok(ordered[0][0]<ordered[1][0]&&ordered[2][0]>ordered[3][0]&&ordered[0][1]<ordered[3][1],'Crossed clicks must become TL, TR, BR, BL');
@@ -58,6 +59,7 @@ async function main(){
  await page.locator('#photo').setInputFiles({name:'Synthetic <panel>.png',mimeType:'image/png',buffer:png});
  await page.waitForFunction(()=>photoName==='Synthetic <panel>.png'&&source?.width===512&&sourceCamera.s>.5);
  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+ const capacityBounds=await page.evaluate(()=>{const c={version:1,size:[source.width,source.height],out:[8192,3906],matrix:[[1,0,0],[0,1,0],[0,0,1]]};validateConfig(c);let pixelReject=false,sideReject=false;try{validateConfig({...c,out:[8192,3908]})}catch{pixelReject=true}try{validateConfig({...c,out:[8194,96]})}catch{sideReject=true}return {accepted:c.out,pixelReject,sideReject}});assert.equal(capacityBounds.pixelReject,true);assert.equal(capacityBounds.sideReject,true);
  const points=[[8,8],[503,10],[501,502],[10,501]];
  const camera=await page.evaluate(()=>({...sourceCamera}));
  for(const [x,y] of points)await page.locator('#sourceCanvas').click({position:{x:camera.x+x*camera.s,y:camera.y+y*camera.s}});
@@ -120,7 +122,7 @@ async function main(){
  assert.equal(await page.evaluate(()=>!!images.wave),true,'FFT survives insufficient grid evidence');assert.equal(await page.evaluate(()=>result),null);assert.equal(await page.locator('#downloadWave').isEnabled(),true);assert.equal(await page.locator('#downloadReport').isDisabled(),true);assert.equal(await page.locator('#results').isVisible(),true);
  await page.screenshot({path:path.join(out,'06-incomplete.png'),fullPage:true});
  assert.deepEqual(network,[],'No external or photo-upload requests');assert.deepEqual(errors,[]);
- const summary={status:'passed',fixture:'generated synthetic honeycomb; no real photos or labels',records:stats.n,counts:stats.counts,qualityGatesPassed:stats.allPassed,fftArrivedBeforeResult,rawAuditParity:['SecondPass','ThirdPass','FourthPass','JetAudit'],marksParity:true,perspectiveConfigParity:true,clockwiseCornerOrder:true,crossedClicksCorrected:true,explicitConfirmation:true,largePhotoInput:[4284,5712],largeRectification:fullSize,pitchCalibrationRetainsHD:true,markerMappingErrorBelow:1e-6,cpuGpuSampleDifferenceAtMost:3,hdSessionRestore:true,downloads:['full-resolution rectified PNG','wave PNG','defect PNG','self-contained report HTML','raw CSV','fft-1 session'],legacyRestore:true,languages:['zh','en','ja'],cancel:true,partialFailure:true,mobileWidth:390,externalRequests:network.length,pageErrors:errors};
+ const summary={status:'passed',fixture:'generated synthetic honeycomb; no real photos or labels',records:stats.n,counts:stats.counts,qualityGatesPassed:stats.allPassed,fftArrivedBeforeResult,rawAuditParity:['SecondPass','ThirdPass','FourthPass','JetAudit'],marksParity:true,perspectiveConfigParity:true,clockwiseCornerOrder:true,crossedClicksCorrected:true,explicitConfirmation:true,analysisCapacity:capacityBounds,largePhotoInput:[4284,5712],largeRectification:fullSize,pitchCalibrationRetainsHD:true,markerMappingErrorBelow:1e-6,cpuGpuSampleDifferenceAtMost:3,hdSessionRestore:true,downloads:['full-resolution rectified PNG','wave PNG','defect PNG','self-contained report HTML','raw CSV','fft-1 session'],legacyRestore:true,languages:['zh','en','ja'],cancel:true,partialFailure:true,mobileWidth:390,externalRequests:network.length,pageErrors:errors};
  await fs.writeFile(path.join(out,'summary.json'),JSON.stringify(summary,null,2));console.log(JSON.stringify(summary,null,2));
 }
 main().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{await browser?.close();server?.close()});

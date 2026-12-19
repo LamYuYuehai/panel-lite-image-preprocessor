@@ -63,7 +63,8 @@ openFirst:['请先导入照片','Open a photo first','先に画像を開いて�
 selectFour:['请在原图上依次点选四角','Select four corners on the source photo','元画像の四隅を順に選択してください'],
 invalidCorners:['四角须按左上、右上、右下、左下顺序形成凸四边形，请重选或拖动调整。','Select a convex region in order: top left, top right, bottom right, bottom left.','左上・右上・右下・左下の順で凸四角形を選択してください。'],
 invalidPitch:['胞心间距须不小于 4 px','Cell spacing must be at least 4 px','胞心間隔は4 px以上必要です'],
-roiLimit:['当前分析网格为 {w} × {h} px，超出冻结引擎范围（边长 96–2400、合计 240 万像素）。高清校正图保留原图尺度；请量取真实胞心间距后继续分析。','Analysis grid: {w} × {h} px, exceeding the frozen engine limits (96–2400 per side, 2.4 MP total). The full-resolution image keeps the source scale. Measure the actual cell spacing to continue analysis.','解析格子は{w} × {h} pxで、固定エンジンの制限（各辺96–2400、合計240万画素）を超えています。高解像度画像は元の縮尺を保持します。実際の胞心間隔を測定して続行してください。'],
+roiLimit:['当前分析网格为 {w} × {h} px，超出扩容后的范围（单边 96–8192、总量 3200 万像素）。请核对胞心间距或调整范围；高清校正图仍可独立保存。','Analysis grid: {w} × {h} px, exceeding the expanded limits (96–8192 per side, 32 MP total). Verify cell spacing or adjust the region; the full-resolution image can still be saved.','解析格子は{w} × {h} pxで、拡張後の上限（各辺96–8192、合計3200万画素）を超えています。胞心間隔や範囲を確認してください。高解像度画像は別途保存できます。'],
+capacity:['分析容量：单边 8192 px · 总量 3200 万像素','Analysis capacity: 8192 px per side · 32 MP total','解析容量：各辺8192 px · 合計3200万画素'],
 readySize:['分析网格 {w} × {h} px · 高清校正图另行保留原图尺度','Analysis grid {w} × {h} px · full-resolution rectification retains the source scale','解析格子 {w} × {h} px · 高解像度の補正画像は元の縮尺を保持'],
 invalidSetup:['校准与图片不匹配，或变换无效','Setup does not match this image or has an invalid transform','画像に校正が一致しないか、変換が無効です'],
 imageType:['请选择 JPEG 或 PNG 图片','Choose a JPEG or PNG photo','JPEGまたはPNGを選択してください'],
@@ -111,7 +112,7 @@ function localize(){
  updateControls();renderOutputs();drawSource();if(result){renderReport();renderAudit()}
 }
 function validateConfig(c,image=source){
- if(!image||c?.version!==1||String(c.size)!==[image.width,image.height].join()||c.matrix?.length!==3||!c.matrix.every(r=>Array.isArray(r)&&r.length===3&&r.every(Number.isFinite))||c.out?.length!==2||!c.out.every(n=>Number.isInteger(n)&&n>=96&&n<=2400&&n%2===0)||c.out[0]*c.out[1]>2400000)throw Error(t('invalidSetup'));
+ if(!image||c?.version!==1||String(c.size)!==[image.width,image.height].join()||c.matrix?.length!==3||!c.matrix.every(r=>Array.isArray(r)&&r.length===3&&r.every(Number.isFinite))||c.out?.length!==2||!c.out.every(n=>Number.isInteger(n)&&n>=96&&n<=8192&&n%2===0)||c.out[0]*c.out[1]>32000000)throw Error(t('invalidSetup'));
  let [[a,b,d],[e,f,g],[i,j,k]]=c.matrix;
  if(Math.abs(a*(f*k-g*j)-b*(e*k-g*i)+d*(e*j-f*i))<1e-10||!Array.isArray(c.limits||[])||(c.limits||[]).some(v=>!Array.isArray(v)||v.length!==3||!v.every(Number.isFinite)))throw Error(t('invalidSetup'));
  return c;
@@ -129,7 +130,7 @@ function config(){
  let pitch=Number($('pitch').value);
  if(!Number.isFinite(pitch)||pitch<4)throw Object.assign(Error(t('invalidPitch')),{code:'PITCH'});
  let width=Math.round(w*23.56/pitch/2)*2,height=Math.round(H*23.56/pitch/2)*2;
- if(Math.min(width,height)<96||Math.max(width,height)>2400||width*height>2400000)throw Object.assign(Error(t('roiLimit',{w:width,h:height})),{code:'ROI_SIZE'});
+ if(Math.min(width,height)<96||Math.max(width,height)>8192||width*height>32000000)throw Object.assign(Error(t('roiLimit',{w:width,h:height})),{code:'ROI_SIZE'});
  let matrix=[[a-x+g*a,e-x+h*e,x],[b-y+g*b,f-y+h*f,y],[g,h,1]].map(([u,v,t])=>[u/(width-1),v/(height-1),t]);
  return validateConfig({version:1,size:[source.width,source.height],out:[width,height],matrix});
 }
@@ -346,7 +347,7 @@ async function runAnalysis(){
   timer=setInterval(()=>{$('elapsed').textContent=((performance.now()-started)/1000).toFixed(1)+' s'},250);
   if(!images.hd)await makeHighResolution(display,id);if(id!==token||!busy)return;
   if(error){finish();message(error.message);$('selectionNotice').scrollIntoView({behavior:'smooth',block:'nearest'});if(!$('calibrateRegion').hidden)$('calibrateRegion').focus();return}
-  worker?.terminate();worker=new Worker('worker.js?v=corners-3');let queue=Promise.resolve();
+  worker?.terminate();worker=new Worker('worker.js?v=capacity-4');let queue=Promise.resolve();
   worker.onmessage=({data})=>{queue=queue.then(()=>handleMessage(data,id)).catch(e=>{if(id===token){worker?.terminate();worker=null;retainPartial(t('failed')+' · '+e.message)}})};
   worker.onerror=e=>{if(id===token){worker?.terminate();worker=null;retainPartial(t('failed')+' · '+e.message)}};
   progress(-1);updateControls();
