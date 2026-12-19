@@ -6,7 +6,7 @@ import os
 from zipfile import ZipFile
 
 archive = Path(__file__).with_name("imprint-fft-v1.zip")
-sha = "ce33e2b2aa3c4338fdf36a06b2771584c8651f42bac05a11ffa9ea22f846856e"
+sha = "bb621fc2631730834953e27dd96ddeb55b7d2a2584f269d9444bce5a23b47c0e"
 if hashlib.sha256(archive.read_bytes()).hexdigest() != sha:
     raise ValueError("Imprint FFT: archive checksum mismatch")
 site = Path("_site")

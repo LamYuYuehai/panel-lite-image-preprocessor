@@ -2,7 +2,11 @@
 
 The V1.0 Beta engine remains frozen at commit 51f54014e4786f807a65a45c2ca9e7f5e6f254dd. This folder contains only the four browser interface files that overlay the frozen application ZIP.
 
-Open a photo, select the four corners clockwise from top left, optionally refine the existing cell-spacing calibration, and select **Generate three outputs**. There is no separate preview confirmation step. The original homography and scale calculation are preserved.
+Open a photo, select the four corners clockwise from top left, optionally refine the existing cell-spacing calibration, and select **Confirm region & analyze**. The original analysis homography and scale calculation are preserved.
+
+The image toolbar now has an explicit **Confirm region & analyze** button. Numbered corner labels remain visible in the order top left, top right, bottom right, bottom left, and four selected points are ordered clockwise to prevent crossed edges. An out-of-range analysis grid shows an actionable spacing-calibration guide; the confirm button is not silently disabled.
+
+Full-resolution rectification is a separate presentation stage in ui.js, using the source-scale homography with a WebGL renderer and a CPU fallback. A 4K region stays 4K even when its calibrated analysis grid is smaller. The unchanged Python engine still runs at its original calibrated scale and pixel limits. Detection markers and measured edges map back to the full-resolution color image. Full-resolution PNGs and optional private session metadata retain this image; legacy four-picture fft-1 sessions still load. No real photo or manual annotation belongs in this repository.
 
 Outputs:
 - FFT-filtered spatial waveform, with peak-response and rectified-image views.

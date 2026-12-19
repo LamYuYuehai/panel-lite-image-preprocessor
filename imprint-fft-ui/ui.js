@@ -11,7 +11,15 @@ sourceTitle:['图片与检测范围','Photo & inspection region','画像と検�
 openPhoto:['选择一张照片','Choose a photo','画像を選択'],dropHint:['或将照片拖到此处','or drop a photo here','またはドラッグして追加'],
 cornerTitle:['依次点选四角','Select four corners in order','四隅を順に選択'],
 cornerHint:['左上 → 右上 → 右下 → 左下。已选 {n}/4，选完可拖动微调。','Top left → top right → bottom right → bottom left. {n}/4 selected; drag to refine.','左上 → 右上 → 右下 → 左下。{n}/4 選択済。ドラッグで調整できます。'],
-cornerDone:['范围已选好，可拖动四角微调，然后生成结果。','Region ready. Drag corners to refine, then generate outputs.','範囲を選択しました。四隅を調整して結果を生成できます。'],
+cornerDone:['四角已选好。点击图片上方“确认范围并分析”继续。','Four corners selected. Use Confirm region & analyze above the image.','四隅を選択しました。画像上部の「範囲を確定して解析」で続行します。'],
+cornerSequence:['左上 → 右上 → 右下 → 左下','Top left → top right → bottom right → bottom left','左上 → 右上 → 右下 → 左下'],
+topLeft:['1 左上 ↖','1 Top left','1 左上 ↖'],topRight:['2 右上 ↗','2 Top right','2 右上 ↗'],bottomRight:['3 右下 ↘','3 Bottom right','3 右下 ↘'],bottomLeft:['4 左下 ↙','4 Bottom left','4 左下 ↙'],
+regionReady:['范围已就绪','Region ready','範囲の準備完了'],regionNeedsSetup:['范围已选好，请先校准间距或调整四角','Region selected; calibrate spacing or adjust corners','範囲を選択済みです。間隔の校正または四隅の調整が必要です'],
+calibrateNext:['放大并量取胞心间距','Zoom in & measure spacing','拡大して胞心間隔を測定'],
+hdTitle:['高清透视校正图','Full-resolution rectified image','高解像度の透視補正画像'],hdPreview:['查看高清校正图','View full resolution','高解像度で確認'],saveHD:['保存高清校正图 ↓','Save full-resolution PNG ↓','高解像度PNGを保存 ↓'],
+hdGenerating:['正在生成原图尺度的高清校正图','Generating a source-scale rectified image','元画像の縮尺で高解像度画像を生成中'],
+hdNote:['高清校正图 {w} × {h} px；检测使用单独的标定尺度，标记映射回高清图。','Full-resolution image: {w} × {h} px. Detection uses a separate calibrated scale; markers map back to the full-resolution image.','高解像度画像は{w} × {h} pxです。検査は別の校正済み縮尺で行い、結果を高解像度画像に重ねます。'],
+hdLimit:['此透视范围超过浏览器的 3200 万像素图像容量，请调整四角比例。','This perspective region exceeds the browser image budget of 32 MP. Adjust the corner geometry.','透視範囲がブラウザーの3200万画素の画像容量を超えています。四隅の配置を調整してください。'],
 imported:['使用已导入的透视校准。重选四角可重新设置范围。','Using imported calibration. Reselect corners to change the region.','読込済みの透視校正を使用中。四隅を再選択して範囲を変更できます。'],
 measureHint:['依次点击两个相邻胞心，测量中心间距。','Click two adjacent cell centers to measure their spacing.','隣接する胞心を2点クリックして間隔を測定します。'],
 redraw:['重选四角','Reselect corners','四隅を再選択'],full:['使用全图','Use full image','画像全体'],
@@ -19,7 +27,7 @@ pitch:['相邻胞心间距','Adjacent cell spacing','隣接胞心の間隔'],mea
 pitchHint:['默认沿用 23.56 px 标定。拍摄尺度不同，请量取胞心间距；这不是印记直径。','Default calibration: 23.56 px. Measure adjacent centers when photo scale differs; this is not the mark diameter.','既定の校正値は23.56 pxです。撮影倍率が異なる場合は胞心間隔を測定してください。直径ではありません。'],
 advanced:['透视与校准设置','Perspective & calibration','透視と校正の設定'],aspect:['校正后比例','Rectified aspect','補正後の比率'],keepAspect:['保持宽高比','Keep aspect','比率を保持'],square:['正方形','Square','正方形'],
 loadSetup:['读取校准','Load setup','校正を読込'],saveSetup:['保存校准','Save setup','校正を保存'],
-run:['生成三份结果','Generate three outputs','3つの結果を生成'],
+run:['确认范围并分析','Confirm region & analyze','範囲を確定して解析'],
 canvasTitle:['原图 · 四角范围选择','Source · four-corner selection','元画像 · 四隅を選択'],
 empty:['从一张照片开始','Start with a photo','画像を開いて開始'],emptyHint:['四角选区会自动进行透视校正','The four-corner region is perspective-corrected automatically','四隅で指定した範囲を自動的に透視補正します'],
 canvasHelp:['单击选角 · 拖动平移 · 滚轮缩放','Click to select · drag to pan · scroll to zoom','クリックで選択 · ドラッグで移動 · ホイールで拡大'],
@@ -55,8 +63,8 @@ openFirst:['请先导入照片','Open a photo first','先に画像を開いて�
 selectFour:['请在原图上依次点选四角','Select four corners on the source photo','元画像の四隅を順に選択してください'],
 invalidCorners:['四角须按左上、右上、右下、左下顺序形成凸四边形，请重选或拖动调整。','Select a convex region in order: top left, top right, bottom right, bottom left.','左上・右上・右下・左下の順で凸四角形を選択してください。'],
 invalidPitch:['胞心间距须不小于 4 px','Cell spacing must be at least 4 px','胞心間隔は4 px以上必要です'],
-roiLimit:['校正后范围为 {w} × {h} px，超出引擎范围（边长 96–2400，最多 240 万像素）。请缩小选区或核对胞心间距。','Rectified region: {w} × {h} px. Engine limits: 96–2400 per side, 2.4 MP total. Reduce the region or verify spacing.','補正後は{w} × {h} pxです。各辺96–2400、合計240万画素の範囲に収まるよう範囲や間隔を調整してください。'],
-readySize:['校正输出 {w} × {h} px · 一次运行全部检测','Rectified output {w} × {h} px · all stages run together','補正出力 {w} × {h} px · 全検査を一括実行'],
+roiLimit:['当前分析网格为 {w} × {h} px，超出冻结引擎范围（边长 96–2400、合计 240 万像素）。高清校正图保留原图尺度；请量取真实胞心间距后继续分析。','Analysis grid: {w} × {h} px, exceeding the frozen engine limits (96–2400 per side, 2.4 MP total). The full-resolution image keeps the source scale. Measure the actual cell spacing to continue analysis.','解析格子は{w} × {h} pxで、固定エンジンの制限（各辺96–2400、合計240万画素）を超えています。高解像度画像は元の縮尺を保持します。実際の胞心間隔を測定して続行してください。'],
+readySize:['分析网格 {w} × {h} px · 高清校正图另行保留原图尺度','Analysis grid {w} × {h} px · full-resolution rectification retains the source scale','解析格子 {w} × {h} px · 高解像度の補正画像は元の縮尺を保持'],
 invalidSetup:['校准与图片不匹配，或变换无效','Setup does not match this image or has an invalid transform','画像に校正が一致しないか、変換が無効です'],
 imageType:['请选择 JPEG 或 PNG 图片','Choose a JPEG or PNG photo','JPEGまたはPNGを選択してください'],
 imageLarge:['图片超过 3200 万像素，请缩小原图','Image exceeds 32 MP; resize the source photo','画像が3200万画素を超えています。縮小してください'],
@@ -83,10 +91,16 @@ const states=['usual','shape','large','small','missing','review'];
 const colors={usual:'#35c7a2',shape:'#e868ad',large:'#f6be4f',small:'#b092f1',missing:'#f06464',review:'#7eaeeb'};
 const gateNames={geometry:'geometry',arc:'arcGate',peak:'peak',slope:'slope',offset:'offset',context:'context'};
 let source=null,photo=null,photoName='',corners=[],imported=null,measurePoints=null,result=null,records=[],images={},urls={},busy=false,worker=null,token=0,timer=null,started=0,analysisTime='',selected=-1,page=0,currentStep=-1;
-let sourceCamera={s:1,x:0,y:0},sourceDrag=null,zoomCamera={s:1,x:0,y:0},zoomDrag=null,zoomKind='wave';
+let sourceCamera={s:1,x:0,y:0},sourceDrag=null,zoomCamera={s:1,x:0,y:0},zoomDrag=null,zoomKind='wave',hdConfig=null;
 const sourceCanvas=$('sourceCanvas'),sourceContext=sourceCanvas.getContext('2d');
 const message=(text='')=>{$('message').textContent=text;$('message').hidden=!text};
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function clockwiseCorners(points){
+ const center=points.reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0]);
+ const sorted=points.slice().sort((a,b)=>Math.atan2(a[1]-center[1],a[0]-center[0])-Math.atan2(b[1]-center[1],b[0]-center[0]));
+ const start=sorted.reduce((best,p,i)=>p[0]+p[1]<sorted[best][0]+sorted[best][1]?i:best,0);
+ return [...sorted.slice(start),...sorted.slice(0,start)];
+}
 const finite=v=>String(v??'').trim()!==''&&Number.isFinite(Number(v));
 const radius=v=>finite(v)?Number(v).toFixed(2):t('na');
 const percentage=(n,d)=>d?(100*n/d).toFixed(1)+'%':'—';
@@ -113,9 +127,9 @@ function config(){
  let w=(distance(corners[0],corners[1])+distance(corners[3],corners[2]))/2+1,H=(distance(corners[0],corners[3])+distance(corners[1],corners[2]))/2+1;
  if($('aspect').value==='square')w=H=(w+H)/2;
  let pitch=Number($('pitch').value);
- if(!Number.isFinite(pitch)||pitch<4)throw Error(t('invalidPitch'));
+ if(!Number.isFinite(pitch)||pitch<4)throw Object.assign(Error(t('invalidPitch')),{code:'PITCH'});
  let width=Math.round(w*23.56/pitch/2)*2,height=Math.round(H*23.56/pitch/2)*2;
- if(Math.min(width,height)<96||Math.max(width,height)>2400||width*height>2400000)throw Error(t('roiLimit',{w:width,h:height}));
+ if(Math.min(width,height)<96||Math.max(width,height)>2400||width*height>2400000)throw Object.assign(Error(t('roiLimit',{w:width,h:height})),{code:'ROI_SIZE'});
  let matrix=[[a-x+g*a,e-x+h*e,x],[b-y+g*b,f-y+h*f,y],[g,h,1]].map(([u,v,t])=>[u/(width-1),v/(height-1),t]);
  return validateConfig({version:1,size:[source.width,source.height],out:[width,height],matrix});
 }
@@ -127,18 +141,29 @@ function updateControls(){
  for(const id of ['photo','change','redraw','full','measure','pitch','aspect','setupFile','loadSetup','sessionFile','restore','undoCorner'])$(id).disabled=busy||(!source&&!['photo','change','sessionFile','restore'].includes(id));
  $('aspect').disabled=busy||!!imported;$('pitch').disabled=busy||!!imported;$('measure').disabled=busy||!source||!!imported;
  $('saveSetup').disabled=busy||!source;
- let ready=false;
- try{let c=config();$('sizeHint').textContent=t('readySize',{w:c.out[0],h:c.out[1]});ready=true}catch(e){$('sizeHint').textContent=source&&corners.length===4?e.message:''}
- $('run').disabled=busy||!ready||measurePoints!==null;
+ let ready=false,error='',needsCalibration=false;
+ const hasRegion=!!source&&(corners.length===4||!!imported);
+ try{let c=config();$('sizeHint').textContent=t('readySize',{w:c.out[0],h:c.out[1]});ready=true}catch(e){error=e.message;needsCalibration=['ROI_SIZE','PITCH'].includes(e.code);$('sizeHint').textContent=hasRegion?error:''}
+ $('run').disabled=$('confirmRegion').disabled=busy||!hasRegion||measurePoints!==null;
+ $('selectionNotice').hidden=!hasRegion;
+ $('selectionNotice').classList.toggle('needs-setup',!ready&&!measurePoints);
+ $('regionStatus').textContent=t(measurePoints?'measureHint':ready?'regionReady':'regionNeedsSetup');
+ $('regionReason').textContent=measurePoints?'':error||(images.hd?t('hdNote',{w:images.hd.width,h:images.hd.height}):t('cornerDone'));
+ $('calibrateRegion').hidden=!needsCalibration||busy||!!measurePoints;
+ $('hdActions').hidden=!images.hd;
+ $('hdDimensions').textContent=images.hd?images.hd.width+' × '+images.hd.height+' px':'';
+ $('downloadHDResults').disabled=!images.hd;
+ document.querySelectorAll('.corner-order span').forEach((n,i)=>n.classList.toggle('current',!imported&&!measurePoints&&corners.length<4&&i===corners.length));
  $('undoCorner').disabled=busy||!corners.length;
  $('step1').className=source?'done':'active';$('step2').className=source?(result?'done':'active'):'';$('step3').className=result?'active':'';
  $('saveSession').disabled=!result||busy;
  $('setupInfo').textContent=imported?t('setupLoaded'):'';
 }
-function clearResults(){
+function clearResults(preserveHD=false){
  result=null;records=[];selected=-1;page=0;analysisTime='';
- for(const im of Object.values(images))im?.close?.();images={};
- for(const u of Object.values(urls))URL.revokeObjectURL(u);urls={};
+ const hd=preserveHD?images.hd:null,hdURL=preserveHD?urls.hd:null;
+ for(const [name,im] of Object.entries(images))if(name!=='hd'||!preserveHD)im?.close?.();images=hd?{hd}:{};if(!hd)hdConfig=null;
+ for(const [name,u] of Object.entries(urls))if(name!=='hd'||!preserveHD)URL.revokeObjectURL(u);urls=hdURL?{hd:hdURL}:{};
  $('results').hidden=true;$('auditCard').hidden=true;$('sourcePanel').classList.remove('compact');$('siteDetail').hidden=true;
  $('waveImage').hidden=true;$('defectCanvas').hidden=true;$('waveEmpty').hidden=false;$('defectEmpty').hidden=false;
  $('downloadWave').disabled=$('downloadDefects').disabled=$('downloadReport').disabled=true;
@@ -156,10 +181,14 @@ async function openPhoto(file){
   const converted=await canvas.convertToBlob();
   if(id!==token){bitmap.close();return}
   source?.close?.();source=bitmap;photo=converted;photoName=file.name;imported=null;corners=[];measurePoints=null;$('pitch').value=23.56;
-  clearResults();requestAnimationFrame(resizeSource);
+  clearResults();requestAnimationFrame(()=>{resizeSource();fitSource()});
  }catch(e){bitmap?.close?.();message(e.message)}
 }
-function resizeSource(){const rect=$('sourceView').getBoundingClientRect();sourceCanvas.width=Math.round(rect.width);sourceCanvas.height=Math.round(rect.height);fitSource()}
+function resizeSource(){
+ const rect=$('sourceView').getBoundingClientRect(),oldWidth=sourceCanvas.width,oldHeight=sourceCanvas.height;
+ sourceCanvas.width=Math.round(rect.width);sourceCanvas.height=Math.round(rect.height);
+ if(source&&oldWidth&&oldHeight){sourceCamera.x+=(sourceCanvas.width-oldWidth)/2;sourceCamera.y+=(sourceCanvas.height-oldHeight)/2;drawSource()}else fitSource();
+}
 function fitSource(){if(source){sourceCamera.s=Math.min(sourceCanvas.width/source.width,sourceCanvas.height/source.height)*.91;sourceCamera.x=(sourceCanvas.width-source.width*sourceCamera.s)/2;sourceCamera.y=(sourceCanvas.height-source.height*sourceCamera.s)/2}drawSource()}
 function drawSource(){
  const c=sourceContext,{s,x,y}=sourceCamera;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,sourceCanvas.width,sourceCanvas.height);if(!source)return;
@@ -185,15 +214,79 @@ sourceCanvas.onpointermove=e=>{
  else{sourceCamera.x=d.ox+e.clientX-d.x;sourceCamera.y=d.oy+e.clientY-d.y}drawSource();
 };
 sourceCanvas.onpointerup=e=>{
- const d=sourceDrag;sourceDrag=null;if(!d||d.moved||busy||d.button!==0)return;
+ const d=sourceDrag;sourceDrag=null;if(!d||busy||d.button!==0)return;
+ if(d.moved){if(d.handle>=0&&corners.length===4){corners=clockwiseCorners(corners);updateControls();drawSource()}return}
  let p=sourcePoint(e);if(p[0]<0||p[1]<0||p[0]>source.width-1||p[1]>source.height-1)return;
- if(measurePoints){measurePoints.push(p);if(measurePoints.length===2){$('pitch').value=distance(...measurePoints).toFixed(3);measurePoints=null;clearResults()}}
- else if(!imported&&corners.length<4){corners.push(p);updateControls()}drawSource();updateControls();
+ if(measurePoints){measurePoints.push(p);if(measurePoints.length===2){$('pitch').value=distance(...measurePoints).toFixed(3);measurePoints=null;clearResults(true);fitSource()}}
+ else if(!imported&&corners.length<4){corners.push(p);if(corners.length===4)corners=clockwiseCorners(corners);updateControls()}drawSource();updateControls();
 };
 sourceCanvas.onpointercancel=()=>sourceDrag=null;
 
+// Presentation-only rectification. Detection continues to use config() and the
+// six unchanged Python sources at their original calibrated analysis scale.
+function fullResolutionConfig(){
+ if(!source)throw Error(t('openFirst'));
+ if(imported){
+  const c=validateConfig(imported),m=c.matrix;
+  const pts=[[0,0],[c.out[0]-1,0],[c.out[0]-1,c.out[1]-1],[0,c.out[1]-1]].map(([x,y])=>{const z=m[2][0]*x+m[2][1]*y+m[2][2];return m.slice(0,2).map(r=>(r[0]*x+r[1]*y+r[2])/z)});
+  const w=(distance(pts[0],pts[1])+distance(pts[3],pts[2]))/2+1,h=(distance(pts[0],pts[3])+distance(pts[1],pts[2]))/2+1,scale=Math.sqrt(w*h/(c.out[0]*c.out[1]));
+  const width=Math.max(2,Math.round(c.out[0]*scale)),height=Math.max(2,Math.round(c.out[1]*scale));
+  return checkDisplayConfig({...c,out:[width,height],matrix:m.map(r=>[r[0]*(c.out[0]-1)/(width-1),r[1]*(c.out[1]-1)/(height-1),r[2]])});
+ }
+ if(corners.length!==4)throw Error(t('selectFour'));
+ for(let n=0;n<4;n++){let [u,v]=corners[n],[l,m]=corners[(n+1)%4],[r,s]=corners[(n+2)%4];if((l-u)*(s-m)-(m-v)*(r-l)<=1)throw Error(t('invalidCorners'))}
+ const [[x,y],[a,b],[c,d],[e,f]]=corners,i=a-c,j=e-c,k=b-d,l=f-d,p=x-a+c-e,q=y-b+d-f,g=(p*l-q*j)/(i*l-j*k),h=(q*i-p*k)/(i*l-j*k);
+ let w=(distance(corners[0],corners[1])+distance(corners[3],corners[2]))/2+1,H=(distance(corners[0],corners[3])+distance(corners[1],corners[2]))/2+1;
+ if($('aspect').value==='square')w=H=(w+H)/2;
+ const width=Math.max(2,Math.round(w)),height=Math.max(2,Math.round(H));
+ return checkDisplayConfig({version:1,size:[source.width,source.height],out:[width,height],matrix:[[a-x+g*a,e-x+h*e,x],[b-y+g*b,f-y+h*f,y],[g,h,1]].map(([u,v,t])=>[u/(width-1),v/(height-1),t])});
+}
+function checkDisplayConfig(c,image=source){
+ if(!image||String(c.size)!==[image.width,image.height].join()||!Array.isArray(c.out)||c.out.length!==2||!c.out.every(n=>Number.isInteger(n)&&n>=2)||c.out[0]*c.out[1]>32000000)throw Error(t('hdLimit'));
+ if(!Array.isArray(c.matrix)||c.matrix.length!==3||!c.matrix.every(r=>Array.isArray(r)&&r.length===3&&r.every(Number.isFinite))||!Array.isArray(c.limits||[])||(c.limits||[]).some(v=>!Array.isArray(v)||v.length!==3||!v.every(Number.isFinite)))throw Error(t('invalidSetup'));
+ return c;
+}
+async function gpuRectify(cfg){
+ const [w,h]=cfg.out,canvas=new OffscreenCanvas(w,h),gl=canvas.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true});
+ if(!gl)throw Error('WebGL unavailable');
+ try{
+  const limit=gl.getParameter(gl.MAX_TEXTURE_SIZE),viewport=gl.getParameter(gl.MAX_VIEWPORT_DIMS);
+  if(Math.max(source.width,source.height)>limit||w>viewport[0]||h>viewport[1])throw Error('Texture limit');
+  const shader=(type,text)=>{const s=gl.createShader(type);gl.shaderSource(s,text);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s};
+  const masks=(cfg.limits||[]).map(v=>'if(dot(vec3(p,1.0),vec3('+v.map(n=>Number(n).toExponential(12)).join(',')+'))<=0.0){gl_FragColor=vec4(0.0,0.0,0.0,1.0);return;}').join('');
+  const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,'attribute vec2 position;void main(){gl_Position=vec4(position,0.0,1.0);}'));
+  gl.attachShader(program,shader(gl.FRAGMENT_SHADER,'precision highp float;uniform sampler2D photo;uniform mat3 mapping;uniform vec2 sourceSize;uniform float outputHeight;void main(){vec3 q=mapping*vec3(gl_FragCoord.x-0.5,outputHeight-gl_FragCoord.y-0.5,1.0);vec2 p=q.xy/q.z;if(p.x<0.0||p.y<0.0||p.x>sourceSize.x-1.0||p.y>sourceSize.y-1.0){gl_FragColor=vec4(0.0,0.0,0.0,1.0);return;}'+masks+'gl_FragColor=texture2D(photo,(p+0.5)/sourceSize);}'));
+  gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+  const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const pos=gl.getAttribLocation(program,'position');gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
+  const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
+  const m=cfg.matrix;gl.uniformMatrix3fv(gl.getUniformLocation(program,'mapping'),false,new Float32Array([m[0][0],m[1][0],m[2][0],m[0][1],m[1][1],m[2][1],m[0][2],m[1][2],m[2][2]]));
+  gl.uniform2f(gl.getUniformLocation(program,'sourceSize'),source.width,source.height);gl.uniform1f(gl.getUniformLocation(program,'outputHeight'),h);gl.viewport(0,0,w,h);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  if(gl.getError()!==gl.NO_ERROR)throw Error('Rectification rendering failed');
+  return await canvas.convertToBlob({type:'image/png'});
+ }finally{gl.getExtension('WEBGL_lose_context')?.loseContext()}
+}
+async function cpuRectify(cfg,id){
+ const [w,h]=cfg.out,src=new OffscreenCanvas(source.width,source.height),sc=src.getContext('2d',{willReadFrequently:true});sc.drawImage(source,0,0);
+ const input=sc.getImageData(0,0,source.width,source.height).data,sw=source.width,sh=source.height,canvas=new OffscreenCanvas(w,h),ctx=canvas.getContext('2d'),image=ctx.createImageData(w,h),out=image.data,m=cfg.matrix;
+ for(let y=0;y<h;y++){
+  for(let x=0;x<w;x++){
+   const z=m[2][0]*x+m[2][1]*y+m[2][2],sx=(m[0][0]*x+m[0][1]*y+m[0][2])/z,sy=(m[1][0]*x+m[1][1]*y+m[1][2])/z,k=(y*w+x)*4;out[k+3]=255;
+   if(!Number.isFinite(sx+sy)||sx<0||sy<0||sx>sw-1||sy>sh-1||(cfg.limits||[]).some(v=>v[0]*sx+v[1]*sy+v[2]<=0))continue;
+   const ix=Math.floor(sx),iy=Math.floor(sy),fx=sx-ix,fy=sy-iy,a=(iy*sw+ix)*4,b=(iy*sw+Math.min(ix+1,sw-1))*4,c=(Math.min(iy+1,sh-1)*sw+ix)*4,d=(Math.min(iy+1,sh-1)*sw+Math.min(ix+1,sw-1))*4;
+   for(let ch=0;ch<3;ch++)out[k+ch]=(input[a+ch]*(1-fx)+input[b+ch]*fx)*(1-fy)+(input[c+ch]*(1-fx)+input[d+ch]*fx)*fy;
+  }
+  if(y%64===0){if(id!==token)throw Error('Cancelled');await new Promise(r=>setTimeout(r,0))}
+ }
+ ctx.putImageData(image,0,0);return canvas.convertToBlob({type:'image/png'});
+}
+async function makeHighResolution(cfg,id){
+ let blob;try{blob=await gpuRectify(cfg)}catch{if(id!==token)return;blob=await cpuRectify(cfg,id)}
+ if(id!==token)return;await putImage('hd',blob,id);if(id!==token)return;hdConfig=cfg;updateControls();
+}
+
 function progress(step){
- currentStep=step;$('progressTitle').textContent=t(step<0?'init':['rectify','fft','lattice','topology','reverse','contours'][step]);
+ currentStep=step;$('progressTitle').textContent=t(step===-2?'hdGenerating':step<0?'init':['rectify','fft','lattice','topology','reverse','contours'][step]);
  $('progressNote').textContent=t(step<0?'loadingNote':'computingNote');
  $('progressFill').style.width=(step<0?3:12+step*15)+'%';
 }
@@ -243,16 +336,22 @@ async function handleMessage(d,id){
   analysisTime=new Date().toISOString();installResult(d.result);finish();message();$('results').scrollIntoView({behavior:'smooth',block:'start'});
  }
 }
-function runAnalysis(){
+async function runAnalysis(){
+ if(busy||!source)return;
+ let id;
  try{
-  const cfg=config();clearResults();measurePoints=null;busy=true;const id=++token;
-  worker?.terminate();worker=new Worker('worker.js?v=workflow-2');let queue=Promise.resolve();
+  let cfg,error;try{cfg=config()}catch(e){error=e}
+  const display=fullResolutionConfig(),reuse=images.hd&&JSON.stringify(display)===JSON.stringify(hdConfig);clearResults(!!reuse);measurePoints=null;busy=true;id=++token;
+  started=performance.now();progress(-2);$('progressPanel').hidden=false;updateControls();
+  timer=setInterval(()=>{$('elapsed').textContent=((performance.now()-started)/1000).toFixed(1)+' s'},250);
+  if(!images.hd)await makeHighResolution(display,id);if(id!==token||!busy)return;
+  if(error){finish();message(error.message);$('selectionNotice').scrollIntoView({behavior:'smooth',block:'nearest'});if(!$('calibrateRegion').hidden)$('calibrateRegion').focus();return}
+  worker?.terminate();worker=new Worker('worker.js?v=corners-3');let queue=Promise.resolve();
   worker.onmessage=({data})=>{queue=queue.then(()=>handleMessage(data,id)).catch(e=>{if(id===token){worker?.terminate();worker=null;retainPartial(t('failed')+' · '+e.message)}})};
   worker.onerror=e=>{if(id===token){worker?.terminate();worker=null;retainPartial(t('failed')+' · '+e.message)}};
-  started=performance.now();progress(-1);$('progressPanel').hidden=false;updateControls();
-  timer=setInterval(()=>{$('elapsed').textContent=((performance.now()-started)/1000).toFixed(1)+' s'},250);
+  progress(-1);updateControls();
   worker.postMessage({photo,cfg});
- }catch(e){message(e.message)}
+ }catch(e){if(id!==undefined&&id!==token)return;finish();message(e.message)}
 }
 function renderOutputs(){
  const name=$('waveLayer').value,im=images[name]||images.wave;
@@ -267,7 +366,10 @@ function renderOutputs(){
  if(busy)progress(currentStep);
  if($('zoomDialog').open)drawZoom();
 }
+function defectImage(){return images.hd||images.plane}
+function defectScale(){const im=defectImage();return [(im.width-1)/(images.plane.width-1),(im.height-1)/(images.plane.height-1)]}
 function paintDefects(c,s){
+ const [sx,sy]=defectScale();c.save();c.scale(sx,sy);s*=Math.sqrt(sx*sy);
  for(let i=0;i<records.length;i++){
   const r=records[i],x=+r.fit_x,y=+r.fit_y;
   if($('outlines').checked||i===selected){
@@ -278,12 +380,12 @@ function paintDefects(c,s){
    c.beginPath();c.arc(x+.5,y+.5,size,0,2*Math.PI);c.strokeStyle=c.fillStyle=colors[r.state];c.lineWidth=1.5/Math.min(1,s);r.state==='review'?c.fill():c.stroke();
   }
   if(i===selected){c.beginPath();c.arc(x+.5,y+.5,11,0,2*Math.PI);c.strokeStyle='#fff';c.lineWidth=2/s;c.stroke()}
- }
+ }c.restore();
 }
 function drawDefectMap(canvas){
  if(!result||!images.plane)return;
- canvas.width=images.plane.width;canvas.height=images.plane.height;
- const c=canvas.getContext('2d');c.drawImage(images.plane,0,0);paintDefects(c,1);
+ const im=defectImage();canvas.width=im.width;canvas.height=im.height;
+ const c=canvas.getContext('2d');c.drawImage(im,0,0);paintDefects(c,1);
 }
 function reportStats(){
  const n=records.length,counts=Object.fromEntries(states.map(s=>[s,records.filter(r=>r.state===s).length]));
@@ -300,7 +402,7 @@ function reportHTML(){
  html+='<p class="small muted">'+escapeHTML(t('gateNote'))+'</p></div><div><h4>'+escapeHTML(t('stageTitle'))+'</h4>';
  s.stages.forEach((n,i)=>html+=row('stage-row',t('pass'+(i+1)),n,s.cells));
  html+='<div class="legend">'+states.map(state=>'<span style="--marker:'+colors[state]+'">'+escapeHTML(t(state))+' '+s.counts[state]+'</span>').join('')+'</div></div></div>';
- html+='<div class="report-note">'+escapeHTML(t('methodNote'))+'</div><div class="report-meta">'+escapeHTML(t('reportFile')+': '+photoName+' · '+t('reportDate')+': '+new Date(analysisTime).toLocaleString({zh:'zh-CN',en:'en-US',ja:'ja-JP'}[language]))+' · Imprint FFT V1.0 Beta</div>';
+ html+='<div class="report-note">'+escapeHTML(t('methodNote'))+'</div>'+(images.hd?'<p class="report-meta">'+escapeHTML(t('hdNote',{w:images.hd.width,h:images.hd.height}))+'</p>':'')+'<div class="report-meta">'+escapeHTML(t('reportFile')+': '+photoName+' · '+t('reportDate')+': '+new Date(analysisTime).toLocaleString({zh:'zh-CN',en:'en-US',ja:'ja-JP'}[language]))+' · Imprint FFT V1.0 Beta</div>';
  return html;
 }
 function renderReport(){if(result)$('reportContent').innerHTML=reportHTML()}
@@ -323,13 +425,13 @@ function renderAudit(){
  $('auditTotal').textContent=String(records.length);$('pageInfo').textContent=t('page',{page:page+1,pages,n:filtered.length});$('prevPage').disabled=page===0;$('nextPage').disabled=page>=pages-1;
  if(selected>=0){$('siteDetail').hidden=false;$('siteDetail').textContent=detailText(records[selected])}
 }
-function zoomImage(){return zoomKind==='defects'?images.plane:images[$('waveLayer').value]||images.wave}
+function zoomImage(){return zoomKind==='hd'?images.hd:zoomKind==='defects'?defectImage():images[$('waveLayer').value]||images.wave}
 function openZoom(kind,id=-1){
  if(kind==='defects'&&!result)return;zoomKind=kind;const im=zoomImage();if(!im)return;
- $('zoomTitle').textContent=t(kind==='defects'?'defectTitle':'waveTitle');$('zoomDialog').showModal();
+ $('zoomTitle').textContent=t(kind==='hd'?'hdTitle':kind==='defects'?'defectTitle':'waveTitle');$('zoomDialog').showModal();
  const c=$('zoomCanvas'),rect=$('zoomViewport').getBoundingClientRect();c.width=rect.width;c.height=rect.height;
  zoomCamera.s=Math.min(c.width/im.width,c.height/im.height)*.96;zoomCamera.x=(c.width-im.width*zoomCamera.s)/2;zoomCamera.y=(c.height-im.height*zoomCamera.s)/2;
- if(id>=0){selected=id;zoomCamera.s=Math.max(5,zoomCamera.s);zoomCamera.x=c.width/2-records[id].fit_x*zoomCamera.s;zoomCamera.y=c.height/2-records[id].fit_y*zoomCamera.s}
+ if(id>=0){const [sx,sy]=defectScale();selected=id;zoomCamera.s=Math.max(5/Math.sqrt(sx*sy),zoomCamera.s);zoomCamera.x=c.width/2-records[id].fit_x*sx*zoomCamera.s;zoomCamera.y=c.height/2-records[id].fit_y*sy*zoomCamera.s}
  drawZoom();
 }
 function drawZoom(){
@@ -342,7 +444,7 @@ $('zoomCanvas').onpointerdown=e=>{$('zoomCanvas').setPointerCapture(e.pointerId)
 $('zoomCanvas').onpointermove=e=>{if(!zoomDrag)return;let d=zoomDrag;d.moved=d.moved||Math.hypot(e.clientX-d.x,e.clientY-d.y)>3;zoomCamera.x=d.ox+e.clientX-d.x;zoomCamera.y=d.oy+e.clientY-d.y;drawZoom()};
 $('zoomCanvas').onpointerup=e=>{
  const d=zoomDrag;zoomDrag=null;if(!d||d.moved||zoomKind!=='defects'||!records.length)return;
- const rect=$('zoomCanvas').getBoundingClientRect(),p=[(e.clientX-rect.left-zoomCamera.x)/zoomCamera.s,(e.clientY-rect.top-zoomCamera.y)/zoomCamera.s];
+ const rect=$('zoomCanvas').getBoundingClientRect(),[sx,sy]=defectScale(),p=[(e.clientX-rect.left-zoomCamera.x)/zoomCamera.s/sx,(e.clientY-rect.top-zoomCamera.y)/zoomCamera.s/sy];
  const r=records.reduce((a,b)=>distance([+a.fit_x,+a.fit_y],p)<distance([+b.fit_x,+b.fit_y],p)?a:b);
  if(distance([+r.fit_x,+r.fit_y],p)<15){selected=+r.id;drawZoom();drawDefectMap($('defectCanvas'));renderAudit()}
 };
@@ -359,10 +461,10 @@ function fromDataURL(s){
  return new Blob([Uint8Array.from(atob(s.split(',')[1]),x=>x.charCodeAt(0))],{type:'image/png'});
 }
 function exportMap(){
- const im=images.plane,c=document.createElement('canvas');c.width=im.width;c.height=im.height+52;const g=c.getContext('2d');g.drawImage(im,0,0);
+ const im=defectImage(),legendHeight=Math.max(52,Math.ceil(im.width*.035)),c=document.createElement('canvas');c.width=im.width;c.height=im.height+legendHeight;const g=c.getContext('2d');g.drawImage(im,0,0);
  const saved=selected;try{selected=-1;paintDefects(g,1)}finally{selected=saved}
- g.fillStyle='#10202d';g.fillRect(0,im.height,c.width,52);g.font='12px system-ui';g.textBaseline='middle';
- states.forEach((s,i)=>{g.fillStyle=colors[s];g.fillText(t(s)+' '+records.filter(r=>r.state===s).length,7+i*c.width/6,im.height+26,c.width/6-10)});return c;
+ g.fillStyle='#10202d';g.fillRect(0,im.height,c.width,legendHeight);g.font=Math.max(12,Math.round(im.width*.013))+'px system-ui';g.textBaseline='middle';
+ states.forEach((s,i)=>{g.fillStyle=colors[s];g.fillText(t(s)+' '+records.filter(r=>r.state===s).length,7+i*c.width/6,im.height+legendHeight/2,c.width/6-10)});return c;
 }
 async function saveReport(){
  if(!result)return;
@@ -380,10 +482,13 @@ async function restoreSession(file){
   checkResult(a.result);
   const blobs=a.pictures.map(fromDataURL),ims=await Promise.all(blobs.map(async b=>{const im=await createImageBitmap(b);decoded.push(im);return im}));
   validateConfig(a.cfg,ims[0]);
+  let restoredHD,restoredHDBlob;const hd=a.metadata?.highResolution;
+  if(hd){checkDisplayConfig(hd.config,ims[0]);restoredHDBlob=fromDataURL(hd.picture);restoredHD=await createImageBitmap(restoredHDBlob);decoded.push(restoredHD);if(restoredHD.width!==hd.config.out[0]||restoredHD.height!==hd.config.out[1])throw Error(t('sessionError'))}
   if(ims[0].width*ims[0].height>32000000||ims.slice(1).some(im=>im.width!==a.cfg.out[0]||im.height!==a.cfg.out[1]))throw Error(t('sessionError'));
   if(id!==token){decoded.forEach(im=>im.close());return}
   clearResults();source?.close?.();source=ims[0];photo=blobs[0];photoName=String(a.metadata?.photoName||file.name);imported=a.cfg;corners=[];measurePoints=null;
   ['plane','wave','peak'].forEach((name,i)=>{images[name]=ims[i+1];urls[name]=URL.createObjectURL(blobs[i+1])});
+  if(restoredHD){images.hd=restoredHD;urls.hd=URL.createObjectURL(restoredHDBlob);hdConfig=hd.config}
   analysisTime=typeof a.metadata?.analysisTime==='string'&&Number.isFinite(Date.parse(a.metadata.analysisTime))?a.metadata.analysisTime:new Date(file.lastModified).toISOString();
   installResult(a.result);updateControls();message(t('restored'));$('results').scrollIntoView({behavior:'smooth'});
  }catch(e){decoded.forEach(im=>im.close());message(e.message)}
@@ -393,26 +498,33 @@ bindFile('photo',openPhoto);bindFile('sessionFile',restoreSession);
 bindFile('setupFile',async file=>{if(busy)return;const c=validateConfig(JSON.parse(await file.text()));clearResults();imported=c;corners=[];measurePoints=null;updateControls();drawSource()});
 $('change').onclick=()=>$('photo').click();$('restore').onclick=()=>$('sessionFile').click();$('loadSetup').onclick=()=>$('setupFile').click();
 $('saveSetup').onclick=()=>{try{saveJSON('FFT-calibration.json',config())}catch(e){message(e.message)}};
-$('run').onclick=runAnalysis;$('cancel').onclick=cancelAnalysis;
+$('run').onclick=$('confirmRegion').onclick=runAnalysis;$('cancel').onclick=cancelAnalysis;
 $('redraw').onclick=()=>{if(busy)return;clearResults();corners=[];imported=null;measurePoints=null;updateControls();fitSource()};
 $('full').onclick=()=>{if(!source||busy)return;clearResults();imported=null;measurePoints=null;let w=source.width-1,h=source.height-1;corners=[[0,0],[w,0],[w,h],[0,h]];updateControls();fitSource()};
 $('undoCorner').onclick=()=>{if(busy)return;clearResults();imported=null;corners.pop();updateControls();drawSource()};
-$('measure').onclick=()=>{if(busy)return;clearResults();measurePoints=measurePoints?null:[];updateControls();drawSource()};
-$('pitch').oninput=()=>{if(!source||busy)return;clearResults();updateControls();drawSource()};
+function startMeasuring(){
+ if(busy||!source||imported)return;const stop=measurePoints!==null;clearResults(true);measurePoints=stop?null:[];
+ if(!stop){const center=corners.length===4?corners.reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0]):[source.width/2,source.height/2];sourceCamera.s=Math.max(1,sourceCamera.s);sourceCamera.x=sourceCanvas.width/2-center[0]*sourceCamera.s;sourceCamera.y=sourceCanvas.height/2-center[1]*sourceCamera.s}
+ updateControls();drawSource();$('sourceView').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('measure').onclick=$('calibrateRegion').onclick=startMeasuring;
+$('pitch').oninput=()=>{if(!source||busy)return;clearResults(true);updateControls();drawSource()};
 $('aspect').onchange=()=>{if(!source||busy)return;clearResults();updateControls();drawSource()};
 $('plus').onclick=()=>{zoom(sourceCamera,1.3,sourceCanvas.width/2,sourceCanvas.height/2);drawSource()};
 $('minus').onclick=()=>{zoom(sourceCamera,1/1.3,sourceCanvas.width/2,sourceCanvas.height/2);drawSource()};$('fit').onclick=fitSource;
 $('waveLayer').onchange=renderOutputs;$('outlines').onchange=renderOutputs;
 $('waveZoom').onclick=()=>openZoom('wave');$('defectZoom').onclick=()=>openZoom('defects');$('closeZoom').onclick=()=>$('zoomDialog').close();
 $('lang').onchange=()=>{language=$('lang').value;localize()};
-$('editRegion').onclick=()=>{$('sourcePanel').classList.remove('compact');requestAnimationFrame(resizeSource);$('sourcePanel').scrollIntoView({behavior:'smooth'})};
+$('editRegion').onclick=()=>{$('sourcePanel').classList.remove('compact');requestAnimationFrame(()=>{resizeSource();fitSource()});$('sourcePanel').scrollIntoView({behavior:'smooth'})};
 $('downloadWave').onclick=async()=>{let im=images[$('waveLayer').value]||images.wave;if(im)download('FFT-'+$('waveLayer').value+'.png',await bitmapBlob(im))};
 $('downloadDefects').onclick=()=>{if(result)exportMap().toBlob(b=>{if(b)download('FFT-defects-private.png',b)})};
+$('viewHD').onclick=()=>openZoom('hd');
+$('downloadHD').onclick=$('downloadHDResults').onclick=async()=>{if(images.hd)download('FFT-rectified-full-resolution-private.png',await bitmapBlob(images.hd))};
 $('downloadReport').onclick=()=>saveReport().catch(e=>message(e.message));
 $('downloadCSV').onclick=()=>{if(result)download('JetAudit.csv',new Blob(['\ufeff',result.tables.JetAudit.replace(/^\ufeff/,'')],{type:'text/csv;charset=utf-8'}))};
 $('saveSession').onclick=async()=>{
  if(!result)return;
- try{const payload={version:'fft-1',cfg:config(),result,metadata:{interface:'workflow-2',photoName,analysisTime}};payload.pictures=await Promise.all([source,images.plane,images.wave,images.peak].map(async im=>asDataURL(await bitmapBlob(im))));saveJSON('FFT-session-private.json',payload)}catch(e){message(e.message)}
+ try{const payload={version:'fft-1',cfg:config(),result,metadata:{interface:'workflow-3',photoName,analysisTime}};const hd=images.hd,display=hdConfig;payload.pictures=await Promise.all([source,images.plane,images.wave,images.peak].map(async im=>asDataURL(await bitmapBlob(im))));if(hd)payload.metadata.highResolution={config:display,picture:await asDataURL(await bitmapBlob(hd))};saveJSON('FFT-session-private.json',payload)}catch(e){message(e.message)}
 };
 $('auditRows').onclick=e=>{const row=e.target.closest('tr[data-id]');if(row){selected=+row.dataset.id;renderAudit();drawDefectMap($('defectCanvas'));openZoom('defects',selected)}};
 $('filter').onchange=()=>{page=0;renderAudit()};$('find').oninput=()=>{page=0;renderAudit()};

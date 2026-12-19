@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "fixture": "generated synthetic honeycomb; no real photos or labels",
+  "records": 935,
+  "counts": {
+    "usual": 902,
+    "shape": 5,
+    "large": 0,
+    "small": 0,
+    "missing": 2,
+    "review": 26
+  },
+  "qualityGatesPassed": 907,
+  "fftArrivedBeforeResult": true,
+  "rawAuditParity": [
+    "SecondPass",
+    "ThirdPass",
+    "FourthPass",
+    "JetAudit"
+  ],
+  "marksParity": true,
+  "perspectiveConfigParity": true,
+  "clockwiseCornerOrder": true,
+  "crossedClicksCorrected": true,
+  "explicitConfirmation": true,
+  "largePhotoInput": [
+    4284,
+    5712
+  ],
+  "largeRectification": [
+    4201,
+    4201
+  ],
+  "pitchCalibrationRetainsHD": true,
+  "markerMappingErrorBelow": 1e-06,
+  "cpuGpuSampleDifferenceAtMost": 3,
+  "hdSessionRestore": true,
+  "downloads": [
+    "full-resolution rectified PNG",
+    "wave PNG",
+    "defect PNG",
+    "self-contained report HTML",
+    "raw CSV",
+    "fft-1 session"
+  ],
+  "legacyRestore": true,
+  "languages": [
+    "zh",
+    "en",
+    "ja"
+  ],
+  "cancel": true,
+  "partialFailure": true,
+  "mobileWidth": 390,
+  "externalRequests": 0,
+  "pageErrors": [],
+  "interface_baseline_commit": "1960d99786301dbc7029ff0e2ce1dccbc46c923a",
+  "frozen_algorithm_commit": "51f54014e4786f807a65a45c2ca9e7f5e6f254dd",
+  "archive_sha256": "bb621fc2631730834953e27dd96ddeb55b7d2a2584f269d9444bce5a23b47c0e",
+  "changed_archive_entries": [
+    "index.html",
+    "ui.css",
+    "ui.js"
+  ],
+  "unchanged_archive_entries": 19,
+  "frozen_algorithms_verified": 6,
+  "deployment_staging": "passed",
+  "real_photo_accuracy": "not assessed; no real photos or manual labels used",
+  "validated_at": "2026-12-19T06:33:55.911952+00:00"
+}

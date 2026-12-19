@@ -24,6 +24,22 @@ async function main(){
  context.on('request',req=>{if(/^(https?|wss?):/.test(req.url())&&!req.url().startsWith(base))network.push(req.url())});
  await page.goto(base+'/imprint-fft-preview/');await page.screenshot({path:path.join(out,'01-empty.png'),fullPage:true});
  assert.equal(await page.locator('#run').isDisabled(),true);
+ assert.equal(await page.locator('#confirmRegion').isDisabled(),true);
+ const large=Buffer.from(await page.evaluate(()=>{const c=document.createElement('canvas');c.width=4284;c.height=5712;const g=c.getContext('2d');g.fillStyle='#333';g.fillRect(0,0,c.width,c.height);for(const [color,x,y] of [['#f00',40,1200],['#0f0',4040,1200],['#00f',4040,5200],['#ff0',40,5200]]){g.fillStyle=color;g.fillRect(x,y,200,200)}return c.toDataURL().split(',')[1]}),'base64');
+ await page.locator('#photo').setInputFiles({name:'synthetic-large.png',mimeType:'image/png',buffer:large});await page.waitForFunction(()=>photoName==='synthetic-large.png'&&sourceCamera.s<.5);
+ const largeCamera=await page.evaluate(()=>({...sourceCamera}));
+ for(const [x,y] of [[40,1200],[4240,1200],[40,5400],[4240,5400]])await page.locator('#sourceCanvas').click({position:{x:largeCamera.x+x*largeCamera.s,y:largeCamera.y+y*largeCamera.s}});
+ const ordered=await page.evaluate(()=>corners);assert.ok(ordered[0][0]<ordered[1][0]&&ordered[2][0]>ordered[3][0]&&ordered[0][1]<ordered[3][1],'Crossed clicks must become TL, TR, BR, BL');
+ assert.equal(await page.locator('#confirmRegion').isEnabled(),true);assert.equal(await page.locator('#calibrateRegion').isVisible(),true);
+ await page.locator('#confirmRegion').click();await page.waitForFunction(()=>!busy,{},{timeout:90000});
+ const fullSize=await page.evaluate(()=>[images.hd.width,images.hd.height]);assert.ok(fullSize.every(n=>n>4100));assert.equal(await page.evaluate(()=>result),null);assert.equal(await page.locator('#hdActions').isVisible(),true);
+ const colors=await page.evaluate(()=>{const c=new OffscreenCanvas(1,1),g=c.getContext('2d'),im=images.hd;return [[100,100],[im.width-101,100],[im.width-101,im.height-101],[100,im.height-101]].map(([x,y])=>{g.drawImage(im,x,y,1,1,0,0,1,1);return [...g.getImageData(0,0,1,1).data].slice(0,3)})});
+ for(const [i,target] of [[255,0,0],[0,255,0],[0,0,255],[255,255,0]].entries())assert.ok(target.every((v,ch)=>Math.abs(v-colors[i][ch])<=2),'Full-resolution orientation and colors');
+ await page.screenshot({path:path.join(out,'00-large-region-confirmation.png'),fullPage:true});
+ await page.locator('#calibrateRegion').click();await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));assert.equal(await page.locator('#confirmRegion').isDisabled(),true);assert.ok(await page.evaluate(()=>sourceCamera.s>=1));
+ const measurement=await page.evaluate(()=>({camera:{...sourceCamera},center:corners.reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0])}));
+ for(const offset of [0,100])await page.locator('#sourceCanvas').click({position:{x:measurement.camera.x+(measurement.center[0]+offset)*measurement.camera.s,y:measurement.camera.y+measurement.center[1]*measurement.camera.s}});
+ assert.ok(Math.abs(Number(await page.locator('#pitch').inputValue())-100)<1);assert.equal(await page.locator('#calibrateRegion').isVisible(),false);assert.ok(await page.evaluate(()=>config().out.every(n=>n<1100)));assert.deepEqual(await page.evaluate(()=>[images.hd.width,images.hd.height]),fullSize,'Pitch calibration must preserve the full-resolution image');
  const png=Buffer.from(await page.evaluate(()=>{
   const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');
   const gr=g.createLinearGradient(0,0,512,512);gr.addColorStop(0,'rgb(38,38,38)');gr.addColorStop(1,'rgb(64,64,64)');g.fillStyle=gr;g.fillRect(0,0,512,512);
@@ -40,7 +56,8 @@ async function main(){
   return c.toDataURL('image/png').split(',')[1];
  }),'base64');
  await page.locator('#photo').setInputFiles({name:'Synthetic <panel>.png',mimeType:'image/png',buffer:png});
- await page.waitForFunction(()=>source!==null);
+ await page.waitForFunction(()=>photoName==='Synthetic <panel>.png'&&source?.width===512&&sourceCamera.s>.5);
+ await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
  const points=[[8,8],[503,10],[501,502],[10,501]];
  const camera=await page.evaluate(()=>({...sourceCamera}));
  for(const [x,y] of points)await page.locator('#sourceCanvas').click({position:{x:camera.x+x*camera.s,y:camera.y+y*camera.s}});
@@ -53,7 +70,7 @@ async function main(){
  assert.deepEqual(cfg,oldConfig,'Perspective and scale configuration must be unchanged');await oldUI.close();
  await page.screenshot({path:path.join(out,'02-region.png'),fullPage:true});
  console.log(JSON.stringify({stage:'selected',cfg}));
- await page.locator('#run').click();
+ await page.locator('#confirmRegion').click();
  await page.waitForFunction(()=>images.wave||(!busy&&document.getElementById('message').textContent),{},{timeout:180000});
  assert.equal(await page.evaluate(()=>!!images.wave),true,'FFT must be emitted');
  const fftArrivedBeforeResult=await page.evaluate(()=>!result);
@@ -61,7 +78,9 @@ async function main(){
  const status=await page.evaluate(()=>({complete:!!result,message:document.getElementById('message').textContent,records:records.length}));
  console.log(JSON.stringify({stage:'analyzed',...status}));
  assert.equal(status.complete,true,status.message);
- const payload=await page.evaluate(()=>result),stats=await page.evaluate(()=>reportStats());
+ const payload=await page.evaluate(()=>result),stats=await page.evaluate(()=>reportStats()),hdSize=await page.evaluate(()=>[images.hd.width,images.hd.height]);
+ const mappingError=await page.evaluate(()=>{const cfg=config(),hd=hdConfig,[sx,sy]=defectScale(),map=(m,x,y)=>{const z=m[2][0]*x+m[2][1]*y+m[2][2];return m.slice(0,2).map(r=>(r[0]*x+r[1]*y+r[2])/z)};return Math.max(...records.map(r=>{const a=map(cfg.matrix,+r.fit_x,+r.fit_y),b=map(hd.matrix,+r.fit_x*sx,+r.fit_y*sy);return Math.hypot(a[0]-b[0],a[1]-b[1])}))});assert.ok(mappingError<1e-6,'Detection markers must map to the same source pixels on the full-resolution image');
+ const cpuMatch=await page.evaluate(async()=>{const im=await createImageBitmap(await cpuRectify(hdConfig,token)),c=new OffscreenCanvas(im.width,im.height),g=c.getContext('2d');g.drawImage(im,0,0);const a=g.getImageData(0,0,im.width,im.height).data;g.drawImage(images.hd,0,0);const b=g.getImageData(0,0,im.width,im.height).data;let difference=0;for(let y=20;y<im.height-20;y+=31)for(let x=20;x<im.width-20;x+=29)for(let ch=0;ch<3;ch++)difference=Math.max(difference,Math.abs(a[(y*im.width+x)*4+ch]-b[(y*im.width+x)*4+ch]));im.close();return difference});assert.ok(cpuMatch<=3,'GPU and CPU rectification should agree at sampled source positions');
  assert.ok(stats.n>200);
  await page.screenshot({path:path.join(out,'03-results.png'),fullPage:true});
  console.log('Checking original Worker CSV parity...');
@@ -77,10 +96,12 @@ async function main(){
  assert.deepEqual(payload.stage,baseline.stage);assert.deepEqual(payload.centers,baseline.centers);assert.deepEqual(payload.edges,baseline.edges);
  async function download(id,name){const event=page.waitForEvent('download');await page.locator('#'+id).click();const d=await event;await d.saveAs(path.join(out,name));return fs.readFile(path.join(out,name))}
  const wave=await download('downloadWave','wave.png');assert.equal(wave.readUInt32BE(16),cfg.out[0]);assert.equal(wave.readUInt32BE(20),cfg.out[1]);
- const map=await download('downloadDefects','defects.png');assert.equal(map.readUInt32BE(16),cfg.out[0]);assert.equal(map.readUInt32BE(20),cfg.out[1]+52);
+ const map=await download('downloadDefects','defects.png');assert.equal(map.readUInt32BE(16),hdSize[0]);assert.equal(map.readUInt32BE(20),hdSize[1]+Math.max(52,Math.ceil(hdSize[0]*.035)));
+ const hd=await download('downloadHDResults','rectified-hd.png');assert.equal(hd.readUInt32BE(16),hdSize[0]);assert.equal(hd.readUInt32BE(20),hdSize[1]);
  const report=String(await download('downloadReport','report.html'));assert.ok(report.includes('2672'));assert.ok(report.includes('Synthetic &lt;panel&gt;.png'));assert.equal((report.match(/data:image\/png;base64,/g)||[]).length,2);assert.ok(!/<script\b/i.test(report));
  const csv=String(await download('downloadCSV','JetAudit.csv'));assert.equal(csv.replace(/^\ufeff/,''),payload.tables.JetAudit.replace(/^\ufeff/,''));
- const saved=JSON.parse(String(await download('saveSession','session.json')));assert.equal(saved.version,'fft-1');assert.deepEqual(saved.cfg,cfg);
+ const saved=JSON.parse(String(await download('saveSession','session.json')));assert.equal(saved.version,'fft-1');assert.deepEqual(saved.cfg,cfg);assert.deepEqual(saved.metadata.highResolution.config.out,hdSize);
+ await page.reload();await page.locator('#sessionFile').setInputFiles({name:'hd-session.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(saved))});await page.waitForFunction(()=>!!result);assert.deepEqual(await page.evaluate(()=>[images.hd.width,images.hd.height]),hdSize);
  for(const lang of ['en','ja','zh']){await page.locator('#lang').selectOption(lang);assert.equal(await page.evaluate(()=>result.tables.JetAudit),payload.tables.JetAudit)}
  const legacy={...saved};delete legacy.metadata;
  await page.reload();await page.locator('#sessionFile').setInputFiles({name:'legacy-synthetic.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(legacy))});await page.waitForFunction(()=>!!result);
@@ -91,7 +112,7 @@ async function main(){
  await page.setViewportSize({width:390,height:844});await page.screenshot({path:path.join(out,'04-mobile-results.png'),fullPage:true});
  for(const lang of ['zh','en','ja']){await page.locator('#lang').selectOption(lang);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Mobile page must not overflow: '+lang)}await page.locator('#lang').selectOption('zh');
  await page.locator('#editRegion').click();await page.screenshot({path:path.join(out,'05-mobile-selection.png'),fullPage:true});
- assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Mobile selection must not overflow');
+ for(const lang of ['zh','en','ja']){await page.locator('#lang').selectOption(lang);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Mobile selection must not overflow: '+lang)}await page.locator('#lang').selectOption('zh');
  await page.setViewportSize({width:1440,height:1050});await page.reload();
  await page.locator('#photo').setInputFiles({name:'synthetic.png',mimeType:'image/png',buffer:png});await page.waitForFunction(()=>!!source);await page.locator('#full').click();await page.locator('#run').click();await page.locator('#cancel').click();assert.equal(await page.evaluate(()=>busy),false);assert.equal(await page.locator('#downloadReport').isDisabled(),true);
  const blank=Buffer.from(await page.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#777';g.fillRect(0,0,512,512);return c.toDataURL().split(',')[1]}),'base64');
@@ -99,7 +120,7 @@ async function main(){
  assert.equal(await page.evaluate(()=>!!images.wave),true,'FFT survives insufficient grid evidence');assert.equal(await page.evaluate(()=>result),null);assert.equal(await page.locator('#downloadWave').isEnabled(),true);assert.equal(await page.locator('#downloadReport').isDisabled(),true);assert.equal(await page.locator('#results').isVisible(),true);
  await page.screenshot({path:path.join(out,'06-incomplete.png'),fullPage:true});
  assert.deepEqual(network,[],'No external or photo-upload requests');assert.deepEqual(errors,[]);
- const summary={status:'passed',fixture:'generated synthetic honeycomb; no real photos or labels',records:stats.n,counts:stats.counts,qualityGatesPassed:stats.allPassed,fftArrivedBeforeResult,rawAuditParity:['SecondPass','ThirdPass','FourthPass','JetAudit'],marksParity:true,perspectiveConfigParity:true,downloads:['wave PNG','defect PNG','self-contained report HTML','raw CSV','fft-1 session'],legacyRestore:true,languages:['zh','en','ja'],cancel:true,partialFailure:true,mobileWidth:390,externalRequests:network.length,pageErrors:errors};
+ const summary={status:'passed',fixture:'generated synthetic honeycomb; no real photos or labels',records:stats.n,counts:stats.counts,qualityGatesPassed:stats.allPassed,fftArrivedBeforeResult,rawAuditParity:['SecondPass','ThirdPass','FourthPass','JetAudit'],marksParity:true,perspectiveConfigParity:true,clockwiseCornerOrder:true,crossedClicksCorrected:true,explicitConfirmation:true,largePhotoInput:[4284,5712],largeRectification:fullSize,pitchCalibrationRetainsHD:true,markerMappingErrorBelow:1e-6,cpuGpuSampleDifferenceAtMost:3,hdSessionRestore:true,downloads:['full-resolution rectified PNG','wave PNG','defect PNG','self-contained report HTML','raw CSV','fft-1 session'],legacyRestore:true,languages:['zh','en','ja'],cancel:true,partialFailure:true,mobileWidth:390,externalRequests:network.length,pageErrors:errors};
  await fs.writeFile(path.join(out,'summary.json'),JSON.stringify(summary,null,2));console.log(JSON.stringify(summary,null,2));
 }
 main().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{await browser?.close();server?.close()});
